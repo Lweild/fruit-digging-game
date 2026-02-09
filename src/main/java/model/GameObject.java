@@ -1,5 +1,7 @@
 package model;
 
+import logic.SquareMark;
+
 public abstract class GameObject {
     protected int x,y;
     protected int points;
@@ -9,8 +11,11 @@ public abstract class GameObject {
         this.y = y;
         this.points = points;
     }
-    public abstract void onDig();
+    public GameObject(){
 
+    }
+    public abstract void onDig();
+    public abstract SquareMark getMark();
     public int getX() {
         return x;
     }
@@ -25,5 +30,13 @@ public abstract class GameObject {
 
     public boolean isRevealed() {
         return isRevealed;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
 }

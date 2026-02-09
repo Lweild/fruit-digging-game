@@ -1,14 +1,14 @@
 package logic;
 
 public enum SquareMark {
-    PLUM,
-    POMELO,
-    PUMPKIN,
-    PINEAPPLE,
-    PEAR,
-    PEACH,
-    PAPAYA,
-    POMEGRANATE,
+    PLUM, //10
+    POMELO, //8
+    PUMPKIN, //4
+    PINEAPPLE, //4
+    PEAR, //3
+    PEACH, //2
+    PAPAYA, //2
+    POMEGRANATE, //1
     BOMB,
     RUM,
     EMPTY // JUST IN CASE
