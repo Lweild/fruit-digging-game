@@ -30,7 +30,7 @@ public class GameLogic {
         T2 = 0;
         ArrayList<GameObject> board = new ArrayList<>();
         for(int i=0;i<10;i++) board.add(new Bomb());
-        for(int i=0;i<5;i++) board.add((new Rum()));
+        for(int i=0;i<5;i++) board.add((new Beer()));
         for(int i=0;i<10;i++) board.add(new Plum());
         for(int i=0;i<8;i++) board.add(new Pomelo());
         for(int i=0;i<4;i++) board.add(new Pumpkin());
@@ -90,7 +90,7 @@ public class GameLogic {
             for(int j=y-1;j<=y+1;j++){
                 if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
                     if(!grid[i][j].isRevealed() &&
-                    squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                    squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
                         int point = grid[i][j].getPoints();
                         if(point < minPoint){
                             minPoint = point;
@@ -109,7 +109,7 @@ public class GameLogic {
             for(int j=y-1;j<=y+1;j++){
                 if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
                     if(squareStates[i][j]==SquareState.CONCEALED &&
-                        squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                        squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
                         int point = grid[i][j].getPoints();
                         if(point > maxPoint){
                             maxPoint = point;
@@ -127,7 +127,7 @@ public class GameLogic {
             for(int j=y-1;j<=y+1;j++){
                 if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
                     if(!grid[i][j].isRevealed() &&
-                            squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                            squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
                         squareStates[i][j] = SquareState.DESTROYED;
                     }
                 }

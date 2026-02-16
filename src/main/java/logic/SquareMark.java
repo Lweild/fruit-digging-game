@@ -10,6 +10,6 @@ public enum SquareMark {
     PAPAYA, //2
     POMEGRANATE, //1
     BOMB,
-    RUM,
+    BEER,
     EMPTY // JUST IN CASE
 }

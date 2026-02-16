@@ -21,7 +21,7 @@ public class Pumpkin extends GameObject {
                     SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
                     SquareMark mark = GameLogic.getInstance().getSquareMarks()[i][j];
                     if(state == SquareState.CONCEALED &&
-                    mark!=SquareMark.BOMB&&mark!=SquareMark.RUM){
+                    mark!=SquareMark.BOMB&&mark!=SquareMark.BEER){
                         GameLogic.getInstance().updateState(i,j,SquareState.SECURED);
                         GameObject neighbour = GameLogic.getInstance().getGrid()[i][j];
                         if(neighbour != null){

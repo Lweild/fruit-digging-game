@@ -3,11 +3,11 @@ package model;
 import logic.GameLogic;
 import logic.SquareMark;
 
-public class Rum extends GameObject {
-    public Rum(int x, int y){
+public class Beer extends GameObject {
+    public Beer(int x, int y){
         super(x,y,0);
     }
-    public Rum(){
+    public Beer(){
         super();
         this.points = 0;
     }
@@ -18,6 +18,6 @@ public class Rum extends GameObject {
 
     @Override
     public SquareMark getMark() {
-        return SquareMark.RUM;
+        return SquareMark.BEER;
     }
 }
