@@ -1,19 +1,56 @@
 package logic;
 
-import model.GameObject;
+import model.*;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class GameLogic {
     private GameObject[][] grid = new GameObject[7][7];
     private SquareState[][] squareStates = new SquareState[7][7];
-    //private SquareMark[][] squareMarks = new SquareMark[7][7];
+    private SquareMark[][] squareMarks = new SquareMark[7][7];
     private int points = 0;
     private int turns = 0;
+    private int T2 = 0;
+    private boolean T6;
+    private boolean pointFive;
+    private boolean half;
+    private boolean bombProtection;
     private boolean isGameEnd;
     private ShovelMode shovelMode = ShovelMode.MINES;
     private static GameLogic instance = null;
 
     public GameLogic(){
-
+        newGame();
+    }
+    public void newGame(){
+        isGameEnd = pointFive = half = bombProtection = T6 = false;
+        turns = 0;
+        T2 = 0;
+        ArrayList<GameObject> board = new ArrayList<>();
+        for(int i=0;i<10;i++) board.add(new Bomb());
+        for(int i=0;i<5;i++) board.add((new Rum()));
+        for(int i=0;i<10;i++) board.add(new Plum());
+        for(int i=0;i<8;i++) board.add(new Pomelo());
+        for(int i=0;i<4;i++) board.add(new Pumpkin());
+        for(int i=0;i<4;i++) board.add(new Pineapple());
+        for(int i=0;i<3;i++) board.add(new Pear());
+        for(int i=0;i<2;i++) board.add(new Peach());
+        for(int i=0;i<2;i++) board.add(new Papaya());
+        board.add(new Pomegranate());
+        Collections.shuffle(board);
+        int counter = 0;
+        for(int i=0;i<7;i++){
+            for(int j=0;j<7;j++){
+                GameObject obj = board.get(counter++);
+                obj.setX(i);
+                obj.setY(j);
+                grid[i][j] = obj;
+                squareStates[i][j] = SquareState.CONCEALED;
+                squareMarks[i][j] = obj.getMark();
+            }
+        }
     }
 
     public void cycleShovelMode(){
@@ -35,7 +72,74 @@ public class GameLogic {
         return turns >= 15;
     }
 
+    public int minesMode(int x, int y){
+        int count = 0;
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(squareMarks[i][j] == SquareMark.BOMB) count++;
+                }
+            }
+        }
+        return count;
+    }
+    public Point anchorMode(int x, int y){
+        Point ans = null;
+        int minPoint = Integer.MAX_VALUE;
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(!grid[i][j].isRevealed() &&
+                    squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                        int point = grid[i][j].getPoints();
+                        if(point < minPoint){
+                            minPoint = point;
+                            ans = new Point(i,j);
+                        }
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+    public SquareMark treasureMode(int x, int y){
+        SquareMark ans = null;
+        int maxPoint = -1;
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(squareStates[i][j]==SquareState.CONCEALED &&
+                        squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                        int point = grid[i][j].getPoints();
+                        if(point > maxPoint){
+                            maxPoint = point;
+                            ans = squareMarks[i][j];
+                        }
+                    }
+                }
+            }
+        }
+        return ans;
+    }
 
+    public void bombTrigger(int x, int y){
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(!grid[i][j].isRevealed() &&
+                            squareMarks[i][j]!=SquareMark.RUM && squareMarks[i][j]!=SquareMark.BOMB){
+                        squareStates[i][j] = SquareState.DESTROYED;
+                    }
+                }
+            }
+        }
+    }
+    public void pointAdd(int n){
+        points+=n;
+    }
+    public void pointSub(int n){
+        points-=n;
+    }
 
     public static GameLogic getInstance() {
         if(instance == null){
@@ -44,11 +148,73 @@ public class GameLogic {
         return instance;
     }
 
+    public void updateState(int x, int y, SquareState state){
+        squareStates[x][y] = state;
+    }
+
     public int getPoints() {
         return points;
     }
 
     public void setPoints(int points) {
         this.points = points;
+    }
+
+    public GameObject[][] getGrid() {
+        return grid;
+    }
+
+    public SquareState[][] getSquareStates() {
+        return squareStates;
+    }
+
+    public SquareMark[][] getSquareMarks() {
+        return squareMarks;
+    }
+
+    public ShovelMode getShovelMode() {
+        return shovelMode;
+    }
+    public void T2plus(){
+        T2++;
+    }
+    public int getT2() {
+        return T2;
+    }
+
+    public boolean isPointFive() {
+        return pointFive;
+    }
+
+    public void setPointFive(boolean pointFive) {
+        this.pointFive = pointFive;
+    }
+
+    public boolean isHalf() {
+        return half;
+    }
+
+    public void setHalf(boolean half) {
+        this.half = half;
+    }
+
+    public boolean isBombProtection() {
+        return bombProtection;
+    }
+
+    public void setBombProtection(boolean bombProtection) {
+        this.bombProtection = bombProtection;
+    }
+
+    public boolean isT6() {
+        return T6;
+    }
+
+    public void setT6(boolean t6) {
+        T6 = t6;
+    }
+
+    public void turnUse(){
+        turns++;
     }
 }

@@ -13,8 +13,7 @@ public class Pomegranate extends GameObject {
     }
     @Override
     public void onDig() {
-        int add = points;
-        GameLogic.getInstance().pointAdd(add);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(points));
     }
 
     @Override

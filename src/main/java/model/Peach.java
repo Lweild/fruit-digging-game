@@ -15,7 +15,7 @@ public class Peach extends GameObject {
     public void onDig() {
         int add = points;
         if(GameLogic.getInstance().isT6()) add = 500;
-        GameLogic.getInstance().pointAdd(add);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(add));
         GameLogic.getInstance().setT6(true);
     }
 

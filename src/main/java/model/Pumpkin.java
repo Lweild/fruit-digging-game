@@ -14,18 +14,18 @@ public class Pumpkin extends GameObject {
     }
     @Override
     public void onDig() {
-        GameLogic.getInstance().pointAdd(points);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(points));
         for(int i=x-1;i<=x+1;i++){
-            for(int j=y-1;j<y+1;j++){
+            for(int j=y-1;j<=y+1;j++){
                 if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
-                    SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
-                    SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
+                    SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
+                    SquareMark mark = GameLogic.getInstance().getSquareMarks()[i][j];
                     if(state == SquareState.CONCEALED &&
                     mark!=SquareMark.BOMB&&mark!=SquareMark.RUM){
-                        GameLogic.getInstance().updateState(x,y,SquareState.SECURED);
-                        GameObject neigbour = GameLogic.getInstance().getGrid()[x][y];
-                        if(neigbour != null){
-                            GameLogic.getInstance().pointAdd(neigbour.getPoints()/2);
+                        GameLogic.getInstance().updateState(i,j,SquareState.SECURED);
+                        GameObject neighbour = GameLogic.getInstance().getGrid()[i][j];
+                        if(neighbour != null){
+                            GameLogic.getInstance().pointAdd(neighbour.getPoints()/2);
                             return;
                         }
                     }

@@ -1,5 +1,6 @@
 package model;
 
+import logic.GameLogic;
 import logic.SquareMark;
 
 public class Rum extends GameObject {
@@ -12,7 +13,7 @@ public class Rum extends GameObject {
     }
     @Override
     public void onDig() {
-
+        GameLogic.getInstance().turnUse();
     }
 
     @Override

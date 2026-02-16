@@ -13,7 +13,7 @@ public class Pear extends GameObject {
     }
     @Override
     public void onDig() {
-        GameLogic.getInstance().pointAdd(points);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(points));
         GameLogic.getInstance().setBombProtection(true);
     }
 

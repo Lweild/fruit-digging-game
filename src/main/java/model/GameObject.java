@@ -1,5 +1,6 @@
 package model;
 
+import logic.GameLogic;
 import logic.SquareMark;
 
 public abstract class GameObject {
@@ -13,6 +14,18 @@ public abstract class GameObject {
     }
     public GameObject(){
 
+    }
+    public int pointAfterMulti(int add){
+        double multi = 1.0;
+        if(GameLogic.getInstance().isPointFive()) {
+            multi += 0.5;
+            GameLogic.getInstance().setPointFive(false);
+        }
+        if(GameLogic.getInstance().isHalf()) {
+            multi -= 0.5;
+            GameLogic.getInstance().setHalf(false);
+        }
+        return (int) (add * multi);
     }
     public abstract void onDig();
     public abstract SquareMark getMark();

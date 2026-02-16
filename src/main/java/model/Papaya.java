@@ -13,8 +13,7 @@ public class Papaya extends GameObject {
     }
     @Override
     public void onDig() {
-        int add = points;
-        GameLogic.getInstance().pointAdd(add);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(points));
         GameLogic.getInstance().setHalf(true);
     }
 

@@ -13,8 +13,8 @@ public class Pomelo extends GameObject {
     }
     @Override
     public void onDig() {
-        GameLogic.getInstance().T2plus();
-        GameLogic.getInstance().pointAdd(100*GameLogic.getInstance().getT2());
+        GameLogic.getInstance().pointAdd(
+                pointAfterMulti(points*GameLogic.getInstance().getT2()));
     }
 
     @Override
