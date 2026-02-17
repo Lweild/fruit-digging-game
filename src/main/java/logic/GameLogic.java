@@ -150,6 +150,9 @@ public class GameLogic {
 
     public void updateState(int x, int y, SquareState state){
         squareStates[x][y] = state;
+        if(state == SquareState.SECURED || state == SquareState.DESTROYED){
+            if(grid[x][y]!=null) grid[x][y].setRevealed(true);
+        }
     }
 
     public int getPoints() {
@@ -216,5 +219,13 @@ public class GameLogic {
 
     public void turnUse(){
         turns++;
+    }
+
+    public int getTurns() {
+        return turns;
+    }
+
+    public void setTurns(int turns) {
+        this.turns = turns;
     }
 }
