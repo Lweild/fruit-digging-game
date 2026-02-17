@@ -45,6 +45,10 @@ public abstract class GameObject {
         return isRevealed;
     }
 
+    public void setRevealed(boolean revealed) {
+        isRevealed = revealed;
+    }
+
     public void setX(int x) {
         this.x = x;
     }
