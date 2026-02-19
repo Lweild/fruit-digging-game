@@ -14,7 +14,7 @@ public class FruitSquarePane extends GridPane {
         setHgap(8);
         setVgap(8);
         setPadding(new Insets(8));
-        setPrefWidth(700);
+        setPrefWidth(1000);
         setAlignment(Pos.CENTER);
         setBorder(new Border(new BorderStroke(
                 Color.LIGHTGRAY,
@@ -39,4 +39,10 @@ public class FruitSquarePane extends GridPane {
     public ArrayList<FruitSquare> getAllCells() {
         return allCells;
     }
+    public void refreshAll(){
+        for(FruitSquare f:allCells){
+            f.updateImage();
+        }
+    }
+
 }

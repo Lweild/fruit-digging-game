@@ -30,6 +30,7 @@ public class ControlPane extends VBox {
         initializeShovel();
         initializeGameLog();
 
+
     }
     private void initializeText(){
         score = new Text("Score: 0");
@@ -45,6 +46,7 @@ public class ControlPane extends VBox {
             GameLogic.getInstance().cycleShovelMode();
             shovel.setText("Mode: " + GameLogic.getInstance().getShovelModeName());
         });
+        this.getChildren().add(shovel);
     }
     private void initializeGameLog(){
         gameLog = new ListView<>();
@@ -61,6 +63,8 @@ public class ControlPane extends VBox {
     }
     public void updateTurn(){
         turns.setText("Turns: " + GameLogic.getInstance().getTurns() + "/15");
-
+    }
+    public void addLogMessage(String message){
+        gameLog.getItems().addLast(message);
     }
 }
