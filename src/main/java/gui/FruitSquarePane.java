@@ -36,6 +36,19 @@ public class FruitSquarePane extends GridPane {
         }
     }
 
+    public FruitSquare getSquare(int x, int y){
+        for(FruitSquare f:allCells){
+            if(f.getX()==x && f.getY()==y){
+                return f;
+            }
+        }
+        return null;
+    }
+    public void clearAllDraft(){
+        for(FruitSquare f:allCells)
+            f.clearDraft();
+    }
+
     public ArrayList<FruitSquare> getAllCells() {
         return allCells;
     }

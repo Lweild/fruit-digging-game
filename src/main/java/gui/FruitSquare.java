@@ -2,6 +2,7 @@ package gui;
 
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import logic.GameLogic;
@@ -16,6 +17,7 @@ public class FruitSquare extends Pane {
     private int x,y;
     private boolean isDrawn;
     private Color baseColor;
+    private ImageView draftView;
     private static final Image IMGBomb = new Image("image/bomb.png");
     private static final Image IMGPeach = new Image("image/peach.png");
     private static final Image IMGPear = new Image("image/pear.png");
@@ -26,7 +28,7 @@ public class FruitSquare extends Pane {
     private static final Image IMGPapaya = new Image("image/papaya.png");
     private static final Image IMGPomegranate = new Image("image/pomegranate.png");
     private static final Image IMGBeer = new Image("image/beer.png");
-    private static final Image IMG404 = new Image("image/unnamed.png");
+    //private static final Image IMG404 = new Image("image/unnamed.png");
     private static final Image IMGDestroy = new Image("image/destroy.png");
     private static final Image IMGSand = new Image("image/sand.png");
     public FruitSquare(int x, int y){
@@ -51,10 +53,12 @@ public class FruitSquare extends Pane {
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
         if(GameLogic.getInstance().checkGameEnd()) return;
         if(state == SquareState.SECURED || state == SquareState.DESTROYED) return;
-
+        int scoreBefore = GameLogic.getInstance().getPoints();
         GameLogic.getInstance().updateState(x,y, SquareState.SECURED);
         GameObject obj = GameLogic.getInstance().getGrid()[x][y];
         obj.onDig();
+        int scoreAfter = GameLogic.getInstance().getPoints();
+        int scoreGained = scoreAfter - scoreBefore;
         if(mark==SquareMark.BOMB || mark==SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
                 ((FruitSquarePane) this.getParent()).refreshAll();
@@ -66,16 +70,34 @@ public class FruitSquare extends Pane {
             String b = "";
             if(bombs>1) b = "bombs";else b = "bomb";
             String mess = "Mines! There are " + bombs + " " + b + " nearby.";
+            if(bombs==0) mess = "Mines! There are no bomb nearby.";
             ControlPane.getInstance().addLogMessage(mess);
         }
         else if(shovelMode == ShovelMode.ANCHOR){
             Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
-            String mess = "Anchor! There is a fruit at " + p.getX() + ", " + p.getY();
-            ControlPane.getInstance().addLogMessage(mess);
+            if(p!=null){
+                int px = (int) p.getX();
+                int py = (int) p.getY();
+                SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
+                FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
+                String mess = "";
+                if(target!=null){
+                    target.drawDraft(hiddenMark);
+                    String fruit = hiddenMark.name();
+                    mess = "Anchor! The " + fruit + " nearby is revealed.";
+                }
+            }
+
+
+            //ControlPane.getInstance().addLogMessage(mess);
         }
         else if(shovelMode == ShovelMode.TREASURE){
             SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
-            String mess = "Treasure! There is a " + s.name() + " nearby.";
+            String mess = "";
+            if(s!=null)
+                mess = "Treasure! There is a " + s.name() + " nearby.";
+            else
+                mess = "Treasure! There is no fruit nearby.";
             ControlPane.getInstance().addLogMessage(mess);
         }
         Image correctMark = drawCorrectState(mark);
@@ -85,8 +107,11 @@ public class FruitSquare extends Pane {
         }
 
         GameLogic.getInstance().turnUse();
+        if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
         ControlPane.getInstance().updateScore();
         ControlPane.getInstance().updateTurn();
+        ControlPane.getInstance().updateLastPoints(scoreGained);
+        ControlPane.getInstance().updateBombShield();
 
     }
 
@@ -100,9 +125,19 @@ public class FruitSquare extends Pane {
         setDrawn(true);
     }
 
-    public void drawDraft(){
+    public void drawDraft(SquareMark mark){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
-        SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
+        if(state != SquareState.CONCEALED) return;
+        if(draftView != null)  this.getChildren().remove(draftView);
+
+        Image img = drawCorrectState(mark);
+        draftView = new ImageView(img);
+        draftView.setOpacity(0.4);
+        draftView.setFitWidth(60);
+        draftView.setFitHeight(60);
+        draftView.setLayoutX(20);
+        draftView.setLayoutY(20);
+        this.getChildren().add(draftView);
 
     }
 
@@ -118,14 +153,17 @@ public class FruitSquare extends Pane {
         else if(mark == SquareMark.PUMPKIN) return IMGPumpkin;
         else if(mark == SquareMark.POMEGRANATE) return IMGPomegranate;
         else if(mark == SquareMark.EMPTY) return IMGDestroy;
-        else return IMG404;
+        else return IMGSand;
     }
 
     public void updateImage(){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
         GameObject[][] grid = GameLogic.getInstance().getGrid();
-        if(grid[x][y].isRevealed() && grid[x][y]!=null){
+        if(state!=SquareState.CONCEALED){
+            clearDraft();
+        }
+        if(grid[x][y]!=null && grid[x][y].isRevealed()){
            Image correctMark = drawCorrectState(mark);
            draw(correctMark, Color.AQUA);
         }
@@ -133,6 +171,12 @@ public class FruitSquare extends Pane {
             draw(IMGDestroy, Color.RED);
         }
         else initializeCellColor();
+    }
+    public void clearDraft(){
+        if(draftView != null){
+            this.getChildren().remove(draftView);
+            draftView = null;
+        }
     }
 
     public int getX() {

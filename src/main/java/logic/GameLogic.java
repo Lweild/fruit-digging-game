@@ -1,5 +1,6 @@
 package logic;
 
+import gui.FruitSquarePane;
 import model.*;
 
 import java.awt.*;
@@ -10,6 +11,7 @@ public class GameLogic {
     private GameObject[][] grid = new GameObject[7][7];
     private SquareState[][] squareStates = new SquareState[7][7];
     private SquareMark[][] squareMarks = new SquareMark[7][7];
+    private FruitSquarePane uiPane;
     private int points = 0;
     private int turns = 0;
     private int T2 = 0;
@@ -26,8 +28,7 @@ public class GameLogic {
     }
     public void newGame(){
         isGameEnd = pointFive = half = bombProtection = T6 = false;
-        turns = 0;
-        T2 = 0;
+        turns = points = T2 = 0;
         ArrayList<GameObject> board = new ArrayList<>();
         for(int i=0;i<10;i++) board.add(new Bomb());
         for(int i=0;i<5;i++) board.add((new Beer()));
@@ -51,6 +52,11 @@ public class GameLogic {
                 squareMarks[i][j] = obj.getMark();
             }
         }
+        if(uiPane!=null){
+            uiPane.refreshAll();
+            this.uiPane.clearAllDraft();
+        }
+
     }
 
     public void cycleShovelMode(){
@@ -219,6 +225,10 @@ public class GameLogic {
 
     public void turnUse(){
         turns++;
+    }
+
+    public void setUiPane(FruitSquarePane uiPane) {
+        this.uiPane = uiPane;
     }
 
     public int getTurns() {

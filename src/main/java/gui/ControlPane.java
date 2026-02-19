@@ -18,8 +18,11 @@ public class ControlPane extends VBox {
 
     private Text turns;
     private Text score;
+    private Text lastPoints;
+    private Text bombShield;
     private Button shovel;
     private ListView<String> gameLog;
+    private Button newGame;
     public ControlPane(){
         this.setPadding(new Insets(15));
         this.setSpacing(15);
@@ -29,13 +32,23 @@ public class ControlPane extends VBox {
         initializeText();
         initializeShovel();
         initializeGameLog();
+        initializeNewGame();
 
-
+    }
+    public void reset(){
+        gameLog.getItems().clear();
+        updateScore();
+        updateTurn();
+        updateBombShield();
+        updateLastPoints(0);
     }
     private void initializeText(){
         score = new Text("Score: 0");
         turns = new Text("Turns: 0/15");
-        this.getChildren().addAll(turns, score);
+        lastPoints = new Text("+ 0");
+        bombShield = new Text("Bomb Protection: Inactive");
+
+        this.getChildren().addAll(turns, score, lastPoints, bombShield);
     }
     private void initializeShovel(){
         shovel = new Button("Mode: " + GameLogic.getInstance().getShovelModeName());
@@ -54,6 +67,14 @@ public class ControlPane extends VBox {
         gameLog.setFocusTraversable(false);
         this.getChildren().add(gameLog);
     }
+    private void initializeNewGame(){
+        newGame = new Button("New Game");
+        newGame.setOnAction(e -> {
+            GameLogic.getInstance().newGame();
+            reset();
+        });
+        this.getChildren().add(newGame);
+    }
     public static ControlPane getInstance(){
         if(instance == null) instance = new ControlPane();
         return instance;
@@ -66,5 +87,16 @@ public class ControlPane extends VBox {
     }
     public void addLogMessage(String message){
         gameLog.getItems().addLast(message);
+    }
+    public void updateLastPoints(int gained){
+        lastPoints.setText("+ " + gained);
+    }
+    public void updateBombShield(){
+        if(GameLogic.getInstance().isBombProtection()){
+            bombShield.setText("Bomb Protection: Active");
+        }
+        else{
+            bombShield.setText("Bomb Protection: Inactive");
+        }
     }
 }
