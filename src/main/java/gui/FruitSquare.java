@@ -45,7 +45,7 @@ public class FruitSquare extends Pane {
     public void initializeCellColor(){
         BackgroundFill bgFill = new BackgroundFill(baseColor, CornerRadii.EMPTY, Insets.EMPTY);
         this.setBackground(new Background(bgFill));
-        draw(IMGSand, Color.YELLOW);
+        draw(IMGSand, baseColor);
         setDrawn(false);
     }
     private void onClickHandler(){
@@ -117,11 +117,13 @@ public class FruitSquare extends Pane {
 
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);
-        BackgroundFill[] backgroundFills = {backgroundFill};
         BackgroundSize bgSize = new BackgroundSize(100, 100, false, false, false, false);
-        BackgroundImage bgImg = new BackgroundImage(image, null, null,null, bgSize);
-        BackgroundImage[] bgImgs = {bgImg};
-        this.setBackground(new Background(backgroundFills, bgImgs));
+        BackgroundImage sandLayer = new BackgroundImage(IMGSand, null, null,null, bgSize);
+        BackgroundImage objectLayer = new BackgroundImage(image, null, null, null, bgSize);
+        this.setBackground(new Background(
+                new BackgroundFill[]{backgroundFill},
+                new BackgroundImage[]{sandLayer, objectLayer}
+        ));
         setDrawn(true);
     }
 
