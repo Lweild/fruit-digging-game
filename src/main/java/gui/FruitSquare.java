@@ -59,20 +59,16 @@ public class FruitSquare extends Pane {
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
         if(GameLogic.getInstance().checkGameEnd()) return;
         if(state == SquareState.SECURED || state == SquareState.DESTROYED) return;
-        int scoreBefore = GameLogic.getInstance().getPoints();
-        GameLogic.getInstance().updateState(x,y, SquareState.SECURED);
-        GameObject obj = GameLogic.getInstance().getGrid()[x][y];
-        obj.onDig();
-        int scoreAfter = GameLogic.getInstance().getPoints();
-        int scoreGained = scoreAfter - scoreBefore;
+
+        int scoreGained = scoreHandler();
 
         if(mark==SquareMark.BOMB || mark==SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
                 ((FruitSquarePane) this.getParent()).refreshAll();
             }
         }
-        ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
 
+        ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
         if(shovelMode == ShovelMode.MINES) MinesModeHandler();
         else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
         else if(shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
@@ -80,15 +76,19 @@ public class FruitSquare extends Pane {
         Image correctMark = drawCorrectState(mark);
         draw(correctMark, Color.AQUA);
 
-        GameLogic.getInstance().turnUse();
-        if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
-        ControlPane.getInstance().updateScore();
-        ControlPane.getInstance().updateTurn();
-        ControlPane.getInstance().updateLastPoints(scoreGained);
-        ControlPane.getInstance().updateBombShield();
+        turnHandler(scoreGained);
     }
 
-    public void MinesModeHandler(){
+    private int scoreHandler(){
+        int scoreBefore = GameLogic.getInstance().getPoints();
+        GameLogic.getInstance().updateState(x,y, SquareState.SECURED);
+        GameObject obj = GameLogic.getInstance().getGrid()[x][y];
+        obj.onDig();
+        int scoreAfter = GameLogic.getInstance().getPoints();
+        return scoreAfter - scoreBefore;
+    }
+
+    private void MinesModeHandler(){
         int bombs = GameLogic.getInstance().minesMode(this.x,this.y);
         String b = "";
         if(bombs>1) b = "bombs";else b = "bomb";
@@ -98,7 +98,7 @@ public class FruitSquare extends Pane {
         getAmountOfMines();
     }
 
-    public void AnchorModeHandler(){
+    private void AnchorModeHandler(){
         Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
         if(p!=null){
             int px = (int) p.getX();
@@ -115,7 +115,7 @@ public class FruitSquare extends Pane {
         }
     }
 
-    public void TreasureModeHandler(){
+    private void TreasureModeHandler(){
         SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
         String mess = "";
         if(s!=null)
@@ -126,6 +126,14 @@ public class FruitSquare extends Pane {
         getMostValuableFruit();
     }
 
+    private void turnHandler(int scoreGained){
+        GameLogic.getInstance().turnUse();
+        if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
+        ControlPane.getInstance().updateScore();
+        ControlPane.getInstance().updateTurn();
+        ControlPane.getInstance().updateLastPoints(scoreGained);
+        ControlPane.getInstance().updateBombShield();
+    }
 
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);
