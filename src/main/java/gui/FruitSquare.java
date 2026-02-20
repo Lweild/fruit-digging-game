@@ -73,15 +73,12 @@ public class FruitSquare extends Pane {
         }
         ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
 
-        if(shovelMode == ShovelMode.MINES) MinesMode();
-        else if(shovelMode == ShovelMode.ANCHOR) AnchorMode();
-        else if(shovelMode == ShovelMode.TREASURE) TreasureMode();
+        if(shovelMode == ShovelMode.MINES) MinesModeHandler();
+        else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
+        else if(shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
 
         Image correctMark = drawCorrectState(mark);
         draw(correctMark, Color.AQUA);
-        if(this.getParent() instanceof FruitSquarePane){
-            ((FruitSquarePane) this.getParent()).refreshAll();
-        }
 
         GameLogic.getInstance().turnUse();
         if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
@@ -89,10 +86,9 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().updateTurn();
         ControlPane.getInstance().updateLastPoints(scoreGained);
         ControlPane.getInstance().updateBombShield();
-
     }
 
-    public void MinesMode(){
+    public void MinesModeHandler(){
         int bombs = GameLogic.getInstance().minesMode(this.x,this.y);
         String b = "";
         if(bombs>1) b = "bombs";else b = "bomb";
@@ -102,7 +98,7 @@ public class FruitSquare extends Pane {
         getAmountOfMines();
     }
 
-    public void AnchorMode(){
+    public void AnchorModeHandler(){
         Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
         if(p!=null){
             int px = (int) p.getX();
@@ -115,13 +111,11 @@ public class FruitSquare extends Pane {
                 String fruit = hiddenMark.name();
                 mess = "Anchor! The " + fruit + " nearby is revealed.";
             }
+            ControlPane.getInstance().addLogMessage(mess);
         }
-
-
-        //ControlPane.getInstance().addLogMessage(mess);
     }
 
-    public void TreasureMode(){
+    public void TreasureModeHandler(){
         SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
         String mess = "";
         if(s!=null)
@@ -142,7 +136,6 @@ public class FruitSquare extends Pane {
                 new BackgroundFill[]{backgroundFill},
                 new BackgroundImage[]{sandLayer, objectLayer}
         ));
-
         setDrawn(true);
     }
 
@@ -150,7 +143,6 @@ public class FruitSquare extends Pane {
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         if(state != SquareState.CONCEALED) return;
         if(draftView != null)  this.getChildren().remove(draftView);
-
         Image img = drawCorrectState(mark);
         draftView = new ImageView(img);
         draftView.setOpacity(0.4);
@@ -158,7 +150,6 @@ public class FruitSquare extends Pane {
         draftView.setFitHeight(60);
         draftView.setLayoutX(20);
         draftView.setLayoutY(20);
-
         this.getChildren().add(draftView);
     }
 
@@ -211,9 +202,6 @@ public class FruitSquare extends Pane {
 
     public void getMostValuableFruit(){
         SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
-        Pane p = new Pane();
-        p.prefHeight(20);
-        p.prefWidth(20);
         Image i;
         if(s == SquareMark.PAPAYA) i = IMGPapaya;
         else if(s == SquareMark.PEACH) i =  IMGPeach;
@@ -227,11 +215,10 @@ public class FruitSquare extends Pane {
         ImageView iv = new ImageView(i);
         iv.setFitWidth(20);
         iv.setFitHeight(20);
-        p.getChildren().add(iv);
 //        Text temp = new Text(s.name());
 //        temp.setFont(Font.font(15));
 //        p.getChildren().add(temp);
-        this.getChildren().add(p);
+        this.getChildren().add(iv);
     }
 
     public int getX() {
