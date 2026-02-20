@@ -33,6 +33,7 @@ public class FruitSquare extends Pane {
     //private static final Image IMG404 = new Image("image/unnamed.png");
     private static final Image IMGDestroy = new Image("image/destroy.png");
     private static final Image IMGSand = new Image("image/sand.png");
+    private static final Image IMGCross = new Image("image/cross.png");
 
     public FruitSquare(int x, int y){
         setX(x);
@@ -69,6 +70,7 @@ public class FruitSquare extends Pane {
         }
 
         this.getChildren().clear();
+
         ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
         if(shovelMode == ShovelMode.MINES) MinesModeHandler();
         else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
@@ -220,7 +222,7 @@ public class FruitSquare extends Pane {
         else if(s == SquareMark.POMELO) i =  IMGPomelo;
         else if(s == SquareMark.PUMPKIN) i =  IMGPumpkin;
         else if(s == SquareMark.POMEGRANATE) i =  IMGPomegranate;
-        else i =  IMGSand; // get me crossed mark later
+        else i =  IMGCross;
         ImageView iv = new ImageView(i);
         iv.setFitWidth(20);
         iv.setFitHeight(20);
