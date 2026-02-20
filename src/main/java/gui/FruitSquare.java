@@ -68,6 +68,7 @@ public class FruitSquare extends Pane {
             }
         }
 
+        this.getChildren().clear();
         ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
         if(shovelMode == ShovelMode.MINES) MinesModeHandler();
         else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
