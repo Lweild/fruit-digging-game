@@ -65,47 +65,18 @@ public class FruitSquare extends Pane {
         obj.onDig();
         int scoreAfter = GameLogic.getInstance().getPoints();
         int scoreGained = scoreAfter - scoreBefore;
+
         if(mark==SquareMark.BOMB || mark==SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
                 ((FruitSquarePane) this.getParent()).refreshAll();
             }
         }
         ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
-        if(shovelMode == ShovelMode.MINES){
-            int bombs = GameLogic.getInstance().minesMode(this.x,this.y);
-            String b = "";
-            if(bombs>1) b = "bombs";else b = "bomb";
-            String mess = "Mines! There are " + bombs + " " + b + " nearby.";
-            if(bombs==0) mess = "Mines! There are no bomb nearby.";
-            ControlPane.getInstance().addLogMessage(mess);
-        }
-        else if(shovelMode == ShovelMode.ANCHOR){
-            Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
-            if(p!=null){
-                int px = (int) p.getX();
-                int py = (int) p.getY();
-                SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
-                FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
-                String mess = "";
-                if(target!=null){
-                    target.drawDraft(hiddenMark);
-                    String fruit = hiddenMark.name();
-                    mess = "Anchor! The " + fruit + " nearby is revealed.";
-                }
-            }
 
+        if(shovelMode == ShovelMode.MINES) MinesMode();
+        else if(shovelMode == ShovelMode.ANCHOR) AnchorMode();
+        else if(shovelMode == ShovelMode.TREASURE) TreasureMode();
 
-            //ControlPane.getInstance().addLogMessage(mess);
-        }
-        else if(shovelMode == ShovelMode.TREASURE){
-            SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
-            String mess = "";
-            if(s!=null)
-                mess = "Treasure! There is a " + s.name() + " nearby.";
-            else
-                mess = "Treasure! There is no fruit nearby.";
-            ControlPane.getInstance().addLogMessage(mess);
-        }
         Image correctMark = drawCorrectState(mark);
         draw(correctMark, Color.AQUA);
         if(this.getParent() instanceof FruitSquarePane){
@@ -120,6 +91,47 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().updateBombShield();
 
     }
+
+    public void MinesMode(){
+        int bombs = GameLogic.getInstance().minesMode(this.x,this.y);
+        String b = "";
+        if(bombs>1) b = "bombs";else b = "bomb";
+        String mess = "Mines! There are " + bombs + " " + b + " nearby.";
+        if(bombs==0) mess = "Mines! There are no bomb nearby.";
+        ControlPane.getInstance().addLogMessage(mess);
+        getAmountOfMines();
+    }
+
+    public void AnchorMode(){
+        Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
+        if(p!=null){
+            int px = (int) p.getX();
+            int py = (int) p.getY();
+            SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
+            FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
+            String mess = "";
+            if(target!=null){
+                target.drawDraft(hiddenMark);
+                String fruit = hiddenMark.name();
+                mess = "Anchor! The " + fruit + " nearby is revealed.";
+            }
+        }
+
+
+        //ControlPane.getInstance().addLogMessage(mess);
+    }
+
+    public void TreasureMode(){
+        SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
+        String mess = "";
+        if(s!=null)
+            mess = "Treasure! There is a " + s.name() + " nearby.";
+        else
+            mess = "Treasure! There is no fruit nearby.";
+        ControlPane.getInstance().addLogMessage(mess);
+        getMostValuableFruit();
+    }
+
 
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);
@@ -146,12 +158,11 @@ public class FruitSquare extends Pane {
         draftView.setFitHeight(60);
         draftView.setLayoutX(20);
         draftView.setLayoutY(20);
+
         this.getChildren().add(draftView);
     }
 
     public Image drawCorrectState(SquareMark mark){
-        AmountOfMines();
-
         if(mark == SquareMark.BOMB) return IMGBomb;
         else if(mark == SquareMark.BEER) return IMGBeer;
         else if(mark == SquareMark.PAPAYA) return IMGPapaya;
@@ -190,12 +201,37 @@ public class FruitSquare extends Pane {
         }
     }
 
-    public void AmountOfMines(){
+    public void getAmountOfMines(){
         Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
         t.setY(17);
         t.setFont(Font.font(20));
         t.setFill(Color.WHITE);
         this.getChildren().add(t);
+    }
+
+    public void getMostValuableFruit(){
+        SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
+        Pane p = new Pane();
+        p.prefHeight(20);
+        p.prefWidth(20);
+        Image i;
+        if(s == SquareMark.PAPAYA) i = IMGPapaya;
+        else if(s == SquareMark.PEACH) i =  IMGPeach;
+        else if(s == SquareMark.PEAR) i =  IMGPear;
+        else if(s == SquareMark.PINEAPPLE) i =  IMGPineapple;
+        else if(s == SquareMark.PLUM) i =  IMGPlum;
+        else if(s == SquareMark.POMELO) i =  IMGPomelo;
+        else if(s == SquareMark.PUMPKIN) i =  IMGPumpkin;
+        else if(s == SquareMark.POMEGRANATE) i =  IMGPomegranate;
+        else i =  IMGSand; // get me crossed mark later
+        ImageView iv = new ImageView(i);
+        iv.setFitWidth(20);
+        iv.setFitHeight(20);
+        p.getChildren().add(iv);
+//        Text temp = new Text(s.name());
+//        temp.setFont(Font.font(15));
+//        p.getChildren().add(temp);
+        this.getChildren().add(p);
     }
 
     public int getX() {

@@ -4,10 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -73,6 +70,16 @@ public class ControlPane extends VBox {
 
     private void initializeNewGame(){
         newGame = new Button("New Game");
+        newGame.setPrefWidth(150);
+        newGame.setPrefHeight(40);
+        newGame.setFont(Font.font(15));
+        newGame.setStyle(
+                "-fx-border-color: black;" +
+                "-fx-border-width: 2px;" +
+                "-fx-border-radius: 5px;" +
+                "-fx-border-radius: 15px;" +
+                "-fx-background-radius: 15px;"
+        );
         newGame.setOnAction(e -> {
             GameLogic.getInstance().newGame();
             reset();
