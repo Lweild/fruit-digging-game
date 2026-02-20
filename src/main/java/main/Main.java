@@ -12,11 +12,14 @@ import logic.GameLogic;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
-//        TitleScreen titleScreen = new TitleScreen(primaryStage);
-//        primaryStage.setTitle("Fruit Square Game");
-//        primaryStage.setScene(titleScreen.getScene());
-//        primaryStage.setResizable(false);
-//        primaryStage.show();
+        TitleScreen titleScreen = new TitleScreen(primaryStage);
+        primaryStage.setTitle("Fruit Square Game");
+        primaryStage.setScene(titleScreen.getScene());
+        primaryStage.setResizable(true);
+        primaryStage.show();
+
+    }
+    public static void mainScreen(Stage primaryStage){
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
         ControlPane controlPane = ControlPane.getInstance();
         GameLogic.getInstance().setUiPane(fruitSquarePane);
@@ -26,6 +29,7 @@ public class Main extends Application {
         primaryStage.setTitle("Fruit Digging Game");
         primaryStage.setScene(scene);
         primaryStage.show();
+        primaryStage.setResizable(true);
     }
 
     public static void main(String[] args) {

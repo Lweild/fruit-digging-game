@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import main.Main;
 
 public class TitleScreen {
 
@@ -37,6 +38,7 @@ public class TitleScreen {
         startBtn.setLayoutY(20);
         startBtn.setOnAction(e -> {
             System.out.println("Switching to Game Scene...");
+            Main.mainScreen(stage);
         });
 
         Button tutorialBtn = createInvisibleButton(175, 45);
