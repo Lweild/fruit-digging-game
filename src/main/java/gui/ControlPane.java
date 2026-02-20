@@ -33,8 +33,8 @@ public class ControlPane extends VBox {
         initializeShovel();
         initializeGameLog();
         initializeNewGame();
-
     }
+
     public void reset(){
         gameLog.getItems().clear();
         updateScore();
@@ -42,6 +42,7 @@ public class ControlPane extends VBox {
         updateBombShield();
         updateLastPoints(0);
     }
+
     private void initializeText(){
         score = new Text("Score: 0");
         turns = new Text("Turns: 0/15");
@@ -50,6 +51,7 @@ public class ControlPane extends VBox {
 
         this.getChildren().addAll(turns, score, lastPoints, bombShield);
     }
+
     private void initializeShovel(){
         shovel = new Button("Mode: " + GameLogic.getInstance().getShovelModeName());
         shovel.setPrefWidth(200);
@@ -61,12 +63,14 @@ public class ControlPane extends VBox {
         });
         this.getChildren().add(shovel);
     }
+
     private void initializeGameLog(){
         gameLog = new ListView<>();
         gameLog.setPrefHeight(300);
         gameLog.setFocusTraversable(false);
         this.getChildren().add(gameLog);
     }
+
     private void initializeNewGame(){
         newGame = new Button("New Game");
         newGame.setOnAction(e -> {
@@ -75,6 +79,7 @@ public class ControlPane extends VBox {
         });
         this.getChildren().add(newGame);
     }
+
     public static ControlPane getInstance(){
         if(instance == null) instance = new ControlPane();
         return instance;

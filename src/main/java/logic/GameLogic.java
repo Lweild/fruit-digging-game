@@ -63,8 +63,8 @@ public class GameLogic {
         ShovelMode[] modes = ShovelMode.values();
         int next = (shovelMode.ordinal()+1) % modes.length;
         shovelMode = modes[next];
-
     }
+
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
             return "Mines";
@@ -74,6 +74,7 @@ public class GameLogic {
             return "Treasure";
         else return "Unknown";
     }
+
     public boolean checkGameEnd(){
         return turns >= 15;
     }
@@ -89,6 +90,7 @@ public class GameLogic {
         }
         return count;
     }
+
     public Point anchorMode(int x, int y){
         Point ans = null;
         int minPoint = Integer.MAX_VALUE;
@@ -108,6 +110,7 @@ public class GameLogic {
         }
         return ans;
     }
+
     public SquareMark treasureMode(int x, int y){
         SquareMark ans = null;
         int maxPoint = -1;

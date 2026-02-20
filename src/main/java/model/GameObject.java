@@ -12,9 +12,9 @@ public abstract class GameObject {
         this.y = y;
         this.points = points;
     }
-    public GameObject(){
 
-    }
+    public GameObject(){}
+
     public int pointAfterMulti(int add){
         double multi = 1.0;
         if(GameLogic.getInstance().isPointFive()) {
@@ -27,6 +27,7 @@ public abstract class GameObject {
         }
         return (int) (add * multi);
     }
+
     public abstract void onDig();
     public abstract SquareMark getMark();
     public int getX() {

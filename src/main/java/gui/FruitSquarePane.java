@@ -44,6 +44,7 @@ public class FruitSquarePane extends GridPane {
         }
         return null;
     }
+
     public void clearAllDraft(){
         for(FruitSquare f:allCells)
             f.clearDraft();
@@ -57,5 +58,4 @@ public class FruitSquarePane extends GridPane {
             f.updateImage();
         }
     }
-
 }

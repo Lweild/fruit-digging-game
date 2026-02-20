@@ -5,6 +5,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import logic.GameLogic;
 import logic.ShovelMode;
 import logic.SquareMark;
@@ -31,6 +33,7 @@ public class FruitSquare extends Pane {
     //private static final Image IMG404 = new Image("image/unnamed.png");
     private static final Image IMGDestroy = new Image("image/destroy.png");
     private static final Image IMGSand = new Image("image/sand.png");
+
     public FruitSquare(int x, int y){
         setX(x);
         setY(y);
@@ -42,12 +45,15 @@ public class FruitSquare extends Pane {
         initializeCellColor();
         setOnMouseClicked(e -> onClickHandler());
     }
+
     public void initializeCellColor(){
+        this.getChildren().clear();
         BackgroundFill bgFill = new BackgroundFill(baseColor, CornerRadii.EMPTY, Insets.EMPTY);
         this.setBackground(new Background(bgFill));
         draw(IMGSand, baseColor);
         setDrawn(false);
     }
+
     private void onClickHandler(){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
@@ -124,6 +130,7 @@ public class FruitSquare extends Pane {
                 new BackgroundFill[]{backgroundFill},
                 new BackgroundImage[]{sandLayer, objectLayer}
         ));
+
         setDrawn(true);
     }
 
@@ -140,10 +147,11 @@ public class FruitSquare extends Pane {
         draftView.setLayoutX(20);
         draftView.setLayoutY(20);
         this.getChildren().add(draftView);
-
     }
 
     public Image drawCorrectState(SquareMark mark){
+        AmountOfMines();
+
         if(mark == SquareMark.BOMB) return IMGBomb;
         else if(mark == SquareMark.BEER) return IMGBeer;
         else if(mark == SquareMark.PAPAYA) return IMGPapaya;
@@ -174,11 +182,20 @@ public class FruitSquare extends Pane {
         }
         else initializeCellColor();
     }
+
     public void clearDraft(){
         if(draftView != null){
             this.getChildren().remove(draftView);
             draftView = null;
         }
+    }
+
+    public void AmountOfMines(){
+        Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
+        t.setY(17);
+        t.setFont(Font.font(20));
+        t.setFill(Color.WHITE);
+        this.getChildren().add(t);
     }
 
     public int getX() {
