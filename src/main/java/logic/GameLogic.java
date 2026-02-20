@@ -143,6 +143,7 @@ public class GameLogic {
             }
         }
     }
+
     public void pointAdd(int n){
         points+=n;
     }

@@ -4,7 +4,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import logic.SquareMark;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 public class FruitSquarePane extends GridPane {
@@ -54,8 +56,18 @@ public class FruitSquarePane extends GridPane {
         return allCells;
     }
     public void refreshAll(){
-        for(FruitSquare f:allCells){
+        for(FruitSquare f : allCells){
             f.updateImage();
+        }
+    }
+
+    public void refreshAround(int x,int y){
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    allCells.get(i*7+j).updateImage();
+                }
+            }
         }
     }
 }

@@ -19,6 +19,7 @@ public class Bomb extends GameObject {
             return;
         }
         GameLogic.getInstance().bombTrigger(getX(), getY());
+
     }
 
     @Override
