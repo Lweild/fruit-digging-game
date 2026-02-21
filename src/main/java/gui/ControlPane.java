@@ -69,7 +69,6 @@ public class ControlPane extends VBox {
             GameLogic.getInstance().setShovelToTreasures();
         });
 
-
         shovel = new HBox();
         shovel.setPrefWidth(200);
         shovel.setPrefHeight(buttonSize);

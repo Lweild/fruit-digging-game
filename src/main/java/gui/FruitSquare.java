@@ -1,11 +1,14 @@
 package gui;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import logic.GameLogic;
 import logic.ShovelMode;
@@ -178,7 +181,6 @@ public class FruitSquare extends Pane {
         else if(mark == SquareMark.EMPTY) return IMGDestroy;
         else return IMGSand;
     }
-
     public void updateImage(){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
@@ -197,20 +199,33 @@ public class FruitSquare extends Pane {
             initializeCellColor();
         }
     }
-
     public void clearDraft(){
         if(draftView != null){
             this.getChildren().remove(draftView);
             draftView = null;
         }
     }
-
     public void showAmountOfMines(){
+        double picSize = 25;
+        StackPane box = new StackPane();
+        box.setPrefSize(picSize,picSize);
+        box.setAlignment(Pos.CENTER);
+//        box.setLayoutY(-5);
+
+        ImageView iv = new ImageView(IMGBomb);
+        iv.setFitHeight(picSize);
+        iv.setFitWidth(picSize);
+
+
         Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
-        t.setY(17);
-        t.setFont(Font.font(20));
+        t.setFont(Font.font("Arial", FontWeight.BOLD, picSize / 2));
         t.setFill(Color.WHITE);
-        this.getChildren().add(t);
+        t.setTranslateX(-2.5);
+        t.setTranslateY(1.5);
+
+        box.getChildren().addAll(iv,t);
+
+        this.getChildren().add(box);
     }
 
     public void showMostValuableFruit(){
