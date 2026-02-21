@@ -76,10 +76,8 @@ public class FruitSquarePane extends GridPane {
             int j = y + arrayY[idx];
             if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
                 SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
-                if(state!=SquareState.DESTROYED) continue;
                 int index = i*7+j;
-
-                    allCells.get(index).updateImage();
+                allCells.get(index).updateImage();
 
             }
         }
