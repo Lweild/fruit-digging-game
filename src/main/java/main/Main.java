@@ -18,6 +18,7 @@ public class Main extends Application {
         primaryStage.setTitle("Fruit Square Game");
         primaryStage.setScene(titleScreen.getScene());
         primaryStage.setResizable(true);
+        SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         primaryStage.show();
     }
     public static void mainScreen(Stage primaryStage){
