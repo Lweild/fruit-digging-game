@@ -54,7 +54,8 @@ public class GameLogic {
         }
         if(uiPane!=null){
             uiPane.refreshAll();
-            this.uiPane.clearAllDraft();
+            uiPane.clearAllDraft();
+            uiPane.setCursorImage();
         }
 
     }
@@ -67,14 +68,17 @@ public class GameLogic {
 
     public void setShovelToMines(){
         shovelMode = ShovelMode.MINES;
+        uiPane.setCursorImage();
     }
 
     public void setShovelToAnchors(){
         shovelMode = ShovelMode.ANCHOR;
+        uiPane.setCursorImage();
     }
 
     public void setShovelToTreasures(){
         shovelMode = ShovelMode.TREASURE;
+        uiPane.setCursorImage();
     }
 
     public String getShovelModeName(){

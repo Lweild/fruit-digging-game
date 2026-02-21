@@ -3,6 +3,7 @@ package gui;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
+import javafx.scene.ImageCursor;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -57,7 +58,6 @@ public class FruitSquare extends Pane {
         draw(IMGSand, baseColor);
         setDrawn(false);
     }
-
     private void onClickHandler(){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
@@ -91,7 +91,6 @@ public class FruitSquare extends Pane {
 
         turnHandler(scoreGained);
     }
-
     private int scoreHandler(){
         int scoreBefore = GameLogic.getInstance().getPoints();
         GameLogic.getInstance().updateState(x,y, SquareState.SECURED);
@@ -227,7 +226,6 @@ public class FruitSquare extends Pane {
 
         this.getChildren().add(box);
     }
-
     public void showMostValuableFruit(){
         SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
         Image i;

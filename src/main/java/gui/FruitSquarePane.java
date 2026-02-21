@@ -2,15 +2,23 @@ package gui;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.ImageCursor;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import logic.GameLogic;
+import logic.ShovelMode;
 import logic.SquareMark;
 
 import java.awt.*;
+import java.lang.classfile.instruction.SwitchCase;
 import java.util.ArrayList;
 
 public class FruitSquarePane extends GridPane {
     private ArrayList<FruitSquare> allCells;
+    private static final Image IMGMines = new Image("image/bomb.png");
+    private static final Image IMGAnchor = new Image("image/sand.png");
+    private static final Image IMGTreasure = new Image("image/pear.png");
     public FruitSquarePane(){
         allCells = new ArrayList<FruitSquare>();
         setHgap(8);
@@ -36,6 +44,7 @@ public class FruitSquarePane extends GridPane {
                 this.add(square, i, j);
             }
         }
+        setCursorImage();
     }
 
     public FruitSquare getSquare(int x, int y){
@@ -60,7 +69,6 @@ public class FruitSquarePane extends GridPane {
             f.updateImage();
         }
     }
-
     public void refreshAround(int x,int y){
         for(int i=x-1;i<=x+1;i++){
             for(int j=y-1;j<=y+1;j++){
@@ -68,6 +76,20 @@ public class FruitSquarePane extends GridPane {
                     allCells.get(i*7+j).updateImage();
                 }
             }
+        }
+    }
+    public void setCursorImage(){
+        ShovelMode sm = GameLogic.getInstance().getShovelMode();
+        switch (sm){
+            case MINES:
+                setCursor(new ImageCursor(IMGMines));
+                break;
+            case ANCHOR:
+                setCursor(new ImageCursor(IMGAnchor));
+                break;
+            case TREASURE:
+                setCursor(new ImageCursor(IMGTreasure));
+                break;
         }
     }
 }
