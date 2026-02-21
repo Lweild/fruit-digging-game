@@ -72,44 +72,18 @@ public class FruitSquarePane extends GridPane {
         int arrayX[] = {-1,0,-1,1,-1,1,0,1};
         int arrayY[] = {-1,-1,0,-1,1,0,1,1};
 
-//        int arrayX[] = {-1,0,1,1,1,0,-1,-1};
-//        int arrayY[] = {-1,-1,-1,0,1,1,1,0};
+        for(int idx = 0; idx < 8; idx++){
+            int i = x + arrayX[idx];
+            int j = y + arrayY[idx];
+            if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
+                if(state!=SquareState.DESTROYED) continue;
+                int index = i*7+j;
 
-        Thread t = new Thread(()->{
-            for(int idx = 0; idx < 8; idx++){
-                int i = x + arrayX[idx];
-                int j = y + arrayY[idx];
-                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
-                    SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
-                    if(state!=SquareState.DESTROYED) continue;
-                    int index = i*7+j;
-                    try {
-                        Thread.sleep(30);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    Platform.runLater(()->{
-                        allCells.get(index).updateImage();
-                    });
-                }
+                    allCells.get(index).updateImage();
+
             }
-//            for(int i=x-1;i<=x+1;i++){
-//                for(int j=y-1;j<=y+1;j++){
-//                    if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
-//                        int index = i*7+j;
-//                        try {
-//                            Thread.sleep(30);
-//                        } catch (InterruptedException e) {
-//                            e.printStackTrace();
-//                        }
-//                        Platform.runLater(()->{
-//                            allCells.get(index).updateImage();
-//                        });
-//                    }
-//                }
-//            }
-        });
-        t.start();
+        }
     }
     public void setCursorImage(){
         ShovelMode sm = GameLogic.getInstance().getShovelMode();

@@ -213,6 +213,15 @@ public class GameLogic {
 
     public void setPointFive(boolean pointFive) {
         this.pointFive = pointFive;
+        if(pointFive) {
+            if (!powerUpList.contains("pointFive")) {
+                powerUpList.add("pointFive");
+            }
+        }
+        else {
+            powerUpList.remove("pointFive");
+        }
+        ControlPane.getInstance().updatePowerUpPane();
     }
 
     public boolean isHalf() {
@@ -221,6 +230,15 @@ public class GameLogic {
 
     public void setHalf(boolean half) {
         this.half = half;
+        if(half) {
+            if (!powerUpList.contains("half")) {
+                powerUpList.add("half");
+            }
+        }
+        else {
+            powerUpList.remove("half");
+        }
+        ControlPane.getInstance().updatePowerUpPane();
     }
 
     public boolean isBombProtection() {

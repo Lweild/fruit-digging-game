@@ -30,10 +30,6 @@ public class PowerUpPane extends VBox {
         getChildren().addAll(header,powerBox);
     }
 
-//    public void refresh(){
-//        powerBox.getChildren().clear();
-//    }
-
     public void updatePowerPane(){
         powerBox.getChildren().clear();
         for(String power : GameLogic.getInstance().getPowerUpList()){

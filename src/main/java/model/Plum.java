@@ -13,8 +13,7 @@ public class Plum extends GameObject {
     }
     @Override
     public void onDig() {
-
-        GameLogic.getInstance().pointAdd(points);
+        GameLogic.getInstance().pointAdd(pointAfterMulti(points));
     }
 
     @Override
