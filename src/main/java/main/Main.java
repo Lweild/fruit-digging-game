@@ -5,6 +5,7 @@ import gui.FruitSquarePane;
 import gui.PowerUpPane;
 import gui.TitleScreen;
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -24,6 +25,7 @@ public class Main extends Application {
         ControlPane controlPane = ControlPane.getInstance();
         GameLogic.getInstance().setUiPane(fruitSquarePane);
         HBox root = new HBox(-2);
+        root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(fruitSquarePane,controlPane);
         Scene scene = new Scene(root);
         primaryStage.setTitle("Fruit Digging Game");

@@ -56,25 +56,18 @@ public class ControlPane extends VBox {
     }
     private void initializeShovel(){
         double buttonSize = 40;
-
-
+        
         ImageView minesPic = initializeShovelImageView(IMGMines,buttonSize);
         Button minesButton = initializeShovelButton(buttonSize,Color.LIGHTGRAY);
-        minesButton.setOnAction(e-> {
-            GameLogic.getInstance().setShovelToMines();
-        });
+        minesButton.setOnAction(e-> {GameLogic.getInstance().setShovelToMines();});
 
         ImageView anchorPic = initializeShovelImageView(IMGAnchor,buttonSize);
         Button anchorButton = initializeShovelButton(buttonSize,Color.LIGHTBLUE);
-        anchorButton.setOnAction(e-> {
-            GameLogic.getInstance().setShovelToAnchors();
-        });
+        anchorButton.setOnAction(e-> {GameLogic.getInstance().setShovelToAnchors();});
 
         ImageView treasurePic = initializeShovelImageView(IMGTreasure,buttonSize);
         Button treasureButton = initializeShovelButton(buttonSize,Color.LIGHTYELLOW);
-        treasureButton.setOnAction(e->{
-            GameLogic.getInstance().setShovelToTreasures();
-        });
+        treasureButton.setOnAction(e->{GameLogic.getInstance().setShovelToTreasures();});
 
         StackPane minesPane = initializeShovelPane(minesPic,minesButton,buttonSize);
         StackPane anchorPane = initializeShovelPane(anchorPic,anchorButton,buttonSize);
