@@ -1,5 +1,6 @@
 package gui;
 
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
@@ -197,6 +198,7 @@ public class FruitSquare extends Pane {
         else {
             initializeCellColor();
         }
+
     }
     public void clearDraft(){
         if(draftView != null){

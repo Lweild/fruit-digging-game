@@ -25,7 +25,7 @@ public class ControlPane extends VBox {
         this.setSpacing(15);
         this.setPrefWidth(250);
         this.setAlignment(Pos.TOP_CENTER);
-        this.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+        this.setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
         initializeText();
         initializeShovel();
         initializeGameLog();
