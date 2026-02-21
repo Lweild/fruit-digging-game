@@ -1,5 +1,6 @@
 package model;
 
+import base.GameObject;
 import logic.GameLogic;
 import logic.SquareMark;
 

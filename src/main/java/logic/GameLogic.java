@@ -1,10 +1,10 @@
 package logic;
 
+import base.GameObject;
 import gui.FruitSquarePane;
 import model.*;
 
 import java.awt.*;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 

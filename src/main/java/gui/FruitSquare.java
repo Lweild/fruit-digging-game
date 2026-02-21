@@ -1,10 +1,7 @@
 package gui;
 
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
-import javafx.scene.ImageCursor;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -16,7 +13,7 @@ import logic.GameLogic;
 import logic.ShovelMode;
 import logic.SquareMark;
 import logic.SquareState;
-import model.GameObject;
+import base.GameObject;
 
 import java.awt.*;
 
