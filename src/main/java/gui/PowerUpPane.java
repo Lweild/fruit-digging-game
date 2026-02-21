@@ -68,8 +68,8 @@ public class PowerUpPane extends VBox {
         Text text = new Text(String.valueOf(pomeloCount));
         text.setFont(Font.font("Arial", FontWeight.BOLD, imgSize / 2));
         text.setFill(Color.PURPLE);
-//        t.setTranslateX(-2.5);
-//        t.setTranslateY(1.5);
+//        text.setTranslateX(-2.5);
+//        text.setTranslateY(1.5);
 
         pomeloShow.getChildren().addAll(pomelo, text);
 

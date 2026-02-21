@@ -2,8 +2,11 @@ package gui;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -20,6 +23,9 @@ public class ControlPane extends VBox {
     private ListView<String> gameLog;
     private Button newGame;
     private PowerUpPane powerUpPane;
+    private static final Image IMGMines = new Image("image/Pickax1.png");
+    private static final Image IMGAnchor = new Image("image/Pickax2.png");
+    private static final Image IMGTreasure = new Image("image/Pickax3.png");
     public ControlPane(){
         this.setPadding(new Insets(15));
         this.setSpacing(15);
@@ -50,36 +56,90 @@ public class ControlPane extends VBox {
     }
     private void initializeShovel(){
         double buttonSize = 40;
-        Button Mines = new Button("Mines");
-        Mines.setPrefSize(buttonSize,buttonSize);
-        Mines.setOnAction(e-> {
+
+
+        ImageView minesPic = initializeShovelImageView(IMGMines,buttonSize);
+        Button minesButton = initializeShovelButton(buttonSize,Color.LIGHTGRAY);
+        minesButton.setOnAction(e-> {
             GameLogic.getInstance().setShovelToMines();
         });
 
-        Button Anchor = new Button("Anchor");
-        Anchor.setPrefSize(buttonSize,buttonSize);
-        Anchor.setOnAction(e-> {
+        ImageView anchorPic = initializeShovelImageView(IMGAnchor,buttonSize);
+        Button anchorButton = initializeShovelButton(buttonSize,Color.LIGHTBLUE);
+        anchorButton.setOnAction(e-> {
             GameLogic.getInstance().setShovelToAnchors();
         });
 
-        Button Tressures = new Button("Tressures");
-        Tressures.setPrefSize(buttonSize,buttonSize);
-        Tressures.setOnAction(e->{
+        ImageView treasurePic = initializeShovelImageView(IMGTreasure,buttonSize);
+        Button treasureButton = initializeShovelButton(buttonSize,Color.LIGHTYELLOW);
+        treasureButton.setOnAction(e->{
             GameLogic.getInstance().setShovelToTreasures();
         });
+
+        StackPane minesPane = initializeShovelPane(minesPic,minesButton,buttonSize);
+        StackPane anchorPane = initializeShovelPane(anchorPic,anchorButton,buttonSize);
+        StackPane treasurePane = initializeShovelPane(treasurePic,treasureButton,buttonSize);
 
         shovel = new HBox();
         shovel.setPrefWidth(200);
         shovel.setPrefHeight(buttonSize);
         shovel.setAlignment(Pos.CENTER);
         shovel.setSpacing(buttonSize/5);
-        shovel.getChildren().addAll(Mines,Anchor,Tressures);
+        shovel.getChildren().addAll(minesPane, anchorPane,treasurePane);
 
-//        shovel.setOnAction(e -> {
-//            GameLogic.getInstance().cycleShovelMode();
-//            shovel.setText("Mode: " + GameLogic.getInstance().getShovelModeName());
-//        });
         this.getChildren().add(shovel);
+    }
+    private StackPane initializeShovelPane(ImageView imageView,Button button,double buttonSize){
+        StackPane stackPane = new StackPane();
+        stackPane.setCursor(Cursor.HAND);
+        stackPane.setPrefSize(buttonSize,buttonSize);
+        stackPane.setStyle("""
+            -fx-background-radius: 12;
+            -fx-border-radius: 12;
+            -fx-border-width: 3;
+            -fx-border-color: transparent;
+        """);
+        stackPane.setOnMouseEntered(e -> {
+            stackPane.setOpacity(0.85);
+            stackPane.setStyle("""
+            -fx-border-color: black;
+            -fx-border-width: 2;
+        """);
+        });
+        stackPane.setOnMouseExited(e -> {
+            stackPane.setOpacity(1);
+            stackPane.setStyle("""
+            -fx-border-color: white;
+            -fx-border-width: 0;
+        """);
+        });
+
+        stackPane.setOnMousePressed(e -> {
+            button.fire();
+            stackPane.setScaleX(0.9);
+            stackPane.setScaleY(0.9);
+        });
+        stackPane.setOnMouseReleased(e -> {
+            stackPane.setScaleX(1);
+            stackPane.setScaleY(1);
+        });
+
+        stackPane.getChildren().addAll(button,imageView);
+        return stackPane;
+    }
+    private ImageView initializeShovelImageView(Image image,double buttonSize){
+        ImageView imageView = new ImageView(image);
+        imageView.setFitHeight(buttonSize*.7);
+        imageView.setFitWidth(buttonSize*.7);
+        imageView.setMouseTransparent(true);
+        return imageView;
+    }
+    private Button initializeShovelButton(double buttonSize,Color color){
+        Button button = new Button();
+        button.setPrefSize(buttonSize,buttonSize);
+        button.setBackground(new Background(new BackgroundFill(color,CornerRadii.EMPTY,Insets.EMPTY)));
+        button.setMouseTransparent(true);
+        return button;
     }
     private void initializeGameLog(){
         gameLog = new ListView<>();
@@ -106,12 +166,10 @@ public class ControlPane extends VBox {
         });
         this.getChildren().add(newGame);
     }
-
     public void initializePowerUpPane(){
         powerUpPane = new PowerUpPane();
         this.getChildren().add(powerUpPane);
     }
-
     public static ControlPane getInstance(){
         if(instance == null) instance = new ControlPane();
         return instance;
