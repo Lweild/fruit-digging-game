@@ -48,7 +48,7 @@ public class PowerUpPane extends VBox {
                 continue;
             }
             Text text = new Text(power);
-            System.out.println("adding " + power);
+            //System.out.println("adding " + power);
             powerBox.getChildren().add(text);
         }
         if(pomeloCount>0) {
