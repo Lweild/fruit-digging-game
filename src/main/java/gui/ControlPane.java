@@ -12,7 +12,6 @@ import logic.GameLogic;
 
 public class ControlPane extends VBox {
     private static ControlPane instance;
-
     private Text turns;
     private Text score;
     private Text lastPoints;
@@ -20,6 +19,7 @@ public class ControlPane extends VBox {
     private HBox shovel;
     private ListView<String> gameLog;
     private Button newGame;
+    private PowerUpPane powerUpPane;
     public ControlPane(){
         this.setPadding(new Insets(15));
         this.setSpacing(15);
@@ -30,6 +30,7 @@ public class ControlPane extends VBox {
         initializeShovel();
         initializeGameLog();
         initializeNewGame();
+        initializePowerUpPane();
     }
 
     public void reset(){
@@ -39,7 +40,6 @@ public class ControlPane extends VBox {
         updateBombShield();
         updateLastPoints(0);
     }
-
     private void initializeText(){
         score = new Text("Score: 0");
         turns = new Text("Turns: 0/15");
@@ -48,7 +48,6 @@ public class ControlPane extends VBox {
 
         this.getChildren().addAll(turns, score, lastPoints, bombShield);
     }
-
     private void initializeShovel(){
         double buttonSize = 40;
         Button Mines = new Button("Mines");
@@ -82,14 +81,12 @@ public class ControlPane extends VBox {
 //        });
         this.getChildren().add(shovel);
     }
-
     private void initializeGameLog(){
         gameLog = new ListView<>();
         gameLog.setPrefHeight(300);
         gameLog.setFocusTraversable(false);
         this.getChildren().add(gameLog);
     }
-
     private void initializeNewGame(){
         newGame = new Button("New Game");
         newGame.setPrefWidth(150);
@@ -104,9 +101,15 @@ public class ControlPane extends VBox {
         );
         newGame.setOnAction(e -> {
             GameLogic.getInstance().newGame();
+            powerUpPane.updatePowerPane();
             reset();
         });
         this.getChildren().add(newGame);
+    }
+
+    public void initializePowerUpPane(){
+        powerUpPane = new PowerUpPane();
+        this.getChildren().add(powerUpPane);
     }
 
     public static ControlPane getInstance(){
@@ -132,5 +135,8 @@ public class ControlPane extends VBox {
         else{
             bombShield.setText("Bomb Protection: Inactive");
         }
+    }
+    public void updatePowerUpPane(){
+        powerUpPane.updatePowerPane();
     }
 }

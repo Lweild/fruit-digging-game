@@ -1,7 +1,9 @@
 package logic;
 
 import base.GameObject;
+import gui.ControlPane;
 import gui.FruitSquarePane;
+import gui.PowerUpPane;
 import model.*;
 
 import java.awt.*;
@@ -23,6 +25,8 @@ public class GameLogic {
     private boolean isGameEnd;
     private ShovelMode shovelMode = ShovelMode.MINES;
     private static GameLogic instance = null;
+
+    private ArrayList<String> powerUpList;
 
     public GameLogic(){
         newGame();
@@ -59,29 +63,25 @@ public class GameLogic {
             uiPane.setCursorImage();
         }
 
+        powerUpList = new ArrayList<>();
     }
-
     public void cycleShovelMode(){
         ShovelMode[] modes = ShovelMode.values();
         int next = (shovelMode.ordinal()+1) % modes.length;
         shovelMode = modes[next];
     }
-
     public void setShovelToMines(){
         shovelMode = ShovelMode.MINES;
         uiPane.setCursorImage();
     }
-
     public void setShovelToAnchors(){
         shovelMode = ShovelMode.ANCHOR;
         uiPane.setCursorImage();
     }
-
     public void setShovelToTreasures(){
         shovelMode = ShovelMode.TREASURE;
         uiPane.setCursorImage();
     }
-
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
             return "Mines";
@@ -91,11 +91,9 @@ public class GameLogic {
             return "Treasure";
         else return "Unknown";
     }
-
     public boolean checkGameEnd(){
         return turns >= 15;
     }
-
     public int minesMode(int x, int y){
         int count = 0;
         for(int i=x-1;i<=x+1;i++){
@@ -107,7 +105,6 @@ public class GameLogic {
         }
         return count;
     }
-
     public Point anchorMode(int x, int y){
         Point ans = null;
         int minPoint = Integer.MAX_VALUE;
@@ -127,7 +124,6 @@ public class GameLogic {
         }
         return ans;
     }
-
     public SquareMark treasureMode(int x, int y){
         SquareMark ans = null;
         int maxPoint = -1;
@@ -147,7 +143,6 @@ public class GameLogic {
         }
         return ans;
     }
-
     public void bombTrigger(int x, int y){
         for(int i=x-1;i<=x+1;i++){
             for(int j=y-1;j<=y+1;j++){
@@ -160,27 +155,27 @@ public class GameLogic {
             }
         }
     }
-
     public void pointAdd(int n){
         points+=n;
     }
     public void pointSub(int n){
         points-=n;
     }
-
     public static GameLogic getInstance() {
         if(instance == null){
             instance = new GameLogic();
         }
         return instance;
     }
-
     public void updateState(int x, int y, SquareState state){
         squareStates[x][y] = state;
         if(state == SquareState.SECURED || state == SquareState.DESTROYED){
             if(grid[x][y]!=null) grid[x][y].setRevealed(true);
         }
     }
+
+
+    //------------------------------------------GETTER AND SETTER-----------------------------------------
 
     public int getPoints() {
         return points;
@@ -234,6 +229,15 @@ public class GameLogic {
 
     public void setBombProtection(boolean bombProtection) {
         this.bombProtection = bombProtection;
+        if(bombProtection) {
+            if (!powerUpList.contains("bombProtection")) {
+                powerUpList.add("bombProtection");
+            }
+        }
+        else {
+            powerUpList.remove("bombProtection");
+        }
+        ControlPane.getInstance().updatePowerUpPane();
     }
 
     public boolean isT6() {
@@ -258,5 +262,17 @@ public class GameLogic {
 
     public void setTurns(int turns) {
         this.turns = turns;
+    }
+
+    public FruitSquarePane getUiPane() {
+        return uiPane;
+    }
+
+    public ArrayList<String> getPowerUpList() {
+        return powerUpList;
+    }
+
+    public void setPowerUpList(ArrayList<String> powerUpList) {
+        this.powerUpList = powerUpList;
     }
 }

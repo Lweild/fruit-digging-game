@@ -23,7 +23,7 @@ public class FruitSquarePane extends GridPane {
         setHgap(8);
         setVgap(8);
         setPadding(new Insets(8,8,8,8));
-        setPrefWidth(900);
+        setPrefWidth(800);
         setAlignment(Pos.CENTER);
         setBorder(new Border(new BorderStroke(
                 Color.LIGHTGRAY,
