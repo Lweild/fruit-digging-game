@@ -15,9 +15,9 @@ import java.util.ArrayList;
 
 public class FruitSquarePane extends GridPane {
     private ArrayList<FruitSquare> allCells;
-    private static final Image IMGMines = new Image("image/bomb.png");
-    private static final Image IMGAnchor = new Image("image/sand.png");
-    private static final Image IMGTreasure = new Image("image/pear.png");
+    private static final Image IMGMines = new Image("image/Pickax1.png");
+    private static final Image IMGAnchor = new Image("image/Pickax2.png");
+    private static final Image IMGTreasure = new Image("image/Pickax3.png");
     public FruitSquarePane(){
         allCells = new ArrayList<FruitSquare>();
         setHgap(8);
@@ -85,18 +85,22 @@ public class FruitSquarePane extends GridPane {
             }
         }
     }
+
     public void setCursorImage(){
         ShovelMode sm = GameLogic.getInstance().getShovelMode();
+        Image img = null;
         switch (sm){
             case MINES:
-                setCursor(new ImageCursor(IMGMines));
+                img = IMGMines;
                 break;
             case ANCHOR:
-                setCursor(new ImageCursor(IMGAnchor));
+                img = IMGAnchor;
                 break;
             case TREASURE:
-                setCursor(new ImageCursor(IMGTreasure));
+                img = IMGTreasure;
                 break;
         }
+
+        setCursor(new ImageCursor(img));
     }
 }
