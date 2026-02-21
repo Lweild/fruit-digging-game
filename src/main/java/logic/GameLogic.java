@@ -1,12 +1,10 @@
 package logic;
 
 import base.GameObject;
-import gui.ControlPane;
-import gui.FruitSquarePane;
-import gui.PowerUpPane;
+import gui.controlPane.ControlPane;
+import gui.mainGamePane.FruitSquarePane;
 import model.*;
 
-import javax.naming.ldap.Control;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,18 +68,6 @@ public class GameLogic {
         ShovelMode[] modes = ShovelMode.values();
         int next = (shovelMode.ordinal()+1) % modes.length;
         shovelMode = modes[next];
-    }
-    public void setShovelToMines(){
-        shovelMode = ShovelMode.MINES;
-        uiPane.setCursorImage();
-    }
-    public void setShovelToAnchors(){
-        shovelMode = ShovelMode.ANCHOR;
-        uiPane.setCursorImage();
-    }
-    public void setShovelToTreasures(){
-        shovelMode = ShovelMode.TREASURE;
-        uiPane.setCursorImage();
     }
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
@@ -200,6 +186,10 @@ public class GameLogic {
 
     public ShovelMode getShovelMode() {
         return shovelMode;
+    }
+    public void setShovelMode(ShovelMode shovelMode){
+        this.shovelMode = shovelMode;
+        uiPane.setCursorImage();
     }
     public void T2plus(){
         T2++;

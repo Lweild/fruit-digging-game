@@ -1,4 +1,4 @@
-package gui;
+package gui.controlPane;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,8 +13,8 @@ import logic.GameLogic;
 
 public class PowerUpPane extends VBox {
     private TilePane powerBox;
-    private static final Image IMGPomelo = new Image("image/pomelo.png");
-    private static final Image IMGPeach = new Image("image/peach.png");
+    private static final Image IMGPomelo = new Image("image/object/fruit/pomelo.png");
+    private static final Image IMGPeach = new Image("image/object/fruit/peach.png");
 
     public PowerUpPane(){
         setAlignment(Pos.CENTER);

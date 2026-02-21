@@ -1,8 +1,7 @@
 package main;
 
-import gui.ControlPane;
-import gui.FruitSquarePane;
-import gui.PowerUpPane;
+import gui.controlPane.ControlPane;
+import gui.mainGamePane.FruitSquarePane;
 import gui.TitleScreen;
 import javafx.application.Application;
 import javafx.geometry.Pos;

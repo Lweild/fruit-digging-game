@@ -1,5 +1,6 @@
-package gui;
+package gui.mainGamePane;
 
+import gui.controlPane.ControlPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
@@ -22,16 +23,16 @@ public class FruitSquare extends Pane {
     private boolean isDrawn;
     private Color baseColor;
     private ImageView draftView;
-    private static final Image IMGBomb = new Image("image/bomb.png");
-    private static final Image IMGPeach = new Image("image/peach.png");
-    private static final Image IMGPear = new Image("image/pear.png");
-    private static final Image IMGPineapple = new Image("image/pineapple.png");
-    private static final Image IMGPlum = new Image("image/plum.png");
-    private static final Image IMGPumpkin = new Image("image/pumpkin.png");
-    private static final Image IMGPomelo = new Image("image/pomelo.png");
-    private static final Image IMGPapaya = new Image("image/papaya.png");
-    private static final Image IMGPomegranate = new Image("image/pomegranate.png");
-    private static final Image IMGBeer = new Image("image/beer.png");
+    private static final Image IMGBomb = new Image("image/object/other/bomb.png");
+    private static final Image IMGPeach = new Image("image/object/fruit/peach.png");
+    private static final Image IMGPear = new Image("image/object/fruit/pear.png");
+    private static final Image IMGPineapple = new Image("image/object/fruit/pineapple.png");
+    private static final Image IMGPlum = new Image("image/object/fruit/plum.png");
+    private static final Image IMGPumpkin = new Image("image/object/fruit/pumpkin.png");
+    private static final Image IMGPomelo = new Image("image/object/fruit/pomelo.png");
+    private static final Image IMGPapaya = new Image("image/object/fruit/papaya.png");
+    private static final Image IMGPomegranate = new Image("image/object/fruit/pomegranate.png");
+    private static final Image IMGBeer = new Image("image/object/other/beer.png");
     //private static final Image IMG404 = new Image("image/unnamed.png");
     private static final Image IMGDestroy = new Image("image/destroy.png");
     private static final Image IMGSand = new Image("image/sand.png");
