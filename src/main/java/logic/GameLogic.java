@@ -6,6 +6,7 @@ import gui.FruitSquarePane;
 import gui.PowerUpPane;
 import model.*;
 
+import javax.naming.ldap.Control;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -202,6 +203,8 @@ public class GameLogic {
     }
     public void T2plus(){
         T2++;
+        powerUpList.add("t2");
+        ControlPane.getInstance().updatePowerUpPane();
     }
     public int getT2() {
         return T2;
@@ -264,6 +267,8 @@ public class GameLogic {
 
     public void setT6(boolean t6) {
         T6 = t6;
+        if(!powerUpList.contains("t6")) powerUpList.add("t6");
+        ControlPane.getInstance().updatePowerUpPane();
     }
 
     public void turnUse(){
