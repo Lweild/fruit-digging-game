@@ -36,6 +36,7 @@ public class ShovelSelection extends StackPane {
                 button = initializeShovelButton(Color.LIGHTYELLOW);
                 break;
         }
+        if(pic == null) return;
         button.setOnAction(e-> {GameLogic.getInstance().setShovelMode(shovelMode);});
         initializeShovelPane(pic,button);
     }
