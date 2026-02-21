@@ -65,6 +65,18 @@ public class GameLogic {
         shovelMode = modes[next];
     }
 
+    public void setShovelToMines(){
+        shovelMode = ShovelMode.MINES;
+    }
+
+    public void setShovelToAnchors(){
+        shovelMode = ShovelMode.ANCHOR;
+    }
+
+    public void setShovelToTreasures(){
+        shovelMode = ShovelMode.TREASURE;
+    }
+
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
             return "Mines";

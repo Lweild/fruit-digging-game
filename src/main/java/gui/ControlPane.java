@@ -17,7 +17,7 @@ public class ControlPane extends VBox {
     private Text score;
     private Text lastPoints;
     private Text bombShield;
-    private Button shovel;
+    private HBox shovel;
     private ListView<String> gameLog;
     private Button newGame;
     public ControlPane(){
@@ -50,14 +50,37 @@ public class ControlPane extends VBox {
     }
 
     private void initializeShovel(){
-        shovel = new Button("Mode: " + GameLogic.getInstance().getShovelModeName());
-        shovel.setPrefWidth(200);
-        shovel.setPrefHeight(40);
-
-        shovel.setOnAction(e -> {
-            GameLogic.getInstance().cycleShovelMode();
-            shovel.setText("Mode: " + GameLogic.getInstance().getShovelModeName());
+        double buttonSize = 40;
+        Button Mines = new Button("Mines");
+        Mines.setPrefSize(buttonSize,buttonSize);
+        Mines.setOnAction(e-> {
+            GameLogic.getInstance().setShovelToMines();
         });
+
+        Button Anchor = new Button("Anchor");
+        Anchor.setPrefSize(buttonSize,buttonSize);
+        Anchor.setOnAction(e-> {
+            GameLogic.getInstance().setShovelToAnchors();
+        });
+
+        Button Tressures = new Button("Tressures");
+        Tressures.setPrefSize(buttonSize,buttonSize);
+        Tressures.setOnAction(e->{
+            GameLogic.getInstance().setShovelToTreasures();
+        });
+
+
+        shovel = new HBox();
+        shovel.setPrefWidth(200);
+        shovel.setPrefHeight(buttonSize);
+        shovel.setAlignment(Pos.CENTER);
+        shovel.setSpacing(buttonSize/5);
+        shovel.getChildren().addAll(Mines,Anchor,Tressures);
+
+//        shovel.setOnAction(e -> {
+//            GameLogic.getInstance().cycleShovelMode();
+//            shovel.setText("Mode: " + GameLogic.getInstance().getShovelModeName());
+//        });
         this.getChildren().add(shovel);
     }
 

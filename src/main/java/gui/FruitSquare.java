@@ -69,6 +69,7 @@ public class FruitSquare extends Pane {
                 ((FruitSquarePane) this.getParent()).refreshAround(x,y);
             }
         }
+
         if(mark == SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
                 ((FruitSquarePane) this.getParent()).refreshAll();
@@ -81,8 +82,6 @@ public class FruitSquare extends Pane {
         if(shovelMode == ShovelMode.MINES) MinesModeHandler();
         else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
         else if(shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
-
-
 
         Image correctMark = drawCorrectState(mark);
         draw(correctMark, Color.AQUA);
