@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import logic.GameLogic;
+import logic.SoundLogic;
 
 public class Main extends Application {
     @Override
@@ -31,6 +32,7 @@ public class Main extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
         primaryStage.setResizable(true);
+        SoundLogic.getInstance().playBGM("BGM.mp3");
     }
 
     public static void main(String[] args) {

@@ -10,10 +10,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import logic.GameLogic;
-import logic.ShovelMode;
-import logic.SquareMark;
-import logic.SquareState;
+import logic.*;
 import base.GameObject;
 
 import java.awt.*;
@@ -64,7 +61,7 @@ public class FruitSquare extends Pane {
         if(state == SquareState.SECURED || state == SquareState.DESTROYED) return;
 
         int scoreGained = scoreHandler();
-
+        soundHandler();
 
         if(mark == SquareMark.BOMB || mark == SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
@@ -83,6 +80,18 @@ public class FruitSquare extends Pane {
         draw(correctMark, Color.AQUA);
 
         turnHandler(scoreGained);
+    }
+    private void soundHandler(){
+        SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
+        if(mark == SquareMark.BEER){
+            SoundLogic.getInstance().playSFX("beer.wav");
+        }
+        else if(mark == SquareMark.BOMB){
+            SoundLogic.getInstance().playSFX("explosion.wav");
+        }
+        else{
+            SoundLogic.getInstance().playSFX("dig1.wav");
+        }
     }
     private int scoreHandler(){
         int scoreBefore = GameLogic.getInstance().getPoints();
