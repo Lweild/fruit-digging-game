@@ -66,15 +66,9 @@ public class FruitSquare extends Pane {
         int scoreGained = scoreHandler();
 
 
-        if(mark == SquareMark.BOMB){
+        if(mark == SquareMark.BOMB || mark == SquareMark.PUMPKIN){
             if(this.getParent() instanceof FruitSquarePane){
                 ((FruitSquarePane) this.getParent()).refreshAround(x,y);
-            }
-        }
-
-        if(mark == SquareMark.PUMPKIN){
-            if(this.getParent() instanceof FruitSquarePane){
-                ((FruitSquarePane) this.getParent()).refreshAll();
             }
         }
 
