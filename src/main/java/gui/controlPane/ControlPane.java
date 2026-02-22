@@ -41,7 +41,6 @@ public class ControlPane extends VBox {
         VBox.setVgrow(spacer,Priority.ALWAYS);
         this.getChildren().add(spacer);
         initializeNewGame();
-
     }
 
     public void reset(){
@@ -50,11 +49,12 @@ public class ControlPane extends VBox {
         updateTurn();
 //        updateBombShield();
         updateLastPoints(0);
+        shopPane.newGame();
     }
     private void initializeText(){
         HBox hbox = new HBox();
         score = new Text("Score: 0");
-        turns = new Text("Turns: 0/15");
+        turns = new Text("Turns Left: 15");
         lastPoints = new Text(" (+ 0)");
         hbox.setAlignment(Pos.CENTER);
         hbox.getChildren().addAll(score,lastPoints);
@@ -130,7 +130,7 @@ public class ControlPane extends VBox {
         score.setText("Score: " + GameLogic.getInstance().getPoints());
     }
     public void updateTurn(){
-        turns.setText("Turns: " + GameLogic.getInstance().getTurns() + "/15");
+        turns.setText("Turns Left: " + GameLogic.getInstance().getTurns());
     }
     public void addLogMessage(String message){
         gameLog.setText(message);

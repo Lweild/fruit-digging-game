@@ -24,6 +24,8 @@ public abstract class Item {
     }
 
     public boolean purchase(){
+        if(GameLogic.getInstance().checkGameEnd()) return false;
+
         int curPoint = GameLogic.getInstance().getPoints();
         if(curPoint >= price){
             GameLogic.getInstance().pointSub(price);

@@ -1,17 +1,18 @@
 package gui.controlPane.shop;
 
+import base.Inflationable;
 import base.Item;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
-import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
-import logic.GameLogic;
 
 public class ItemPane extends VBox {
     private Thread animThread;
     private volatile boolean hovering = false;
+    private Text price;
+    private Text name;
 
     public ItemPane(Item item){
         int iconSize = 50;
@@ -22,6 +23,9 @@ public class ItemPane extends VBox {
         this.setOnMouseClicked(e->{
             if(item.purchase()){
                 System.out.println("successfully purchase");
+                if(item instanceof Inflationable){
+                    updateItemPrice(((Inflationable) item).addPrice());
+                }
             }else{
                 System.out.println("f u poor");
             }
@@ -45,11 +49,13 @@ public class ItemPane extends VBox {
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
         imageView.setFitWidth(iconSize);
-        Text text = new Text(item.getName());
-        Text price = new Text(String.valueOf(item.getPrice()));
-        this.getChildren().addAll(imageView,text,price);
+        name = new Text(item.getName());
+        price = new Text(String.valueOf(item.getPrice()));
+        this.getChildren().addAll(imageView,name,price);
     }
-
+    public void updateItemPrice(int price){
+        this.price.setText(String.valueOf(price));
+    }
     private void animateScale(double start, double end, int durationMillis) {
         if (animThread != null && animThread.isAlive()) {
             hovering = false;

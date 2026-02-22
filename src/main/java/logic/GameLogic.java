@@ -34,7 +34,8 @@ public class GameLogic {
     }
     public void newGame(){
         isGameEnd = pointFive = half = bombProtection = T6 = false;
-        turns = points = T2 = 0;
+        points = T2 = 0;
+        turns = 15;
         board = initializeBoard();
         powerUpList = new ArrayList<>();
     }
@@ -69,11 +70,11 @@ public class GameLogic {
         }
         return board;
     }
-    public void cycleShovelMode(){
-        ShovelMode[] modes = ShovelMode.values();
-        int next = (shovelMode.ordinal()+1) % modes.length;
-        shovelMode = modes[next];
-    }
+//    public void cycleShovelMode(){
+//        ShovelMode[] modes = ShovelMode.values();
+//        int next = (shovelMode.ordinal()+1) % modes.length;
+//        shovelMode = modes[next];
+//    }
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
             return "Mines";
@@ -84,7 +85,7 @@ public class GameLogic {
         else return "Unknown";
     }
     public boolean checkGameEnd(){
-        return turns >= 15;
+        return turns <= 0;
     }
     public int minesMode(int x, int y){
         int count = 0;
@@ -267,7 +268,7 @@ public class GameLogic {
     }
 
     public void turnUse(){
-        turns++;
+        setTurns(getTurns() - 1);
     }
 
     public void setUiPane(FruitSquarePane uiPane) {
@@ -279,7 +280,7 @@ public class GameLogic {
     }
 
     public void setTurns(int turns) {
-        this.turns = turns;
+        this.turns = Math.max(0,turns);
     }
 
     public FruitSquarePane getUiPane() {
