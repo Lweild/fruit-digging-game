@@ -5,6 +5,7 @@ import gui.controlPane.shop.itemInShop.ResetBoard;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
@@ -24,8 +25,9 @@ public class ShopPane extends VBox {
 
         initializeAllItemList();
 
-        GridPane shopLayout = new GridPane();
-
+        TilePane shopLayout = new TilePane();
+        shopLayout.setVgap(5);
+        shopLayout.setHgap(5);
         for(Item item : allItemList){
             shopLayout.getChildren().add(new ItemPane(item));
         }

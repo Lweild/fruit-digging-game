@@ -1,6 +1,10 @@
 package base;
 
+import gui.controlPane.ControlPane;
 import javafx.scene.image.Image;
+import logic.GameLogic;
+
+import javax.naming.ldap.Control;
 
 public abstract class Item {
     private int price;
@@ -18,6 +22,21 @@ public abstract class Item {
     public Image setCorrectImage(String name){
         return IMGCross;
     }
+
+    public boolean purchase(){
+        int curPoint = GameLogic.getInstance().getPoints();
+        if(curPoint >= price){
+            GameLogic.getInstance().pointSub(price);
+            ControlPane.getInstance().updateScore();
+            ControlPane.getInstance().updateLastPoints(-1*price);
+            usePower();
+            System.out.println("successfully purchase");
+            return true;
+        }System.out.println("f u poor");
+        return false;
+    }
+
+    public abstract void usePower();
 
     public String getName() {
         return name;

@@ -136,7 +136,9 @@ public class ControlPane extends VBox {
         gameLog.setText(message);
     }
     public void updateLastPoints(int gained){
-        lastPoints.setText(" (+ " + gained+")");
+        String sign = "+";
+        if(gained < 0) sign = "-";
+        lastPoints.setText(" (" + sign + " " + Math.abs(gained)+")");
     }
 //    public void updateBombShield(){
 //        if(GameLogic.getInstance().isBombProtection()){

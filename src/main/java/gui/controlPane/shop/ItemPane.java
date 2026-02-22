@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
+import logic.GameLogic;
 
 public class ItemPane extends VBox {
     public ItemPane(Item item){
@@ -13,6 +14,13 @@ public class ItemPane extends VBox {
         this.setPrefWidth(60);
         this.setPrefHeight(100);
         this.setAlignment(Pos.CENTER);
+
+        this.setOnMouseClicked(e->{
+
+            if(item.purchase()){
+
+            }
+        });
 
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
