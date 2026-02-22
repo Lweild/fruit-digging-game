@@ -1,6 +1,7 @@
 package gui.controlPane.shop;
 
 import base.Item;
+import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -11,6 +12,7 @@ public class ItemPane extends VBox {
         int iconSize = 50;
         this.setPrefWidth(60);
         this.setPrefHeight(100);
+        this.setAlignment(Pos.CENTER);
 
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
