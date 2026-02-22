@@ -1,5 +1,6 @@
 package base;
 
+import gui.controlPane.ControlPane;
 import logic.GameLogic;
 import logic.SquareMark;
 
@@ -16,6 +17,9 @@ public abstract class GameObject {
     public GameObject(){}
 
     public int pointAfterMulti(int add){
+        GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() + add/100);
+        ControlPane.getInstance().updateCoins();
+
         double multi = 1.0;
         if(GameLogic.getInstance().isPointFive()) {
             multi += 0.5;
@@ -25,7 +29,9 @@ public abstract class GameObject {
             multi -= 0.5;
             GameLogic.getInstance().setHalf(false);
         }
-        return (int) (add * multi);
+
+        int totalPoint = (int) (add * multi);
+        return totalPoint;
     }
 
     public abstract void onDig();

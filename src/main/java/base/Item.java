@@ -4,8 +4,6 @@ import gui.controlPane.ControlPane;
 import javafx.scene.image.Image;
 import logic.GameLogic;
 
-import javax.naming.ldap.Control;
-
 public abstract class Item {
     private int price;
     private String name;
@@ -26,11 +24,12 @@ public abstract class Item {
     public boolean purchase(){
         if(GameLogic.getInstance().checkGameEnd()) return false;
 
-        int curPoint = GameLogic.getInstance().getPoints();
-        if(curPoint >= price){
-            GameLogic.getInstance().pointSub(price);
-            ControlPane.getInstance().updateScore();
-            ControlPane.getInstance().updateLastPoints(-1*price);
+        int curCoins = GameLogic.getInstance().getCoins();
+        if(curCoins >= price){
+            GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() - price);
+            ControlPane.getInstance().updateCoins();
+//            ControlPane.getInstance().updateScore();
+//            ControlPane.getInstance().updateLastPoints(-1*price);
             usePower();
             return true;
         }

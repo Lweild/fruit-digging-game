@@ -9,7 +9,7 @@ import java.util.Collections;
 
 public class ResetBoard extends LinearInflationItem {
     public ResetBoard(){
-        super("Reset Board",500,250);
+        super("Reset Board",4,2);
     }
 
     public void usePower(){

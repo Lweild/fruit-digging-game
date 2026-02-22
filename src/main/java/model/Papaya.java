@@ -1,10 +1,11 @@
 package model;
 
+import base.Fruit;
 import base.GameObject;
 import logic.GameLogic;
 import logic.SquareMark;
 
-public class Papaya extends GameObject {
+public class Papaya extends GameObject implements Fruit {
     public Papaya(int x, int y){
         super(x,y, 800);
     }

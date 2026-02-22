@@ -55,9 +55,11 @@ public class FruitSquare extends Pane {
         setDrawn(false);
     }
     private void onClickHandler(){
+        if(GameLogic.getInstance().checkGameEnd()) return;
+
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
-        if(GameLogic.getInstance().checkGameEnd()) return;
+
         if(state == SquareState.SECURED || state == SquareState.DESTROYED) return;
 
         int scoreGained = scoreHandler();

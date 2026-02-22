@@ -14,6 +14,7 @@ public class ControlPane extends VBox {
     private static ControlPane instance;
     private Text turns;
     private Text score;
+    private Text money;
     private Text lastPoints;
     private Text bombShield;
     private HBox shovel;
@@ -47,6 +48,7 @@ public class ControlPane extends VBox {
         gameLog.setText("");
         updateScore();
         updateTurn();
+        updateCoins();
 //        updateBombShield();
         updateLastPoints(0);
         shopPane.newGame();
@@ -54,13 +56,14 @@ public class ControlPane extends VBox {
     private void initializeText(){
         HBox hbox = new HBox();
         score = new Text("Score: 0");
-        turns = new Text("Turns Left: 15");
         lastPoints = new Text(" (+ 0)");
+        money = new Text("Money : 0");
+        turns = new Text("Turns Left: 15");
         hbox.setAlignment(Pos.CENTER);
         hbox.getChildren().addAll(score,lastPoints);
 //        bombShield = new Text("Bomb Protection: Inactive");
 
-        this.getChildren().addAll(turns,hbox); //bombShield
+        this.getChildren().addAll(turns,money,hbox); //bombShield
     }
     private void initializeShovel(){
         StackPane minesPane = new ShovelSelection(ShovelMode.MINES);
@@ -129,6 +132,7 @@ public class ControlPane extends VBox {
     public void updateScore(){
         score.setText("Score: " + GameLogic.getInstance().getPoints());
     }
+    public void updateCoins() { money.setText("Coin : " + GameLogic.getInstance().getCoins());}
     public void updateTurn(){
         turns.setText("Turns Left: " + GameLogic.getInstance().getTurns());
     }

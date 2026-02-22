@@ -16,6 +16,7 @@ public class GameLogic {
     private FruitSquarePane uiPane;
     private ArrayList<GameObject> board;
     private int points = 0;
+    private int coins = 0;
     private int turns = 0;
     private int T2 = 0;
     private boolean T6;
@@ -34,7 +35,7 @@ public class GameLogic {
     }
     public void newGame(){
         isGameEnd = pointFive = half = bombProtection = T6 = false;
-        points = T2 = 0;
+        coins = points = T2 = 0;
         turns = 15;
         board = initializeBoard();
         powerUpList = new ArrayList<>();
@@ -176,6 +177,14 @@ public class GameLogic {
 
     public void setPoints(int points) {
         this.points = points;
+    }
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void setCoins(int coins) {
+        this.coins = Math.max(0, coins);
     }
 
     public GameObject[][] getGrid() {
