@@ -9,6 +9,8 @@ import java.net.URL;
 public class SoundLogic {
     private static SoundLogic instance;
     private MediaPlayer bgm;
+    private boolean muteMusic;
+    private boolean muteSfx;
     private SoundLogic(){}
     public static SoundLogic getInstance(){
         if(instance == null) instance = new SoundLogic();
@@ -32,6 +34,7 @@ public class SoundLogic {
         }
     }
     public void playSFX(String filename){
+        if(muteSfx) return;
         try{
             URL path = getClass().getClassLoader().getResource("sound/"+filename);
             if(path != null){
@@ -44,5 +47,16 @@ public class SoundLogic {
             e.getStackTrace();
         }
 
+    }
+    public boolean toggleMuteMusic(){
+        muteMusic = !muteMusic;
+        if(bgm != null){
+            bgm.setMute(muteMusic);
+        }
+        return muteMusic;
+    }
+    public boolean toggleMuteSfx(){
+        muteSfx = !muteSfx;
+        return muteSfx;
     }
 }

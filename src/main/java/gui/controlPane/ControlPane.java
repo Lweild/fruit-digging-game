@@ -1,5 +1,6 @@
 package gui.controlPane;
 
+import gui.TitleScreen;
 import gui.controlPane.shop.ShopPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -7,8 +8,10 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import logic.GameLogic;
 import logic.ShovelMode;
+import logic.SoundLogic;
 
 public class ControlPane extends VBox {
     private static ControlPane instance;
@@ -22,6 +25,7 @@ public class ControlPane extends VBox {
     private Button newGameButton;
     private ShopPane shopPane;
     private PowerUpPane powerUpPane;
+    private HBox settings;
 
     public ControlPane(){
         this.setPadding(new Insets(15));
@@ -42,6 +46,7 @@ public class ControlPane extends VBox {
         VBox.setVgrow(spacer,Priority.ALWAYS);
         this.getChildren().add(spacer);
         initializeNewGame();
+        initializeSettings();
     }
 
     public void reset(){
@@ -154,5 +159,37 @@ public class ControlPane extends VBox {
 //    }
     public void updatePowerUpPane(){
         powerUpPane.updatePowerPane();
+    }
+    private void initializeSettings(){
+        settings = new HBox();
+        Button muteMusic = new Button("Mute Music");
+        Button muteSfx = new Button("Mute SFX");
+        Button back = new Button("Back to Main Menu");
+        settings.setSpacing(10);
+        settings.setAlignment(Pos.CENTER);
+        muteMusic.setOnMouseClicked(e -> {
+            boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
+            if(isMuted)
+                muteMusic.setText("Unmute Music");
+            else
+                muteMusic.setText("Mute Music");
+        });
+        muteSfx.setOnMouseClicked(e -> {
+            boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
+            if(isMuted)
+                muteSfx.setText("Unmute SFX");
+            else
+                muteSfx.setText("Mute SFX");
+        });
+        back.setOnMouseClicked(e -> {
+            Stage window = (Stage) back.getScene().getWindow();
+            TitleScreen titleScreen = new TitleScreen(window);
+            window.setScene(titleScreen.getScene());
+            GameLogic.getInstance().newGame();
+            reset();
+            SoundLogic.getInstance().playBGM("TitleScreen.mp3");
+        });
+        settings.getChildren().addAll(muteMusic,muteSfx,back);
+        this.getChildren().add(settings);
     }
 }
