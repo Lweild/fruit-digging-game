@@ -30,9 +30,8 @@ public abstract class Item {
             ControlPane.getInstance().updateScore();
             ControlPane.getInstance().updateLastPoints(-1*price);
             usePower();
-            System.out.println("successfully purchase");
             return true;
-        }System.out.println("f u poor");
+        }
         return false;
     }
 

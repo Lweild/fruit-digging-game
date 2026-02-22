@@ -40,6 +40,7 @@ public class ShovelSelection extends StackPane {
         button.setOnAction(e-> {GameLogic.getInstance().setShovelMode(shovelMode);});
         initializeShovelPane(pic,button);
     }
+
     private void initializeShovelPane(ImageView imageView,Button button){
         this.setCursor(Cursor.HAND);
         this.setPrefSize(buttonSize,buttonSize);

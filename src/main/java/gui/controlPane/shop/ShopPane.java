@@ -37,7 +37,10 @@ public class ShopPane extends VBox {
 
     public void initializeAllItemList(){
         allItemList = new ArrayList<>();
-        ResetBoard resetBoard = new ResetBoard();
-        this.allItemList.add(resetBoard);
+        for(int i = 0;i < 10;i++){
+            ResetBoard resetBoard = new ResetBoard();
+            this.allItemList.add(resetBoard);
+        }
+
     }
 }
