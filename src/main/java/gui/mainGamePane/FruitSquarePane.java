@@ -8,15 +8,14 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import logic.GameLogic;
 import logic.ShovelMode;
-import logic.SquareState;
 
 import java.util.ArrayList;
 
 public class FruitSquarePane extends GridPane {
     private ArrayList<FruitSquare> allCells;
-    private static final Image IMGMines = new Image("image/Pickax/Pickax1.png");
-    private static final Image IMGAnchor = new Image("image/Pickax/Pickax2.png");
-    private static final Image IMGTreasure = new Image("image/Pickax/Pickax3.png");
+    private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
+    private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
+    private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
     public FruitSquarePane(){
         allCells = new ArrayList<FruitSquare>();
         setHgap(8);
@@ -75,10 +74,8 @@ public class FruitSquarePane extends GridPane {
             int i = x + arrayX[idx];
             int j = y + arrayY[idx];
             if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
-                SquareState state = GameLogic.getInstance().getSquareStates()[i][j];
                 int index = i*7+j;
                 allCells.get(index).updateImage();
-
             }
         }
     }
@@ -97,7 +94,6 @@ public class FruitSquarePane extends GridPane {
                 img = IMGTreasure;
                 break;
         }
-
         setCursor(new ImageCursor(img));
     }
 }

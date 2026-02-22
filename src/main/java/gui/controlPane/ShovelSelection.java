@@ -15,9 +15,9 @@ import logic.ShovelMode;
 
 public class ShovelSelection extends StackPane {
     private int buttonSize = 40;
-    private static final Image IMGMines = new Image("image/Pickax/Pickax1.png");
-    private static final Image IMGAnchor = new Image("image/Pickax/Pickax2.png");
-    private static final Image IMGTreasure = new Image("image/Pickax/Pickax3.png");
+    private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
+    private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
+    private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
 
     public ShovelSelection(ShovelMode shovelMode){
         ImageView pic = null;
