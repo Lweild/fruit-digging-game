@@ -14,6 +14,7 @@ public class GameLogic {
     private SquareState[][] squareStates = new SquareState[7][7];
     private SquareMark[][] squareMarks = new SquareMark[7][7];
     private FruitSquarePane uiPane;
+    private ArrayList<GameObject> board;
     private int points = 0;
     private int turns = 0;
     private int T2 = 0;
@@ -27,12 +28,17 @@ public class GameLogic {
 
     private ArrayList<String> powerUpList;
 
+
     public GameLogic(){
         newGame();
     }
     public void newGame(){
         isGameEnd = pointFive = half = bombProtection = T6 = false;
         turns = points = T2 = 0;
+        board = initializeBoard();
+        powerUpList = new ArrayList<>();
+    }
+    public ArrayList<GameObject> initializeBoard(){
         ArrayList<GameObject> board = new ArrayList<>();
         for(int i=0;i<10;i++) board.add(new Bomb());
         for(int i=0;i<5;i++) board.add((new Beer()));
@@ -61,8 +67,7 @@ public class GameLogic {
             uiPane.clearAllDraft();
             uiPane.setCursorImage();
         }
-
-        powerUpList = new ArrayList<>();
+        return board;
     }
     public void cycleShovelMode(){
         ShovelMode[] modes = ShovelMode.values();
@@ -287,5 +292,13 @@ public class GameLogic {
 
     public void setPowerUpList(ArrayList<String> powerUpList) {
         this.powerUpList = powerUpList;
+    }
+
+    public ArrayList<GameObject> getBoard() {
+        return board;
+    }
+
+    public void setBoard(ArrayList<GameObject> board) {
+        this.board = board;
     }
 }

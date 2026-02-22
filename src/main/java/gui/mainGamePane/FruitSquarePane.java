@@ -1,5 +1,6 @@
 package gui.mainGamePane;
 
+import gui.controlPane.ControlPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.ImageCursor;
@@ -13,6 +14,8 @@ import java.util.ArrayList;
 
 public class FruitSquarePane extends GridPane {
     private ArrayList<FruitSquare> allCells;
+
+    private static FruitSquarePane instance;
     private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
     private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
     private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
@@ -95,5 +98,10 @@ public class FruitSquarePane extends GridPane {
                 break;
         }
         setCursor(new ImageCursor(img));
+    }
+
+    public static FruitSquarePane getInstance(){
+        if(instance == null) instance = new FruitSquarePane();
+        return instance;
     }
 }

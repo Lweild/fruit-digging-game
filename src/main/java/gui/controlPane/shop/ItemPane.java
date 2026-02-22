@@ -26,16 +26,12 @@ public class ItemPane extends VBox {
                 System.out.println("f u poor");
             }
         });
-
-
         this.setOnMouseEntered(e -> {
             animateScale(this.getScaleX(), 1.12, 300);
         });
-
         this.setOnMouseExited(e -> {
             animateScale(this.getScaleX(), 1.0, 150);
         });
-
         this.setOnMousePressed(e->{
             this.setScaleX(0.8);
             this.setScaleY(0.8);
@@ -44,6 +40,8 @@ public class ItemPane extends VBox {
             this.setScaleX(1);
             this.setScaleY(1);
         });
+
+
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
         imageView.setFitWidth(iconSize);
@@ -53,12 +51,10 @@ public class ItemPane extends VBox {
     }
 
     private void animateScale(double start, double end, int durationMillis) {
-
         if (animThread != null && animThread.isAlive()) {
-            hovering = false;   // หยุด animation เดิม
+            hovering = false;
             try { animThread.join(); } catch (InterruptedException ignored) {}
         }
-
         hovering = true;
 
         animThread = new Thread(() -> {
