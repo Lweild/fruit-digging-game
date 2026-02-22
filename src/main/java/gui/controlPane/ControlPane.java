@@ -1,14 +1,10 @@
 package gui.controlPane;
 
+import gui.controlPane.shop.ShopPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Cursor;
 import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import logic.GameLogic;
@@ -21,37 +17,50 @@ public class ControlPane extends VBox {
     private Text lastPoints;
     private Text bombShield;
     private HBox shovel;
-    private ListView<String> gameLog;
-    private Button newGame;
+    private Text gameLog;
+    private Button newGameButton;
+    private ShopPane shopPane;
     private PowerUpPane powerUpPane;
 
     public ControlPane(){
         this.setPadding(new Insets(15));
-        this.setSpacing(15);
-        this.setPrefWidth(250);
-        this.setAlignment(Pos.TOP_CENTER);
-        this.setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
+        this.setSpacing(25);
+        this.setPrefWidth(400);
+        this.setPadding(new Insets(30));
+        this.setAlignment(Pos.CENTER);
+        this.setStyle("""
+            -fx-background-color: linear-gradient(to bottom, #f3f1dc, #e8e4c9);
+        """);
+//        this.setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
         initializeText();
-        initializeShovel();
         initializeGameLog();
-        initializeNewGame();
+        initializeShovel();
         initializePowerUpPane();
+        initializeShopPane();
+        Region spacer = new Region();
+        VBox.setVgrow(spacer,Priority.ALWAYS);
+        this.getChildren().add(spacer);
+        initializeNewGame();
+
     }
 
     public void reset(){
-        gameLog.getItems().clear();
+        gameLog.setText("");
         updateScore();
         updateTurn();
-        updateBombShield();
+//        updateBombShield();
         updateLastPoints(0);
     }
     private void initializeText(){
+        HBox hbox = new HBox();
         score = new Text("Score: 0");
         turns = new Text("Turns: 0/15");
-        lastPoints = new Text("+ 0");
-        bombShield = new Text("Bomb Protection: Inactive");
+        lastPoints = new Text(" (+ 0)");
+        hbox.setAlignment(Pos.CENTER);
+        hbox.getChildren().addAll(score,lastPoints);
+//        bombShield = new Text("Bomb Protection: Inactive");
 
-        this.getChildren().addAll(turns, score, lastPoints, bombShield);
+        this.getChildren().addAll(turns,hbox); //bombShield
     }
     private void initializeShovel(){
         StackPane minesPane = new ShovelSelection(ShovelMode.MINES);
@@ -60,41 +69,58 @@ public class ControlPane extends VBox {
 
         shovel = new HBox();
         shovel.setPrefWidth(200);
-        shovel.setPrefHeight(40);
+        shovel.setPrefHeight(minesPane.getPrefHeight());
         shovel.setAlignment(Pos.CENTER);
-        shovel.setSpacing(8);
+        shovel.setSpacing(15);
         shovel.getChildren().addAll(minesPane, anchorPane,treasurePane);
 
         this.getChildren().add(shovel);
     }
     private void initializeGameLog(){
-        gameLog = new ListView<>();
-        gameLog.setPrefHeight(300);
-        gameLog.setFocusTraversable(false);
+        gameLog = new Text();
         this.getChildren().add(gameLog);
     }
     private void initializeNewGame(){
-        newGame = new Button("New Game");
-        newGame.setPrefWidth(150);
-        newGame.setPrefHeight(40);
-        newGame.setFont(Font.font(15));
-        newGame.setStyle(
-                "-fx-border-color: black;" +
-                "-fx-border-width: 2px;" +
-                "-fx-border-radius: 5px;" +
-                "-fx-border-radius: 15px;" +
-                "-fx-background-radius: 15px;"
+        newGameButton = new Button("New Game");
+        newGameButton.setPrefWidth(150);
+        newGameButton.setPrefHeight(40);
+        newGameButton.setFont(Font.font(15));
+        newGameButton.setAlignment(Pos.BOTTOM_CENTER);
+        newGameButton.setStyle("""
+            -fx-background-color: linear-gradient(#ffcc66, #ff9933);
+            -fx-background-radius: 20;
+            -fx-font-size: 16px;
+            -fx-font-weight: bold;
+            -fx-text-fill: #3a2e1f;
+            -fx-padding: 10 30 10 30;
+        """);
+
+        newGameButton.setOnMouseEntered(e ->
+                {
+                    newGameButton.setScaleX(1.05);
+                    newGameButton.setScaleY(1.05);
+                }
         );
-        newGame.setOnAction(e -> {
+        newGameButton.setOnMouseExited(e ->
+                {
+                    newGameButton.setScaleX(1);
+                    newGameButton.setScaleY(1);
+                }
+        );
+        newGameButton.setOnAction(e -> {
             GameLogic.getInstance().newGame();
             powerUpPane.updatePowerPane();
             reset();
         });
-        this.getChildren().add(newGame);
+        this.getChildren().add(newGameButton);
     }
-    public void initializePowerUpPane(){
+    private void initializePowerUpPane(){
         powerUpPane = new PowerUpPane();
         this.getChildren().add(powerUpPane);
+    }
+    private void initializeShopPane(){
+        shopPane = new ShopPane();
+        this.getChildren().add(shopPane);
     }
     public static ControlPane getInstance(){
         if(instance == null) instance = new ControlPane();
@@ -107,19 +133,19 @@ public class ControlPane extends VBox {
         turns.setText("Turns: " + GameLogic.getInstance().getTurns() + "/15");
     }
     public void addLogMessage(String message){
-        gameLog.getItems().addLast(message);
+        gameLog.setText(message);
     }
     public void updateLastPoints(int gained){
-        lastPoints.setText("+ " + gained);
+        lastPoints.setText(" (+ " + gained+")");
     }
-    public void updateBombShield(){
-        if(GameLogic.getInstance().isBombProtection()){
-            bombShield.setText("Bomb Protection: Active");
-        }
-        else{
-            bombShield.setText("Bomb Protection: Inactive");
-        }
-    }
+//    public void updateBombShield(){
+//        if(GameLogic.getInstance().isBombProtection()){
+//            bombShield.setText("Bomb Protection: Active");
+//        }
+//        else{
+//            bombShield.setText("Bomb Protection: Inactive");
+//        }
+//    }
     public void updatePowerUpPane(){
         powerUpPane.updatePowerPane();
     }

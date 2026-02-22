@@ -14,7 +14,7 @@ import logic.GameLogic;
 import logic.ShovelMode;
 
 public class ShovelSelection extends StackPane {
-    private int buttonSize = 40;
+    private int buttonSize = 60;
     private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
     private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
     private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
@@ -88,6 +88,10 @@ public class ShovelSelection extends StackPane {
         button.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
         button.setMouseTransparent(true);
         return button;
+    }
+
+    public int getButtonSize(){
+        return buttonSize;
     }
 }
 

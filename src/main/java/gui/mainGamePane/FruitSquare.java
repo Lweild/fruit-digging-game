@@ -142,7 +142,7 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().updateScore();
         ControlPane.getInstance().updateTurn();
         ControlPane.getInstance().updateLastPoints(scoreGained);
-        ControlPane.getInstance().updateBombShield();
+//        ControlPane.getInstance().updateBombShield();
     }
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);

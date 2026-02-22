@@ -2,6 +2,7 @@ package gui.controlPane;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -21,22 +22,27 @@ public class PowerUpPane extends VBox {
 
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
-        setPrefWidth(70);
+        setPrefWidth(130);
         setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
-        Text header = new Text("Your Modification");
-        header.setFont(Font.font(30));
+        Label modificationTitle = new Label("MODIFICATION");
+        modificationTitle.setStyle("""
+            -fx-font-size: 20px;
+            -fx-font-weight: bold;
+            -fx-text-fill: #3a2e1f;
+        """);
 
         powerBox = new TilePane();
         powerBox.setPrefColumns(3);
         powerBox.setHgap(5);
         powerBox.setVgap(5);
-        powerBox.setAlignment(Pos.CENTER);
+        powerBox.setPrefHeight(130);
+        powerBox.setAlignment(Pos.TOP_CENTER);
 
-        getChildren().addAll(header,powerBox);
+        getChildren().addAll(modificationTitle,powerBox);
     }
 
     public void updatePowerPane(){
-        double imgSize = 50;
+        double imgSize = 60;
         int pomeloCount = 0;
         powerBox.getChildren().clear();
 
