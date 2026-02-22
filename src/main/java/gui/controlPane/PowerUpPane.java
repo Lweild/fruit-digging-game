@@ -18,7 +18,7 @@ public class PowerUpPane extends VBox {
     private static final Image IMGPowerUpPeach = new Image("image/powerUp/powerup_peach.png");
     private static final Image IMGDebuffHalf = new Image("image/powerUp/debuff0.5.png");
     private static final Image IMGPowerUpOnePointFive = new Image("image/powerUp/powerup_1.5.png");
-    private static final Image IMGBombProtection = new Image("image/powerUp/powerup_1.5.png");
+    private static final Image IMGBombProtection = new Image("image/powerUp/bombprotection.png");
 
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
