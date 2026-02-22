@@ -2,12 +2,13 @@ package gui.controlPane.shop.itemInShop;
 
 import base.Item;
 import base.LinearInflationItem;
+import base.MultiplyInflationItem;
 import gui.mainGamePane.FruitSquarePane;
 import logic.GameLogic;
 
 import java.util.Collections;
 
-public class ResetBoard extends LinearInflationItem {
+public class ResetBoard extends MultiplyInflationItem {
     public ResetBoard(){
         super("Reset Board",10,2);
     }

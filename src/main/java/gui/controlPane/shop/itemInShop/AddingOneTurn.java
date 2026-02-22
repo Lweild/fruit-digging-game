@@ -6,7 +6,7 @@ import logic.GameLogic;
 
 public class AddingOneTurn extends LinearInflationItem {
     public AddingOneTurn(){
-        super("+1 Turn",5,3);
+        super("+1 Turn",6,3);
     }
 
     public void usePower(){
