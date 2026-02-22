@@ -5,6 +5,7 @@ import base.Item;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 
@@ -16,8 +17,9 @@ public class ItemPane extends VBox {
 
     public ItemPane(Item item){
         int iconSize = 50;
-        this.setPrefWidth(60);
-        this.setPrefHeight(100);
+        this.setPrefWidth(50);
+        this.setPrefHeight(60);
+        this.setMaxSize(50,60);
         this.setAlignment(Pos.CENTER);
 
         this.setOnMouseClicked(e->{
@@ -50,8 +52,9 @@ public class ItemPane extends VBox {
         imageView.setFitHeight(iconSize);
         imageView.setFitWidth(iconSize);
         name = new Text(item.getName());
+        name.setFont(Font.font(7));
         price = new Text(String.valueOf(item.getPrice()));
-        this.getChildren().addAll(imageView,name,price);
+        this.getChildren().addAll(imageView,price); // name
     }
     public void updateItemPrice(int price){
         this.price.setText(String.valueOf(price));

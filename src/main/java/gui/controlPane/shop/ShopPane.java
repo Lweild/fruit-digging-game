@@ -1,8 +1,7 @@
 package gui.controlPane.shop;
 
 import base.Item;
-import gui.controlPane.shop.itemInShop.AddingOneTurn;
-import gui.controlPane.shop.itemInShop.ResetBoard;
+import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.TilePane;
@@ -33,8 +32,8 @@ public class ShopPane extends VBox {
         initializeAllItemList();
 
         shopLayout = new TilePane();
-        shopLayout.setVgap(5);
-        shopLayout.setHgap(5);
+        shopLayout.setVgap(10);
+        shopLayout.setHgap(10);
         for(Item item : allItemList){
             shopLayout.getChildren().add(new ItemPane(item));
         }
@@ -44,10 +43,32 @@ public class ShopPane extends VBox {
     public void initializeAllItemList(){
         allItemList = new ArrayList<>();
 
-        ResetBoard resetBoard = new ResetBoard();
         AddingOneTurn addingOneTurn = new AddingOneTurn();
+        AnchorShovelUpgrade anchorShovelUpgrade = new AnchorShovelUpgrade();
+        BuyBeerProtection buyBeerProtection = new BuyBeerProtection();
+        BuyBombProtection buyBombProtection = new BuyBombProtection();
+        BuyPointFiveBuff buyPointFiveBuff = new BuyPointFiveBuff();
+        DeleteTheDebuff deleteTheDebuff = new DeleteTheDebuff();
+        MinesShovelUpgrade minesShovelUpgrade = new MinesShovelUpgrade();
+        RecoverDestroyedTile recoverDestroyedTile = new RecoverDestroyedTile();
+        ResetBoard resetBoard = new ResetBoard();
+        RevealATile revealATile = new RevealATile();
+        RevealDestroyedTile revealDestroyedTile = new RevealDestroyedTile();
+        TreasureShovelUpgrade treasureShovelUpgrade = new TreasureShovelUpgrade();
+        UpgradeTheFruitByOneTeir upgradeTheFruitByOneTeir = new UpgradeTheFruitByOneTeir();
 
-        this.allItemList.add(resetBoard);
-        this.allItemList.add(addingOneTurn);
+        allItemList.add(addingOneTurn);
+        allItemList.add(anchorShovelUpgrade);
+        allItemList.add(buyBeerProtection);
+        allItemList.add(buyBombProtection);
+        allItemList.add(buyPointFiveBuff);
+        allItemList.add(deleteTheDebuff);
+        allItemList.add(minesShovelUpgrade);
+        allItemList.add(recoverDestroyedTile);
+        allItemList.add(resetBoard);
+        allItemList.add(revealATile);
+        allItemList.add(revealDestroyedTile);
+        allItemList.add(treasureShovelUpgrade);
+        allItemList.add(upgradeTheFruitByOneTeir);
     }
 }
