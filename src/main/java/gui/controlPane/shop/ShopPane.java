@@ -5,11 +5,12 @@ import gui.controlPane.shop.itemInShop.ResetBoard;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
 
 
-public class ShopPane extends GridPane {
+public class ShopPane extends VBox {
     private ArrayList<Item> allItemList;
     public ShopPane(){
         this.setAlignment(Pos.CENTER);
@@ -22,9 +23,14 @@ public class ShopPane extends GridPane {
         this.getChildren().add(shopTitle);
 
         initializeAllItemList();
+
+        GridPane shopLayout = new GridPane();
+
         for(Item item : allItemList){
-            this.getChildren().add(new ItemPane(item));
+            shopLayout.getChildren().add(new ItemPane(item));
         }
+
+        this.getChildren().add(shopLayout);
     }
 
     public void initializeAllItemList(){
