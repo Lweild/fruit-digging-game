@@ -27,6 +27,7 @@ public class GameLogic {
     private boolean isUsingSpecial;
     private boolean beerProtection;
     private ShovelMode shovelMode = ShovelMode.MINES;
+    private SpecialShovelMode specialShovelMode = SpecialShovelMode.REVEALTILE;
     private static GameLogic instance = null;
 
     private ArrayList<String> powerUpList;
@@ -208,6 +209,16 @@ public class GameLogic {
         this.shovelMode = shovelMode;
         uiPane.setCursorImage();
     }
+
+    public SpecialShovelMode getSpecialShovelMode() {
+        return specialShovelMode;
+    }
+
+    public void setSpecialShovelMode(SpecialShovelMode specialShovelMode) {
+        this.specialShovelMode = specialShovelMode;
+    }
+
+
     public void T2plus(){
         T2++;
         powerUpList.add("t2");
@@ -328,6 +339,8 @@ public class GameLogic {
 
     public void setBeerProtection(boolean beerProtection) {
         this.beerProtection = beerProtection;
+        if(!powerUpList.contains("beerProtection")) powerUpList.add("beerProtection");
+        ControlPane.getInstance().updatePowerUpPane();
     }
 
     public void setGameEnd(boolean gameEnd) {
