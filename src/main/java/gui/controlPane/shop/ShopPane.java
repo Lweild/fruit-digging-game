@@ -4,6 +4,7 @@ import base.Item;
 import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
@@ -31,9 +32,13 @@ public class ShopPane extends VBox {
 
         initializeAllItemList();
 
+
         shopLayout = new TilePane();
         shopLayout.setVgap(10);
         shopLayout.setHgap(10);
+        shopLayout.setPrefTileWidth(50);
+        shopLayout.setPrefTileHeight(60);
+        shopLayout.setAlignment(Pos.CENTER);
         for(Item item : allItemList){
             shopLayout.getChildren().add(new ItemPane(item));
         }

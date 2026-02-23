@@ -4,47 +4,60 @@ import base.Inflationable;
 import base.Item;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 
-public class ItemPane extends VBox {
+public class ItemPane extends StackPane {
     private Thread animThread;
     private volatile boolean hovering = false;
+    private VBox content;
     private Text price;
     private Text name;
 
     public ItemPane(Item item){
         int iconSize = 50;
-        this.setPrefWidth(50);
-        this.setPrefHeight(60);
-        this.setMaxSize(50,60);
-        this.setAlignment(Pos.CENTER);
+        content = new VBox();
+        content.setPrefWidth(50);
+        content.setPrefHeight(60);
+        content.setMaxSize(50,60);
+        content.setAlignment(Pos.CENTER);
 
-        this.setOnMouseClicked(e->{
+        content.setOnMouseClicked(e->{
             if(item.purchase()){
-                System.out.println("successfully purchase");
+                //System.out.println("successfully purchase");
                 if(item instanceof Inflationable){
                     updateItemPrice(((Inflationable) item).addPrice());
                 }
             }else{
-                System.out.println("f u poor");
+                //System.out.println("f u poor");
             }
         });
-        this.setOnMouseEntered(e -> {
-            animateScale(this.getScaleX(), 1.12, 300);
+        content.setOnMouseEntered(e -> {
+            animateScale(content.getScaleX(), 1.12, 300);
+
+            Platform.runLater(() -> {
+                name.setOpacity(1);
+                name.setTranslateY(-50);
+            });
         });
-        this.setOnMouseExited(e -> {
-            animateScale(this.getScaleX(), 1.0, 150);
+        content.setOnMouseExited(e -> {
+            animateScale(content.getScaleX(), 1.0, 150);
+
+            Platform.runLater(() -> {
+                name.setOpacity(0);
+                name.setTranslateY(-25);
+            });
         });
-        this.setOnMousePressed(e->{
-            this.setScaleX(0.8);
-            this.setScaleY(0.8);
+        content.setOnMousePressed(e->{
+            content.setScaleX(0.8);
+            content.setScaleY(0.8);
         });
-        this.setOnMouseReleased(e->{
-            this.setScaleX(1);
-            this.setScaleY(1);
+        content.setOnMouseReleased(e->{
+            content.setScaleX(1);
+            content.setScaleY(1);
         });
 
 
@@ -52,9 +65,12 @@ public class ItemPane extends VBox {
         imageView.setFitHeight(iconSize);
         imageView.setFitWidth(iconSize);
         name = new Text(item.getName());
-        name.setFont(Font.font(7));
+        name.setFont(Font.font(15));
+        name.setOpacity(0);
+        name.setTranslateY(-25);
         price = new Text(String.valueOf(item.getPrice()));
-        this.getChildren().addAll(imageView,price); // name
+        content.getChildren().addAll(imageView,price); // name
+        this.getChildren().addAll(content,name);
     }
     public void updateItemPrice(int price){
         this.price.setText(String.valueOf(price));
@@ -80,8 +96,8 @@ public class ItemPane extends VBox {
                 double scale = start + (end - start) * eased;
 
                 Platform.runLater(() -> {
-                    this.setScaleX(scale);
-                    this.setScaleY(scale);
+                    content.setScaleX(scale);
+                    content.setScaleY(scale);
                 });
 
                 try {
