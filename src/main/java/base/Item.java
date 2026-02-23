@@ -30,6 +30,7 @@ public abstract class Item {
             ControlPane.getInstance().updateCoins();
 //            ControlPane.getInstance().updateScore();
 //            ControlPane.getInstance().updateLastPoints(-1*price);
+            ControlPane.getInstance().updatePowerUpPane();
             usePower();
             return true;
         }
