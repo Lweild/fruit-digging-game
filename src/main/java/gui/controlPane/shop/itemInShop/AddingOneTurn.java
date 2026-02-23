@@ -13,4 +13,8 @@ public class AddingOneTurn extends LinearInflationItem {
         GameLogic.getInstance().setTurns(GameLogic.getInstance().getTurns() + 1);
         ControlPane.getInstance().updateTurn();
     }
+
+    public boolean canUse(){
+        return true;
+    }
 }

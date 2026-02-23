@@ -1,6 +1,7 @@
 package gui.controlPane.shop.itemInShop;
 
 import base.LinearInflationItem;
+import logic.GameLogic;
 
 public class BuyBeerProtection extends LinearInflationItem {
     public BuyBeerProtection(){
@@ -8,6 +9,10 @@ public class BuyBeerProtection extends LinearInflationItem {
     }
 
     public void usePower(){
+        GameLogic.getInstance().setBeerProtection(true);
+    }
 
+    public boolean canUse(){
+        return !GameLogic.getInstance().isBeerProtection();
     }
 }

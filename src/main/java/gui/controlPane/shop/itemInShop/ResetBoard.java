@@ -16,4 +16,8 @@ public class ResetBoard extends MultiplyInflationItem {
     public void usePower(){
         GameLogic.getInstance().setBoard(GameLogic.getInstance().initializeBoard());
     }
+
+    public boolean canUse(){
+        return true;
+    }
 }

@@ -1,6 +1,7 @@
 package gui.controlPane.shop.itemInShop;
 
 import base.Item;
+import logic.GameLogic;
 
 public class TreasureShovelUpgrade extends Item {
     public TreasureShovelUpgrade(){
@@ -9,5 +10,9 @@ public class TreasureShovelUpgrade extends Item {
 
     public void usePower(){
 
+    }
+
+    public boolean canUse(){
+        return !GameLogic.getInstance().isUsingSpecial();
     }
 }

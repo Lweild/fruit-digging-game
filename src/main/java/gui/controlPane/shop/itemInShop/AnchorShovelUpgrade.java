@@ -2,6 +2,7 @@ package gui.controlPane.shop.itemInShop;
 
 import base.Item;
 import base.LinearInflationItem;
+import logic.GameLogic;
 
 public class AnchorShovelUpgrade extends Item {
     public AnchorShovelUpgrade(){
@@ -10,5 +11,9 @@ public class AnchorShovelUpgrade extends Item {
 
     public void usePower(){
 
+    }
+
+    public boolean canUse(){
+        return !GameLogic.getInstance().isUsingSpecial();
     }
 }

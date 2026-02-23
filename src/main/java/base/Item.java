@@ -22,7 +22,7 @@ public abstract class Item {
     }
 
     public boolean purchase(){
-        if(GameLogic.getInstance().checkGameEnd()) return false;
+        if(GameLogic.getInstance().checkGameEnd() || !canUse()) return false;
 
         int curCoins = GameLogic.getInstance().getCoins();
         if(curCoins >= price){
@@ -37,6 +37,7 @@ public abstract class Item {
     }
 
     public abstract void usePower();
+    public abstract boolean canUse();
 
     public String getName() {
         return name;

@@ -11,6 +11,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.TextAlignment;
+import logic.GameLogic;
 
 public class ItemPane extends StackPane {
     private Thread animThread;
@@ -29,6 +30,7 @@ public class ItemPane extends StackPane {
         content.setAlignment(Pos.CENTER);
 
         content.setOnMouseClicked(e->{
+            if(GameLogic.getInstance().isUsingSpecial()) return;
             if(item.purchase()){
                 //System.out.println("successfully purchase");
                 if(item instanceof Inflationable){

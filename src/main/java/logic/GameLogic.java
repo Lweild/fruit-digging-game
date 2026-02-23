@@ -24,6 +24,8 @@ public class GameLogic {
     private boolean half;
     private boolean bombProtection;
     private boolean isGameEnd;
+    private boolean isUsingSpecial;
+    private boolean beerProtection;
     private ShovelMode shovelMode = ShovelMode.MINES;
     private static GameLogic instance = null;
 
@@ -34,7 +36,7 @@ public class GameLogic {
         newGame();
     }
     public void newGame(){
-        isGameEnd = pointFive = half = bombProtection = T6 = false;
+        isGameEnd = pointFive = half = bombProtection = T6 = isUsingSpecial = beerProtection = false;
         coins = points = T2 = 0;
         turns = 15;
         board = initializeBoard();
@@ -310,5 +312,21 @@ public class GameLogic {
 
     public void setBoard(ArrayList<GameObject> board) {
         this.board = board;
+    }
+
+    public boolean isUsingSpecial() {
+        return isUsingSpecial;
+    }
+
+    public void setUsingSpecial(boolean usingSpecial) {
+        isUsingSpecial = usingSpecial;
+    }
+
+    public boolean isBeerProtection() {
+        return beerProtection;
+    }
+
+    public void setBeerProtection(boolean beerProtection) {
+        this.beerProtection = beerProtection;
     }
 }

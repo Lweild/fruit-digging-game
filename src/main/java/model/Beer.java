@@ -14,7 +14,8 @@ public class Beer extends GameObject {
     }
     @Override
     public void onDig() {
-        GameLogic.getInstance().turnUse();
+        if(!GameLogic.getInstance().isBeerProtection()) GameLogic.getInstance().turnUse();
+        GameLogic.getInstance().setBeerProtection(false);
     }
 
     @Override

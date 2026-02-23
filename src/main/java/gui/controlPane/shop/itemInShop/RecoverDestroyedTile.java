@@ -1,6 +1,7 @@
 package gui.controlPane.shop.itemInShop;
 
 import base.LinearInflationItem;
+import logic.GameLogic;
 
 public class RecoverDestroyedTile extends LinearInflationItem {
     public RecoverDestroyedTile(){
@@ -9,5 +10,9 @@ public class RecoverDestroyedTile extends LinearInflationItem {
 
     public void usePower(){
 
+    }
+
+    public boolean canUse(){
+        return !GameLogic.getInstance().isUsingSpecial();
     }
 }

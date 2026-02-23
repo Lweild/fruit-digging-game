@@ -1,6 +1,7 @@
 package gui.controlPane.shop.itemInShop;
 
 import base.LinearInflationItem;
+import logic.GameLogic;
 
 public class BuyPointFiveBuff extends LinearInflationItem {
     public BuyPointFiveBuff(){
@@ -8,6 +9,10 @@ public class BuyPointFiveBuff extends LinearInflationItem {
     }
 
     public void usePower(){
+        GameLogic.getInstance().setPointFive(true);
+    }
 
+    public boolean canUse(){
+        return !GameLogic.getInstance().isPointFive();
     }
 }
