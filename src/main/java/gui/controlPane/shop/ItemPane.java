@@ -3,12 +3,14 @@ package gui.controlPane.shop;
 import base.Inflationable;
 import base.Item;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
+import javafx.scene.text.TextAlignment;
 
 public class ItemPane extends StackPane {
     private Thread animThread;
@@ -16,6 +18,7 @@ public class ItemPane extends StackPane {
     private VBox content;
     private Text price;
     private Text name;
+    private VBox itemDescriptionBox;
 
     public ItemPane(Item item){
         int iconSize = 50;
@@ -39,16 +42,18 @@ public class ItemPane extends StackPane {
             animateScale(content.getScaleX(), 1.12, 300);
 
             Platform.runLater(() -> {
-                name.setOpacity(1);
-                name.setTranslateY(-50);
+                itemDescriptionBox.setOpacity(1);
+//                name.setOpacity(1);
+//                name.setTranslateY(-50);
             });
         });
         content.setOnMouseExited(e -> {
             animateScale(content.getScaleX(), 1.0, 150);
 
             Platform.runLater(() -> {
-                name.setOpacity(0);
-                name.setTranslateY(-25);
+                itemDescriptionBox.setOpacity(0);
+//                name.setOpacity(0);
+//                name.setTranslateY(-25);
             });
         });
         content.setOnMousePressed(e->{
@@ -64,21 +69,33 @@ public class ItemPane extends StackPane {
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
         imageView.setFitWidth(iconSize);
+        itemDescriptionBox = new VBox();
+        itemDescriptionBox.setMouseTransparent(true);
+        itemDescriptionBox.setOpacity(0);
+        itemDescriptionBox.setTranslateY(-50);
+        itemDescriptionBox.setMaxHeight(30);
+        itemDescriptionBox.setPadding(new Insets(10));
+        itemDescriptionBox.setBackground(
+                new Background(new BackgroundFill(
+                        Color.LIGHTBLUE,
+                        CornerRadii.EMPTY,
+                        Insets.EMPTY
+                ))
+        );
         name = new Text(item.getName());
         name.setFont(Font.font(15));
-        name.setOpacity(0);
-        name.setTranslateY(-25);
+        name.setTextAlignment(TextAlignment.CENTER);
         price = new Text(String.valueOf(item.getPrice()));
-        content.getChildren().addAll(imageView,price); // name
-        this.getChildren().addAll(content,name);
+        content.getChildren().addAll(imageView,price);
+        itemDescriptionBox.getChildren().add(name);
+        this.getChildren().addAll(content, itemDescriptionBox);
     }
     public void updateItemPrice(int price){
         this.price.setText(String.valueOf(price));
     }
     private void animateScale(double start, double end, int durationMillis) {
         if (animThread != null && animThread.isAlive()) {
-            hovering = false;
-            try { animThread.join(); } catch (InterruptedException ignored) {}
+            animThread.interrupt();
         }
         hovering = true;
 
