@@ -1,5 +1,6 @@
 package gui.mainGamePane;
 
+import gui.EndScreen;
 import gui.controlPane.ControlPane;
 import gui.controlPane.shop.itemInShop.RevealDestroyedTile;
 import javafx.geometry.Insets;
@@ -11,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import logic.*;
 import base.GameObject;
 
@@ -91,6 +93,13 @@ public class FruitSquare extends Pane {
             draw(correctMark, Color.AQUA);
 
             turnHandler(scoreGained);
+        }
+        turnHandler(scoreGained);
+
+        if(GameLogic.getInstance().checkGameEnd()){
+            GameLogic.getInstance().setGameEnd(true);
+            Stage mainStage = (Stage) ControlPane.getInstance().getScene().getWindow();
+            EndScreen.display(mainStage);
         }
     }
     private void soundHandler(){
