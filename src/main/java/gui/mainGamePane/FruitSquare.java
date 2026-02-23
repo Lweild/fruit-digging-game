@@ -1,6 +1,7 @@
 package gui.mainGamePane;
 
 import gui.controlPane.ControlPane;
+import gui.controlPane.shop.itemInShop.RevealDestroyedTile;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
@@ -63,11 +64,9 @@ public class FruitSquare extends Pane {
 
         if(GameLogic.getInstance().isUsingSpecial()){
             SpecialShovelMode shovelMode = GameLogic.getInstance().getSpecialShovelMode();
-            if(shovelMode == SpecialShovelMode.REVEALTILE) {
-                RevealATileHandler();
-                System.out.println("working");
-            }
-            successfulUseSpecialShovel();
+            if(shovelMode == SpecialShovelMode.REVEALTILE) RevealATileHandler(state);
+            else if (shovelMode == SpecialShovelMode.REVEALDESTROYEDTILE) RevealADestroyedTileHandler(state);
+
         }else {
             if (state == SquareState.SECURED || state == SquareState.DESTROYED) return;
 
@@ -86,6 +85,8 @@ public class FruitSquare extends Pane {
             if (shovelMode == ShovelMode.MINES) MinesModeHandler();
             else if (shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
             else if (shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
+
+
             Image correctMark = drawCorrectState(mark);
             draw(correctMark, Color.AQUA);
 
@@ -190,14 +191,22 @@ public class FruitSquare extends Pane {
         this.getChildren().add(iv);
     }
 
-    public void RevealATileHandler(){
-        if(GameLogic.getInstance().getSquareStates()[x][y].equals(SquareState.CONCEALED)) {
+    public void RevealATileHandler(SquareState state){
+        if(state == SquareState.CONCEALED) {
             this.drawDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
             successfulUseSpecialShovel();
-            System.out.println("this also working");
+        }else{
+            ControlPane.getInstance().addLogMessage("You need to choose the concealed tile");
         }
     }
-
+    public void RevealADestroyedTileHandler(SquareState state){
+        if(state == SquareState.DESTROYED){
+            this.drawDestroyDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
+            successfulUseSpecialShovel();
+        }else{
+            ControlPane.getInstance().addLogMessage("You need to choose the destroyed tile");
+        }
+    }
     private void turnHandler(int scoreGained){
         GameLogic.getInstance().turnUse();
         if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
@@ -224,6 +233,19 @@ public class FruitSquare extends Pane {
         Image img = drawCorrectState(mark);
         draftView = new ImageView(img);
         draftView.setOpacity(0.4);
+        draftView.setFitWidth(60);
+        draftView.setFitHeight(60);
+        draftView.setLayoutX(20);
+        draftView.setLayoutY(20);
+        this.getChildren().add(draftView);
+    }
+    public void drawDestroyDraft(SquareMark mark){
+        SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
+        if(state != SquareState.DESTROYED) return;
+        if(draftView != null)  this.getChildren().remove(draftView);
+        Image img = drawCorrectState(mark);
+        draftView = new ImageView(img);
+        draftView.setOpacity(0.6);
         draftView.setFitWidth(60);
         draftView.setFitHeight(60);
         draftView.setLayoutX(20);
