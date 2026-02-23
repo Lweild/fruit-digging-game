@@ -19,6 +19,7 @@ public class PowerUpPane extends VBox {
     private static final Image IMGDebuffHalf = new Image("image/powerUp/debuff0.5.png");
     private static final Image IMGPowerUpOnePointFive = new Image("image/powerUp/powerup_1.5.png");
     private static final Image IMGBombProtection = new Image("image/powerUp/bombprotection.png");
+    private static final Image IMGBeerProtection = new Image("image/powerUp/bombprotection.png");
 
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
@@ -59,6 +60,8 @@ public class PowerUpPane extends VBox {
                 img = IMGDebuffHalf;
             }else if(power.equals("pointFive")){
                 img = IMGPowerUpOnePointFive;
+            }else if(power.equals("beerProtection")){
+                img = IMGBeerProtection;
             }
             ImageView pic = new ImageView(img);
             pic.setFitWidth(imgSize);

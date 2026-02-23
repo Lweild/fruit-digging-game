@@ -56,7 +56,7 @@ public class ControlPane extends VBox {
         updateCoins();
 //        updateBombShield();
         updateLastPoints(0);
-        shopPane.newGame();
+        ShopPane.getInstance().newGame();
     }
     private void initializeText(){
         HBox hbox = new HBox();

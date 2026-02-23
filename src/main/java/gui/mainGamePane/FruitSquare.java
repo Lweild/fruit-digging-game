@@ -54,34 +54,43 @@ public class FruitSquare extends Pane {
         draw(IMGSand, baseColor);
         setDrawn(false);
     }
+
     private void onClickHandler(){
         if(GameLogic.getInstance().checkGameEnd()) return;
 
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
 
-        if(state == SquareState.SECURED || state == SquareState.DESTROYED) return;
-
-        int scoreGained = scoreHandler();
-        soundHandler();
-
-        if(mark == SquareMark.BOMB || mark == SquareMark.PUMPKIN){
-            if(this.getParent() instanceof FruitSquarePane){
-                ((FruitSquarePane) this.getParent()).refreshAround(x,y);
+        if(GameLogic.getInstance().isUsingSpecial()){
+            SpecialShovelMode shovelMode = GameLogic.getInstance().getSpecialShovelMode();
+            if(shovelMode == SpecialShovelMode.REVEALTILE) {
+                RevealATileHandler();
+                System.out.println("working");
             }
+            successfulUseSpecialShovel();
+        }else {
+            if (state == SquareState.SECURED || state == SquareState.DESTROYED) return;
+
+            int scoreGained = scoreHandler();
+            soundHandler();
+
+            if (mark == SquareMark.BOMB || mark == SquareMark.PUMPKIN) {
+                if (this.getParent() instanceof FruitSquarePane) {
+                    ((FruitSquarePane) this.getParent()).refreshAround(x, y);
+                }
+            }
+
+            this.getChildren().clear();
+
+            ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
+            if (shovelMode == ShovelMode.MINES) MinesModeHandler();
+            else if (shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
+            else if (shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
+            Image correctMark = drawCorrectState(mark);
+            draw(correctMark, Color.AQUA);
+
+            turnHandler(scoreGained);
         }
-
-        this.getChildren().clear();
-
-        ShovelMode shovelMode = GameLogic.getInstance().getShovelMode();
-        if(shovelMode == ShovelMode.MINES) MinesModeHandler();
-        else if(shovelMode == ShovelMode.ANCHOR) AnchorModeHandler();
-        else if(shovelMode == ShovelMode.TREASURE) TreasureModeHandler();
-
-        Image correctMark = drawCorrectState(mark);
-        draw(correctMark, Color.AQUA);
-
-        turnHandler(scoreGained);
     }
     private void soundHandler(){
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
@@ -138,6 +147,57 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().addLogMessage(mess);
         showMostValuableFruit();
     }
+    public void showAmountOfMines(){
+        double picSize = 25;
+        StackPane box = new StackPane();
+        box.setPrefSize(picSize,picSize);
+        box.setAlignment(Pos.CENTER);
+//        box.setLayoutY(-5);
+
+        ImageView iv = new ImageView(IMGBomb);
+        iv.setFitHeight(picSize);
+        iv.setFitWidth(picSize);
+
+
+        Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
+        t.setFont(Font.font("Arial", FontWeight.BOLD, picSize / 2));
+        t.setFill(Color.WHITE);
+        t.setTranslateX(-2.5);
+        t.setTranslateY(1.5);
+
+        box.getChildren().addAll(iv,t);
+
+        this.getChildren().add(box);
+    }
+    public void showMostValuableFruit(){
+        SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
+        Image i;
+        if(s == SquareMark.PAPAYA) i = IMGPapaya;
+        else if(s == SquareMark.PEACH) i =  IMGPeach;
+        else if(s == SquareMark.PEAR) i =  IMGPear;
+        else if(s == SquareMark.PINEAPPLE) i =  IMGPineapple;
+        else if(s == SquareMark.PLUM) i =  IMGPlum;
+        else if(s == SquareMark.POMELO) i =  IMGPomelo;
+        else if(s == SquareMark.PUMPKIN) i =  IMGPumpkin;
+        else if(s == SquareMark.POMEGRANATE) i =  IMGPomegranate;
+        else i =  IMGCross;
+        ImageView iv = new ImageView(i);
+        iv.setFitWidth(20);
+        iv.setFitHeight(20);
+//        Text temp = new Text(s.name());
+//        temp.setFont(Font.font(15));
+//        p.getChildren().add(temp);
+        this.getChildren().add(iv);
+    }
+
+    public void RevealATileHandler(){
+        if(GameLogic.getInstance().getSquareStates()[x][y].equals(SquareState.CONCEALED)) {
+            this.drawDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
+            successfulUseSpecialShovel();
+            System.out.println("this also working");
+        }
+    }
+
     private void turnHandler(int scoreGained){
         GameLogic.getInstance().turnUse();
         if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
@@ -209,47 +269,8 @@ public class FruitSquare extends Pane {
             draftView = null;
         }
     }
-    public void showAmountOfMines(){
-        double picSize = 25;
-        StackPane box = new StackPane();
-        box.setPrefSize(picSize,picSize);
-        box.setAlignment(Pos.CENTER);
-//        box.setLayoutY(-5);
-
-        ImageView iv = new ImageView(IMGBomb);
-        iv.setFitHeight(picSize);
-        iv.setFitWidth(picSize);
-
-
-        Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
-        t.setFont(Font.font("Arial", FontWeight.BOLD, picSize / 2));
-        t.setFill(Color.WHITE);
-        t.setTranslateX(-2.5);
-        t.setTranslateY(1.5);
-
-        box.getChildren().addAll(iv,t);
-
-        this.getChildren().add(box);
-    }
-    public void showMostValuableFruit(){
-        SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
-        Image i;
-        if(s == SquareMark.PAPAYA) i = IMGPapaya;
-        else if(s == SquareMark.PEACH) i =  IMGPeach;
-        else if(s == SquareMark.PEAR) i =  IMGPear;
-        else if(s == SquareMark.PINEAPPLE) i =  IMGPineapple;
-        else if(s == SquareMark.PLUM) i =  IMGPlum;
-        else if(s == SquareMark.POMELO) i =  IMGPomelo;
-        else if(s == SquareMark.PUMPKIN) i =  IMGPumpkin;
-        else if(s == SquareMark.POMEGRANATE) i =  IMGPomegranate;
-        else i =  IMGCross;
-        ImageView iv = new ImageView(i);
-        iv.setFitWidth(20);
-        iv.setFitHeight(20);
-//        Text temp = new Text(s.name());
-//        temp.setFont(Font.font(15));
-//        p.getChildren().add(temp);
-        this.getChildren().add(iv);
+    private void successfulUseSpecialShovel(){
+        GameLogic.getInstance().setUsingSpecial(false);
     }
 
     public int getX() {
