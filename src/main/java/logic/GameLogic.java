@@ -329,4 +329,8 @@ public class GameLogic {
     public void setBeerProtection(boolean beerProtection) {
         this.beerProtection = beerProtection;
     }
+
+    public void setGameEnd(boolean gameEnd) {
+        isGameEnd = gameEnd;
+    }
 }
