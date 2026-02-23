@@ -94,7 +94,6 @@ public class FruitSquare extends Pane {
 
             turnHandler(scoreGained);
         }
-        turnHandler(scoreGained);
 
         if(GameLogic.getInstance().checkGameEnd()){
             GameLogic.getInstance().setGameEnd(true);

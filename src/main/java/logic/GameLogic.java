@@ -347,7 +347,4 @@ public class GameLogic {
         isGameEnd = gameEnd;
     }
 
-    public void setGameEnd(boolean gameEnd) {
-        isGameEnd = gameEnd;
-    }
 }
