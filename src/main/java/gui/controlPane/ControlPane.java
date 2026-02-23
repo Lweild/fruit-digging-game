@@ -41,7 +41,7 @@ public class ControlPane extends VBox {
         initializeGameLog();
         initializeShovel();
         initializePowerUpPane();
-        initializeShopPane();
+        //initializeShopPane();
         Region spacer = new Region();
         VBox.setVgrow(spacer,Priority.ALWAYS);
         this.getChildren().add(spacer);

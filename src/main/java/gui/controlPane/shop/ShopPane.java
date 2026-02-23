@@ -1,6 +1,7 @@
 package gui.controlPane.shop;
 
 import base.Item;
+import gui.controlPane.ControlPane;
 import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -12,8 +13,10 @@ import java.util.ArrayList;
 
 
 public class ShopPane extends VBox {
+    private static ShopPane instance;
     private ArrayList<Item> allItemList;
     private TilePane shopLayout;
+
 
     public ShopPane(){
         newGame();
@@ -22,6 +25,7 @@ public class ShopPane extends VBox {
     public void newGame(){
         this.getChildren().clear();
         this.setAlignment(Pos.CENTER);
+        this.setPrefWidth(300);
         Label shopTitle = new Label("SHOP");
         shopTitle.setStyle("""
             -fx-font-size: 36px;
@@ -34,8 +38,8 @@ public class ShopPane extends VBox {
 
 
         shopLayout = new TilePane();
-        shopLayout.setVgap(10);
-        shopLayout.setHgap(10);
+        shopLayout.setVgap(40);
+        shopLayout.setHgap(40);
         shopLayout.setPrefTileWidth(50);
         shopLayout.setPrefTileHeight(60);
         shopLayout.setAlignment(Pos.CENTER);
@@ -75,5 +79,10 @@ public class ShopPane extends VBox {
         allItemList.add(revealDestroyedTile);
         allItemList.add(treasureShovelUpgrade);
         allItemList.add(upgradeTheFruitByOneTeir);
+    }
+
+    public static ShopPane getInstance(){
+        if(instance == null) instance = new ShopPane();
+        return instance;
     }
 }
