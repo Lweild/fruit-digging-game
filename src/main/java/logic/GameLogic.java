@@ -8,6 +8,7 @@ import model.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Random;
 
 public class GameLogic {
     private GameObject[][] grid = new GameObject[7][7];
@@ -32,6 +33,7 @@ public class GameLogic {
     private ShovelMode shovelMode = ShovelMode.MINES;
     private SpecialShovelMode specialShovelMode = SpecialShovelMode.REVEALTILE;
     private static GameLogic instance = null;
+    private Random random = new Random();
 
     private ArrayList<String> powerUpList;
 
@@ -59,7 +61,7 @@ public class GameLogic {
         for(int i=0;i<2;i++) board.add(new Peach());
         for(int i=0;i<2;i++) board.add(new Papaya());
         board.add(new Pomegranate());
-        Collections.shuffle(board);
+        Collections.shuffle(board, this.random);
         int counter = 0;
         for(int i=0;i<7;i++){
             for(int j=0;j<7;j++){
@@ -421,5 +423,9 @@ public class GameLogic {
 
     public void setMinesUpgrade(boolean minesUpgrade) {
         isMinesUpgrade = minesUpgrade;
+    }
+
+    public void setRandom(Random random) {
+        this.random = random;
     }
 }
