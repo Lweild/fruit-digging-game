@@ -6,8 +6,10 @@ import gui.mainGamePane.FruitSquarePane;
 import gui.TitleScreen;
 import javafx.application.Application;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import logic.GameLogic;
 import logic.SoundLogic;
@@ -18,6 +20,14 @@ public class Main extends Application {
         TitleScreen titleScreen = new TitleScreen(primaryStage);
         primaryStage.setTitle("Fruit Square Game");
         primaryStage.setScene(titleScreen.getScene());
+        // Size the window to the available screen area so the title background fills it
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        primaryStage.setX(bounds.getMinX());
+        primaryStage.setY(bounds.getMinY());
+        primaryStage.setWidth(bounds.getWidth());
+        primaryStage.setHeight(bounds.getHeight());
+        // Also maximize so users see it at full available size; still resizable
+        primaryStage.setMaximized(true);
         primaryStage.setResizable(true);
         SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         primaryStage.show();
