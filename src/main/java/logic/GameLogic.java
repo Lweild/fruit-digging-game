@@ -251,7 +251,7 @@ public class GameLogic {
     public SquareMark[][] getSquareMarks() {
         return squareMarks;
     }
-
+    public void setSquareMarks(SquareMark mark,int x,int y) { this.squareMarks[x][y] = mark;}
     public ShovelMode getShovelMode() {
         return shovelMode;
     }
