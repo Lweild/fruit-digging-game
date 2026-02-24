@@ -244,6 +244,10 @@ public class GameLogic {
         return squareStates;
     }
 
+    public void setSquareStates(SquareState state,int x,int y) {
+        this.squareStates[x][y] = state;
+    }
+
     public SquareMark[][] getSquareMarks() {
         return squareMarks;
     }
@@ -385,7 +389,8 @@ public class GameLogic {
 
     public void setBeerProtection(boolean beerProtection) {
         this.beerProtection = beerProtection;
-        if(!powerUpList.contains("beerProtection")) powerUpList.add("beerProtection");
+        if(!powerUpList.contains("beerProtection") && beerProtection) powerUpList.add("beerProtection");
+        else powerUpList.remove("beerProtection");
         ControlPane.getInstance().updatePowerUpPane();
     }
 

@@ -2,6 +2,7 @@ package gui.controlPane.shop.itemInShop;
 
 import base.LinearInflationItem;
 import logic.GameLogic;
+import logic.SpecialShovelMode;
 
 public class RecoverDestroyedTile extends LinearInflationItem {
     public RecoverDestroyedTile(){
@@ -9,7 +10,8 @@ public class RecoverDestroyedTile extends LinearInflationItem {
     }
 
     public void usePower(){
-
+        GameLogic.getInstance().setUsingSpecial(true);
+        GameLogic.getInstance().setSpecialShovelMode(SpecialShovelMode.RECOVERDESTROYEDTILE);
     }
 
     public boolean canUse(){
