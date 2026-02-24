@@ -32,12 +32,12 @@ public class ItemPane extends StackPane {
         content.setOnMouseClicked(e->{
             if(GameLogic.getInstance().isUsingSpecial()) return;
             if(item.purchase()){
-                //System.out.println("successfully purchase");
+
                 if(item instanceof Inflationable){
                     updateItemPrice(((Inflationable) item).addPrice());
                 }
             }else{
-                //System.out.println("f u poor");
+
             }
         });
         content.setOnMouseEntered(e -> {
