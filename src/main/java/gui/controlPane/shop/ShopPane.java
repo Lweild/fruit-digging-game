@@ -66,19 +66,21 @@ public class ShopPane extends VBox {
         TreasureShovelUpgrade treasureShovelUpgrade = new TreasureShovelUpgrade();
         UpgradeTheFruitByOneTeir upgradeTheFruitByOneTeir = new UpgradeTheFruitByOneTeir();
 
+
+        allItemList.add(resetBoard);
         allItemList.add(addingOneTurn);
-        allItemList.add(anchorShovelUpgrade);
         allItemList.add(buyBeerProtection);
         allItemList.add(buyBombProtection);
         allItemList.add(buyPointFiveBuff);
         allItemList.add(deleteTheDebuff);
-        allItemList.add(minesShovelUpgrade);
-        allItemList.add(recoverDestroyedTile);
-        allItemList.add(resetBoard);
         allItemList.add(revealATile);
         allItemList.add(revealDestroyedTile);
-        allItemList.add(treasureShovelUpgrade);
+        allItemList.add(recoverDestroyedTile);
         allItemList.add(upgradeTheFruitByOneTeir);
+        allItemList.add(minesShovelUpgrade);
+        allItemList.add(anchorShovelUpgrade);
+        allItemList.add(treasureShovelUpgrade);
+
     }
 
     public static ShopPane getInstance(){
