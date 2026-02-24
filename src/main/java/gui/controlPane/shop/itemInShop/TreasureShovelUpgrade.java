@@ -9,10 +9,10 @@ public class TreasureShovelUpgrade extends Item {
     }
 
     public void usePower(){
-
+        GameLogic.getInstance().setTreasureUpgrade(true);
     }
 
     public boolean canUse(){
-        return !GameLogic.getInstance().isUsingSpecial();
+        return !GameLogic.getInstance().isTreasureUpgrade();
     }
 }

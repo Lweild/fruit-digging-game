@@ -9,10 +9,10 @@ public class MinesShovelUpgrade extends Item {
     }
 
     public void usePower(){
-        GameLogic.getInstance().setUsingSpecial(true);
+        GameLogic.getInstance().setMinesUpgrade(true);
     }
 
     public boolean canUse(){
-        return !GameLogic.getInstance().isUsingSpecial();
+        return !GameLogic.getInstance().isMinesUpgrade();
     }
 }

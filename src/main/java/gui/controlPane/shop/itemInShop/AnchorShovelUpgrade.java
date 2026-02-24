@@ -10,10 +10,10 @@ public class AnchorShovelUpgrade extends Item {
     }
 
     public void usePower(){
-
+        GameLogic.getInstance().setAnchorUpgrade(true);
     }
 
     public boolean canUse(){
-        return !GameLogic.getInstance().isUsingSpecial();
+        return !GameLogic.getInstance().isAnchorUpgrade();
     }
 }

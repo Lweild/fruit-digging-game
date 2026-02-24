@@ -26,6 +26,9 @@ public class GameLogic {
     private boolean isGameEnd;
     private boolean isUsingSpecial;
     private boolean beerProtection;
+    private boolean isMinesUpgrade;
+    private boolean isAnchorUpgrade;
+    private boolean isTreasureUpgrade;
     private ShovelMode shovelMode = ShovelMode.MINES;
     private SpecialShovelMode specialShovelMode = SpecialShovelMode.REVEALTILE;
     private static GameLogic instance = null;
@@ -37,7 +40,8 @@ public class GameLogic {
         newGame();
     }
     public void newGame(){
-        isGameEnd = pointFive = half = bombProtection = T6 = isUsingSpecial = beerProtection = false;
+        isGameEnd = pointFive = half = bombProtection = T6 = isUsingSpecial = beerProtection
+                = isMinesUpgrade = isAnchorUpgrade = isTreasureUpgrade = false;
         coins = points = T2 = 0;
         turns = 15;
         board = initializeBoard();
@@ -91,6 +95,17 @@ public class GameLogic {
     public boolean checkGameEnd(){
         return turns <= 0;
     }
+    public void upgradeMinesMode(int x,int y){
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(squareMarks[i][j] == SquareMark.BOMB){
+                        uiPane.getSquare(i,j).drawDraft(SquareMark.BOMB);
+                    }
+                }
+            }
+        }
+    }
     public int minesMode(int x, int y){
         int count = 0;
         for(int i=x-1;i<=x+1;i++){
@@ -101,6 +116,18 @@ public class GameLogic {
             }
         }
         return count;
+    }
+    public void upgradeAnchorMode(int x,int y){
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(!grid[i][j].isRevealed() &&
+                            squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
+                        uiPane.getSquare(i,j).drawDraft(squareMarks[i][j]);
+                    }
+                }
+            }
+        }
     }
     public Point anchorMode(int x, int y){
         Point ans = null;
@@ -113,6 +140,25 @@ public class GameLogic {
                         int point = grid[i][j].getPoints();
                         if(point < minPoint){
                             minPoint = point;
+                            ans = new Point(i,j);
+                        }
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+    public Point upgradeTreasureMode(int x,int y){
+        Point ans = null;
+        int maxPoint = Integer.MIN_VALUE;
+        for(int i=x-1;i<=x+1;i++){
+            for(int j=y-1;j<=y+1;j++){
+                if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
+                    if(!grid[i][j].isRevealed() &&
+                            squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
+                        int point = grid[i][j].getPoints();
+                        if(point > maxPoint){
+                            maxPoint = point;
                             ans = new Point(i,j);
                         }
                     }
@@ -347,4 +393,28 @@ public class GameLogic {
         isGameEnd = gameEnd;
     }
 
+
+    public boolean isTreasureUpgrade() {
+        return isTreasureUpgrade;
+    }
+
+    public void setTreasureUpgrade(boolean treasureUpgrade) {
+        isTreasureUpgrade = treasureUpgrade;
+    }
+
+    public boolean isAnchorUpgrade() {
+        return isAnchorUpgrade;
+    }
+
+    public void setAnchorUpgrade(boolean anchorUpgrade) {
+        isAnchorUpgrade = anchorUpgrade;
+    }
+
+    public boolean isMinesUpgrade() {
+        return isMinesUpgrade;
+    }
+
+    public void setMinesUpgrade(boolean minesUpgrade) {
+        isMinesUpgrade = minesUpgrade;
+    }
 }

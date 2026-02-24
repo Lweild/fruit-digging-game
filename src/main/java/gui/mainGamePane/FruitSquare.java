@@ -129,32 +129,59 @@ public class FruitSquare extends Pane {
         if(bombs==0) mess = "Mines! There are no bomb nearby.";
         ControlPane.getInstance().addLogMessage(mess);
         showAmountOfMines();
+        if(GameLogic.getInstance().isMinesUpgrade()){
+            GameLogic.getInstance().upgradeMinesMode(x,y);
+            GameLogic.getInstance().setMinesUpgrade(false);
+        }
     }
     private void AnchorModeHandler(){
-        Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
-        if(p!=null){
-            int px = (int) p.getX();
-            int py = (int) p.getY();
-            SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
-            FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
-            String mess = "";
-            if(target!=null){
-                target.drawDraft(hiddenMark);
-                String fruit = hiddenMark.name();
-                mess = "Anchor! The " + fruit + " nearby is revealed.";
+        if(GameLogic.getInstance().isAnchorUpgrade()){
+            GameLogic.getInstance().upgradeAnchorMode(x,y);
+            GameLogic.getInstance().setAnchorUpgrade(false);
+        } else {
+            Point p = GameLogic.getInstance().anchorMode(this.x, this.y);
+            if(p!=null){
+                int px = (int) p.getX();
+                int py = (int) p.getY();
+                SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
+                FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
+                String mess = "";
+                if(target!=null){
+                    target.drawDraft(hiddenMark);
+                    String fruit = hiddenMark.name();
+                    mess = "Anchor! The " + fruit + " nearby is revealed.";
+                }
+                ControlPane.getInstance().addLogMessage(mess);
             }
-            ControlPane.getInstance().addLogMessage(mess);
         }
     }
     private void TreasureModeHandler(){
-        SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
-        String mess = "";
-        if(s!=null)
-            mess = "Treasure! There is a " + s.name() + " nearby.";
-        else
-            mess = "Treasure! There is no fruit nearby.";
-        ControlPane.getInstance().addLogMessage(mess);
-        showMostValuableFruit();
+        if(GameLogic.getInstance().isTreasureUpgrade()){
+            Point p = GameLogic.getInstance().upgradeTreasureMode(this.x, this.y);
+            if(p!=null){
+                int px = (int) p.getX();
+                int py = (int) p.getY();
+                SquareMark hiddenMark = GameLogic.getInstance().getSquareMarks()[px][py];
+                FruitSquare target = ((FruitSquarePane)this.getParent()).getSquare(px,py);
+                String mess = "";
+                if(target!=null){
+                    target.drawDraft(hiddenMark);
+                    String fruit = hiddenMark.name();
+                    mess = "Upgraded Treasure! The " + fruit + " nearby is revealed.";
+                }
+                ControlPane.getInstance().addLogMessage(mess);
+            }
+            GameLogic.getInstance().setTreasureUpgrade(false);
+        }else{
+            SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
+            String mess = "";
+            if(s!=null)
+                mess = "Treasure! There is a " + s.name() + " nearby.";
+            else
+                mess = "Treasure! There is no fruit nearby.";
+            ControlPane.getInstance().addLogMessage(mess);
+            showMostValuableFruit();
+        }
     }
     public void showAmountOfMines(){
         double picSize = 25;
@@ -198,7 +225,6 @@ public class FruitSquare extends Pane {
 //        p.getChildren().add(temp);
         this.getChildren().add(iv);
     }
-
     public void RevealATileHandler(SquareState state){
         if(state == SquareState.CONCEALED) {
             this.drawDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
