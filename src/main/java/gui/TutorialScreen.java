@@ -1,30 +1,37 @@
 package gui;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
-import main.Main;
+import javafx.util.Duration;
 
 public class TutorialScreen {
 
-    private AnchorPane root;
-    private Scene scene;
-    private Stage stage;
+    private final AnchorPane root;
+    private final Scene scene;
+    private final Stage stage;
+    private int currentPage = 0;
+    private final String[] tutorialPages = {
+            "/image/howtoplay/Howtoplay_1.png",
+            "/image/howtoplay/Howtoplay_2.png",
+            "/image/howtoplay/Howtoplay_3.png",
+            "/image/howtoplay/Howtoplay_4.png"
+    };
+    private ImageView currentImageView;
+    private StackPane imageContainer;
 
     public TutorialScreen(Stage stage) {
         this.stage = stage;
         root = new AnchorPane();
 
         // Load background image (same as title screen for consistency)
-        var imageStream = getClass().getResourceAsStream("/image/title_bg.png");
+        var imageStream = getClass().getResourceAsStream("/image/bg_tt.png");
 
         if (imageStream != null) {
             Image bgImage = new Image(imageStream);
@@ -37,24 +44,57 @@ public class TutorialScreen {
                     bgSize);
             root.setBackground(new Background(bg));
         } else {
-            System.err.println("Error: Could not find image at /resources/image/title_bg.png");
+            System.err.println("Error: Could not find image at /resources/image/bg_tt.png");
         }
 
-        // Create tutorial content pane (window pop-up style)
-        VBox tutorialPane = createTutorialPane();
-        root.getChildren().add(tutorialPane);
+        // Create image container for tutorial pages
+        imageContainer = new StackPane();
+        imageContainer.setPickOnBounds(false);
+        imageContainer.setMaxWidth(Double.MAX_VALUE);
+        imageContainer.setMaxHeight(Double.MAX_VALUE);
+        AnchorPane.setTopAnchor(imageContainer, 50.0);
+        AnchorPane.setLeftAnchor(imageContainer, 50.0);
+        AnchorPane.setRightAnchor(imageContainer, 50.0);
+        AnchorPane.setBottomAnchor(imageContainer, 100.0);
+        root.getChildren().add(imageContainer);
 
-        // Create back button
-        Button backBtn = new Button("Back to Menu");
-        backBtn.setStyle(
-                "-fx-font-size: 16px;" +
-                "-fx-padding: 10px 30px;" +
-                "-fx-background-color: #8B4513;" +
-                "-fx-text-fill: white;" +
-                "-fx-cursor: hand;" +
-                "-fx-border-radius: 5px;" +
-                "-fx-background-radius: 5px;"
-        );
+        // Load and display the first tutorial page with pop animation
+        displayTutorialPage(0);
+
+        // Create navigation buttons (left and right arrows)
+        createNavigationButtons();
+
+        // Create back button using backmenu.png image
+        var backMenuStream = getClass().getResourceAsStream("/image/howtoplay/backmenu.png");
+        Button backBtn = new Button();
+
+        if (backMenuStream != null) {
+            Image backMenuImage = new Image(backMenuStream);
+            ImageView backMenuView = new ImageView(backMenuImage);
+            backMenuView.setFitWidth(280);
+            backMenuView.setFitHeight(140);
+            backMenuView.setPreserveRatio(true);
+            backBtn.setGraphic(backMenuView);
+            backBtn.setStyle(
+                    "-fx-background-color: transparent;" +
+                    "-fx-cursor: hand;" +
+                    "-fx-padding: 5px;"
+            );
+        } else {
+            // Fallback to text button if backmenu.png is not found
+            System.err.println("Warning: backmenu.png not found. Using text button as fallback.");
+            backBtn.setText("Back");
+            backBtn.setStyle(
+                    "-fx-font-size: 14px;" +
+                    "-fx-padding: 10px 25px;" +
+                    "-fx-background-color: #8B4513;" +
+                    "-fx-text-fill: white;" +
+                    "-fx-cursor: hand;" +
+                    "-fx-border-radius: 5px;" +
+                    "-fx-background-radius: 5px;"
+            );
+        }
+
         backBtn.setOnAction(e -> {
             System.out.println("Returning to Title Screen...");
             TitleScreen titleScreen = new TitleScreen(stage);
@@ -68,55 +108,107 @@ public class TutorialScreen {
         scene = new Scene(root);
     }
 
-    private VBox createTutorialPane() {
-        VBox tutorialPane = new VBox(20);
-        tutorialPane.setStyle(
-                "-fx-background-color: rgba(255, 255, 255, 0.9);" +
-                "-fx-border-color: #333333;" +
-                "-fx-border-width: 2;" +
-                "-fx-background-radius: 10;" +
-                "-fx-border-radius: 10;"
+    private void displayTutorialPage(int pageIndex) {
+        if (pageIndex < 0 || pageIndex >= tutorialPages.length) {
+            return;
+        }
+
+        currentPage = pageIndex;
+        imageContainer.getChildren().clear();
+
+        var stream = getClass().getResourceAsStream(tutorialPages[pageIndex]);
+        if (stream != null) {
+            Image pageImage = new Image(stream);
+            currentImageView = new ImageView(pageImage);
+            currentImageView.setPreserveRatio(true);
+            currentImageView.fitWidthProperty().bind(imageContainer.widthProperty());
+            currentImageView.fitHeightProperty().bind(imageContainer.heightProperty());
+
+            // Initial animation state
+            currentImageView.setOpacity(0.0);
+            currentImageView.setScaleX(0.8);
+            currentImageView.setScaleY(0.8);
+
+            imageContainer.getChildren().add(currentImageView);
+
+            // Create pop animation: scale + fade
+            ScaleTransition st = new ScaleTransition(Duration.millis(300), currentImageView);
+            st.setFromX(0.8);
+            st.setFromY(0.8);
+            st.setToX(1.0);
+            st.setToY(1.0);
+
+            FadeTransition ft = new FadeTransition(Duration.millis(300), currentImageView);
+            ft.setFromValue(0.0);
+            ft.setToValue(1.0);
+
+            ParallelTransition pop = new ParallelTransition(st, ft);
+            pop.play();
+        } else {
+            System.err.println("Error: Could not find image at " + tutorialPages[pageIndex]);
+        }
+    }
+
+    private void createNavigationButtons() {
+        // Load arrow image
+        var arrowStream = getClass().getResourceAsStream("/image/howtoplay/arrow.png");
+        if (arrowStream == null) {
+            System.err.println("Error: Could not find arrow.png");
+            return;
+        }
+
+        Image arrowImage = new Image(arrowStream);
+
+        // Left arrow button (previous page)
+        Button leftArrowBtn = new Button();
+        ImageView leftArrow = new ImageView(arrowImage);
+        leftArrow.setFitWidth(90);
+        leftArrow.setFitHeight(90);
+        leftArrow.setPreserveRatio(true);
+        leftArrow.setRotate(180); // Rotate to point left
+        leftArrowBtn.setGraphic(leftArrow);
+        leftArrowBtn.setStyle(
+                "-fx-background-color: transparent;" +
+                "-fx-cursor: hand;" +
+                "-fx-padding: 10px;"
         );
-        tutorialPane.setPadding(new Insets(30));
-        tutorialPane.setPrefWidth(700);
-        tutorialPane.setMaxWidth(700);
-        tutorialPane.setLayoutX(50);
-        tutorialPane.setLayoutY(50);
+        leftArrowBtn.setOnAction(e -> {
+            if (currentPage > 0) {
+                displayTutorialPage(currentPage - 1);
+            }
+        });
 
-        // Title
-        Label titleLabel = new Label("How to Play");
-        titleLabel.setFont(new Font("Arial", 32));
-        titleLabel.setStyle("-fx-text-fill: #333333; -fx-font-weight: bold;");
-        titleLabel.setAlignment(Pos.CENTER);
+        AnchorPane.setLeftAnchor(leftArrowBtn, 10.0);
+        AnchorPane.setTopAnchor(leftArrowBtn, stage.getHeight() / 2 - 20);
+        root.getChildren().add(leftArrowBtn);
 
-        // Rules content
-        Label rulesLabel = new Label("Game Rules & Instructions");
-        rulesLabel.setFont(new Font("Arial", 18));
-        rulesLabel.setStyle("-fx-text-fill: #555555; -fx-font-weight: bold;");
+        // Right arrow button (next page)
+        Button rightArrowBtn = new Button();
+        ImageView rightArrow = new ImageView(arrowImage);
+        rightArrow.setFitWidth(90);
+        rightArrow.setFitHeight(90);
+        rightArrow.setPreserveRatio(true);
+        rightArrowBtn.setGraphic(rightArrow);
+        rightArrowBtn.setStyle(
+                "-fx-background-color: transparent;" +
+                "-fx-cursor: hand;" +
+                "-fx-padding: 10px;"
+        );
+        rightArrowBtn.setOnAction(e -> {
+            if (currentPage < tutorialPages.length - 1) {
+                displayTutorialPage(currentPage + 1);
+            }
+        });
 
-        String rulesText = "1. Objective: Dig and collect fruits to earn points!\n\n" +
-                "2. Game Board: You have a square grid of tiles to dig through.\n\n" +
-                "3. Mining: Click on any tile to dig and reveal what's underneath.\n\n" +
-                "4. Fruits: Collect different fruits:\n" +
-                "   • Each fruit has different point values\n" +
-                "   • Rarer fruits give more points\n\n" +
-                "5. Power-ups: Find special items to boost your abilities:\n" +
-                "   • Bombs: Clear multiple tiles at once\n" +
-                "   • Beer: Increase your points temporarily\n\n" +
-                "6. Inflatable Items: Some items grow in value over time.\n" +
-                "   • Watch your score multiply!\n\n" +
-                "7. Strategy: Plan your digs wisely and maximize your score!";
+        AnchorPane.setRightAnchor(rightArrowBtn, 10.0);
+        AnchorPane.setTopAnchor(rightArrowBtn, stage.getHeight() / 2 - 20);
+        root.getChildren().add(rightArrowBtn);
 
-        Label contentLabel = new Label(rulesText);
-        contentLabel.setFont(new Font("Arial", 13));
-        contentLabel.setStyle("-fx-text-fill: #333333;");
-        contentLabel.setTextAlignment(TextAlignment.LEFT);
-        contentLabel.setWrapText(true);
-
-        tutorialPane.getChildren().addAll(titleLabel, rulesLabel, contentLabel);
-        tutorialPane.setAlignment(Pos.TOP_LEFT);
-
-        return tutorialPane;
+        // Make arrow buttons dynamically position themselves vertically centered
+        stage.heightProperty().addListener((obs, oldVal, newVal) -> {
+            AnchorPane.setTopAnchor(leftArrowBtn, newVal.doubleValue() / 2 - 20);
+            AnchorPane.setTopAnchor(rightArrowBtn, newVal.doubleValue() / 2 - 20);
+        });
     }
 
     public Scene getScene() {
