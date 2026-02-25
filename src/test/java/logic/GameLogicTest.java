@@ -1,5 +1,6 @@
 package logic;
 
+import base.BaseTest;
 import base.GameObject;
 import javafx.application.Platform;
 import model.Beer;
@@ -11,25 +12,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Objects;
 import java.util.Random;
 
-public class GameLogicTest {
-    private static GameLogic logic;
+public class GameLogicTest extends BaseTest {
 
-    @BeforeAll
-    public static void setupOnce(){
-        try{
-            Platform.startup(() -> {});
-        }
-        catch (IllegalStateException e) {
-            throw new RuntimeException(e);
-        }
-
-        logic = GameLogic.getInstance();
-    }
-    @BeforeEach
-    public void setup(){
-        logic.setRandom(new Random(67));
-        logic.newGame();
-    }
     @Test
     public void testNewGame(){
         assertEquals(15, logic.getTurns());
