@@ -1,5 +1,6 @@
 package base;
 
+import gui.mainGamePane.FruitSquarePane;
 import javafx.application.Platform;
 import logic.GameLogic;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,9 +20,12 @@ public class BaseTest {
             throw new RuntimeException(e);
         }
         logic = GameLogic.getInstance();
+
     }
     @BeforeEach
     public void setup(){
+        FruitSquarePane fruitSquarePane = new FruitSquarePane();
+        logic.setUiPane(fruitSquarePane);
         logic.setRandom(new Random(67));
         logic.newGame();
     }
