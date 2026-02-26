@@ -18,10 +18,11 @@ public class TutorialScreen {
     private final Stage stage;
     private int currentPage = 0;
     private final String[] tutorialPages = {
-            "/image/howtoplay/Howtoplay_1.png",
-            "/image/howtoplay/Howtoplay_2.png",
-            "/image/howtoplay/Howtoplay_3.png",
-            "/image/howtoplay/Howtoplay_4.png"
+            "/image/howtoplay/1.png",
+            "/image/howtoplay/2.png",
+            "/image/howtoplay/3.png",
+            "/image/howtoplay/4.png",
+            "/image/howtoplay/5.png"
     };
     private ImageView currentImageView;
     private StackPane imageContainer;
