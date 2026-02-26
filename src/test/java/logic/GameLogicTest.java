@@ -38,6 +38,7 @@ public class GameLogicTest extends BaseTest {
     @Test
     public void testPointsAndCoins(){
         GameObject o = new Papaya();
+
         o.onDig();
         assertEquals(800, logic.getPoints());
         assertEquals(8, logic.getCoins());

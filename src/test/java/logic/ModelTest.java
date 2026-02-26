@@ -2,6 +2,7 @@ package logic;
 
 import base.BaseTest;
 import base.GameObject;
+import gui.mainGamePane.FruitSquare;
 import model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,62 +35,110 @@ public class ModelTest extends BaseTest {
         assertEquals(SquareMark.BEER, Beer.getMark());
     }
     @Test
-    public void modelAbility(){
-        //T1
+    public void T1Test(){
         T1.onDig();
         assertEquals(300, logic.getPoints());
         assertEquals(3, logic.getCoins());
-        //T2
+    }
+    @Test
+    public void T2Test(){
         T2.onDig();
-        assertEquals(400, logic.getPoints());
-        assertEquals(4, logic.getCoins());
+        assertEquals(100, logic.getPoints());
+        assertEquals(1, logic.getCoins());
         T2.onDig();
-        assertEquals(600, logic.getPoints());
-        assertEquals(6, logic.getCoins());
+        assertEquals(300, logic.getPoints());
+        assertEquals(3, logic.getCoins());
         T2.onDig();
         T2.onDig();
         T2.onDig();
-        assertEquals(1800, logic.getPoints());
-        assertEquals(18, logic.getCoins());
+        assertEquals(1500, logic.getPoints());
+        assertEquals(15, logic.getCoins());
         assertEquals(5, logic.getT2());
-        //T3
-        logic.setRandom(new Random(67));
-        logic.newGame();
+    }
+    @Test
+    public void T3Test(){
         logic.getGrid()[2][1].onDig();
         assertEquals(250, logic.getPoints());
         logic.getGrid()[1][5].onDig();
         assertEquals(400, logic.getPoints());
-        //T4
+    }
+    @Test
+    public void T4Test(){
         logic.getGrid()[1][1].onDig();
         assertTrue(logic.isPointFive());
-        assertEquals(600, logic.getPoints());
+        assertEquals(200, logic.getPoints());
         logic.getGrid()[0][0].onDig();
-        assertEquals(1050, logic.getPoints());
+        assertEquals(650, logic.getPoints());
         assertFalse(logic.isPointFive());
-        //T5
-        logic.getGrid()[6][0].onDig();
-        assertEquals(1250, logic.getPoints());
-        assertEquals(12, logic.getCoins());
+    }
+    @Test
+    public void T5Test(){
+        T5.onDig();
+        assertEquals(200, logic.getPoints());
         assertTrue(logic.isBombProtection());
-        logic.getGrid()[2][0].onDig();
+        Bomb.onDig();
         assertFalse(logic.isBombProtection());
-        //T6
-        logic.getGrid()[5][0].onDig();
-        assertEquals(1450, logic.getPoints());
+    }
+    @Test
+    public void T6Test(){
+        T6.onDig();
+        assertEquals(200, logic.getPoints());
         assertTrue(logic.isT6());
-        logic.getGrid()[0][6].onDig();
-        assertEquals(1950, logic.getPoints());
-        assertFalse(logic.isT6());
-        //T7
-        logic.getGrid()[2][6].onDig();
-        assertEquals(2750, logic.getPoints());
+        T6.onDig();
+        assertEquals(700, logic.getPoints());
+    }
+    @Test
+    public void T7Test(){
+        T7.onDig();
+        assertEquals(800, logic.getPoints());
         assertTrue(logic.isHalf());
-        logic.getGrid()[6][6].onDig();
-        assertEquals(2900, logic.getPoints());
+        T1.onDig();
+        assertEquals(950, logic.getPoints());
         assertFalse(logic.isHalf());
-        assertEquals(28, logic.getCoins());
-        //T8
-        logic.getGrid()[0][1].onDig();
-        assertEquals(4100, logic.getPoints());
+        assertEquals(9, logic.getCoins());
+    }
+    @Test
+    public void T8Test(){
+        T8.onDig();
+        assertEquals(1200, logic.getPoints());
+    }
+    @Test
+    public void BeerAbility(){
+        logic.turnUse();
+        Beer.onDig();
+        assertEquals(13, logic.getTurns());
+        for(int i=0;i<4;i++){
+            logic.turnUse();
+            Beer.onDig();
+        }
+        assertEquals(5, logic.getTurns());
+        logic.setTurns(1);
+        logic.turnUse();
+        Beer.onDig();
+        assertEquals(0, logic.getTurns());
+        assertTrue(logic.checkGameEnd());
+        logic.setRandom(new Random(67));
+        logic.newGame();
+        logic.setBeerProtection(true);
+        logic.turnUse();
+        Beer.onDig();
+        assertEquals(14, logic.getTurns());
+
+    }
+    @Test
+    public void BombAbility(){
+        logic.getGrid()[2][0].onDig();
+        assertEquals(SquareState.DESTROYED, logic.getSquareStates()[1][0]);
+        assertEquals(SquareState.DESTROYED, logic.getSquareStates()[1][1]);
+        assertEquals(SquareState.DESTROYED, logic.getSquareStates()[2][1]);
+        assertEquals(SquareState.CONCEALED, logic.getSquareStates()[3][0]);
+        assertEquals(SquareState.CONCEALED, logic.getSquareStates()[3][1]);
+
+        logic.setBombProtection(true);
+        logic.getGrid()[0][3].onDig();
+        assertEquals(SquareState.CONCEALED, logic.getSquareStates()[0][4]);
+        assertEquals(SquareState.CONCEALED, logic.getSquareStates()[1][4]);
+        assertFalse(logic.isBombProtection());
+
     }
 }
