@@ -1,11 +1,9 @@
 package gui.controlPane.shop;
 
 import base.Item;
-import gui.controlPane.ControlPane;
 import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
@@ -64,7 +62,7 @@ public class ShopPane extends VBox {
         RevealATile revealATile = new RevealATile();
         RevealDestroyedTile revealDestroyedTile = new RevealDestroyedTile();
         TreasureShovelUpgrade treasureShovelUpgrade = new TreasureShovelUpgrade();
-        UpgradeTheFruitByOneTeir upgradeTheFruitByOneTeir = new UpgradeTheFruitByOneTeir();
+        UpgradeTheFruitByOneTier upgradeTheFruitByOneTier = new UpgradeTheFruitByOneTier();
 
 
         allItemList.add(resetBoard);
@@ -76,7 +74,7 @@ public class ShopPane extends VBox {
         allItemList.add(revealATile);
         allItemList.add(revealDestroyedTile);
         allItemList.add(recoverDestroyedTile);
-        allItemList.add(upgradeTheFruitByOneTeir);
+        allItemList.add(upgradeTheFruitByOneTier);
         allItemList.add(minesShovelUpgrade);
         allItemList.add(anchorShovelUpgrade);
         allItemList.add(treasureShovelUpgrade);

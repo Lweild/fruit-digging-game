@@ -4,8 +4,8 @@ import base.LinearInflationItem;
 import logic.GameLogic;
 import logic.SpecialShovelMode;
 
-public class UpgradeTheFruitByOneTeir extends LinearInflationItem {
-    public UpgradeTheFruitByOneTeir(){
+public class UpgradeTheFruitByOneTier extends LinearInflationItem {
+    public UpgradeTheFruitByOneTier(){
         super("Fruit Upgrader",4,2);
     }
 
