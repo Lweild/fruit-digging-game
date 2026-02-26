@@ -1,8 +1,10 @@
 package base;
 
 import gui.controlPane.ControlPane;
+import javafx.application.Platform;
 import javafx.scene.image.Image;
 import logic.GameLogic;
+import logic.SoundLogic;
 
 public abstract class Item {
     private int price;
@@ -55,8 +57,14 @@ public abstract class Item {
 //            ControlPane.getInstance().updateScore();
 //            ControlPane.getInstance().updateLastPoints(-1*price);
             ControlPane.getInstance().updatePowerUpPane();
+            SoundLogic.getInstance().playSFX("NoteBlockPling.wav");
+
             usePower();
             return true;
+        }
+        else{
+            SoundLogic.getInstance().playSFX("EnderTele.wav");
+
         }
         return false;
     }

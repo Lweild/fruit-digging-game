@@ -1,5 +1,6 @@
 package logic;
 
+import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -39,8 +40,15 @@ public class SoundLogic {
             URL path = getClass().getClassLoader().getResource("sound/"+filename);
             if(path != null){
                 Media media = new Media(path.toString());
+                media.setOnError(() -> {
+                    System.out.println("Media error: " + media.getError());
+                });
                 MediaPlayer sfx = new MediaPlayer(media);
+                sfx.setOnError(() -> {
+                    System.out.println("Player error: " + sfx.getError());
+                });
                 sfx.setVolume(0.167);
+                sfx.setOnEndOfMedia(sfx::dispose);
                 sfx.play();
             }
         } catch (Exception e) {
