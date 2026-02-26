@@ -15,7 +15,6 @@ public class ShopPane extends VBox {
     private ArrayList<Item> allItemList;
     private TilePane shopLayout;
 
-
     public ShopPane(){
         newGame();
     }
@@ -33,7 +32,6 @@ public class ShopPane extends VBox {
         this.getChildren().add(shopTitle);
 
         initializeAllItemList();
-
 
         shopLayout = new TilePane();
         shopLayout.setVgap(40);

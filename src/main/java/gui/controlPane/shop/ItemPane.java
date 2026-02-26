@@ -85,12 +85,13 @@ public class ItemPane extends StackPane {
                 ))
         );
         name = new Text(item.getName());
-        name.setFont(Font.font(15));
+        name.setFont(Font.font(11));
         name.setTextAlignment(TextAlignment.CENTER);
+        name.setOpacity(1);
         price = new Text(String.valueOf(item.getPrice()));
-        content.getChildren().addAll(imageView,price);
-        itemDescriptionBox.getChildren().add(name);
-        this.getChildren().addAll(content, itemDescriptionBox);
+        content.getChildren().addAll(imageView,name,price);
+//        itemDescriptionBox.getChildren().add(name);
+        this.getChildren().addAll(content);
     }
     public void updateItemPrice(int price){
         this.price.setText(String.valueOf(price));

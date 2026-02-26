@@ -5,7 +5,7 @@ import logic.GameLogic;
 
 public class TreasureShovelUpgrade extends Item {
     public TreasureShovelUpgrade(){
-        super("Shovel Upgrade",10);
+        super("Treasure Upgrade",10);
     }
 
     public void usePower(){

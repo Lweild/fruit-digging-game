@@ -6,7 +6,7 @@ import logic.GameLogic;
 
 public class AnchorShovelUpgrade extends Item {
     public AnchorShovelUpgrade(){
-        super("Shovel Upgrade",20);
+        super("Anchor Upgrade",20);
     }
 
     public void usePower(){
