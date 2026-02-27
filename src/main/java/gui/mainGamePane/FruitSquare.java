@@ -108,10 +108,10 @@ public class FruitSquare extends Pane {
     private void soundHandler(){
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
         if(mark == SquareMark.BEER){
-            SoundLogic.getInstance().playSFX("beer.wav");
+            //SoundLogic.getInstance().playSFX("beer.wav");
         }
         else if(mark == SquareMark.BOMB){
-            SoundLogic.getInstance().playSFX("explosion.wav");
+            //SoundLogic.getInstance().playSFX("explosion.wav");
         }
         else{
             SoundLogic.getInstance().playSFX("dig1.wav");

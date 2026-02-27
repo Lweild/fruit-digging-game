@@ -12,6 +12,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import logic.GameLogic;
 import logic.ShovelMode;
+import logic.SoundLogic;
 
 public class ShovelSelection extends StackPane {
     private int buttonSize = 60;
@@ -37,7 +38,10 @@ public class ShovelSelection extends StackPane {
                 break;
         }
         if(pic == null) return;
-        button.setOnAction(e-> {GameLogic.getInstance().setShovelMode(shovelMode);});
+        button.setOnAction(e-> {
+            GameLogic.getInstance().setShovelMode(shovelMode);
+            SoundLogic.getInstance().playSFX("FaS.wav");
+        });
         initializeShovelPane(pic,button);
     }
 

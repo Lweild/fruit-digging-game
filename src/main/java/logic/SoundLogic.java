@@ -5,6 +5,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 import java.net.URL;
+import java.util.HashMap;
 
 
 public class SoundLogic {
@@ -12,6 +13,7 @@ public class SoundLogic {
     private MediaPlayer bgm;
     private boolean muteMusic;
     private boolean muteSfx;
+    private final HashMap<String, AudioClip> soundCache = new HashMap<>();
     private SoundLogic(){}
     public static SoundLogic getInstance(){
         if(instance == null) instance = new SoundLogic();
@@ -37,20 +39,24 @@ public class SoundLogic {
     public void playSFX(String filename){
         if(muteSfx) return;
         try{
-            URL path = getClass().getClassLoader().getResource("sound/"+filename);
-            if(path != null){
-                Media media = new Media(path.toString());
-                media.setOnError(() -> {
-                    System.out.println("Media error: " + media.getError());
-                });
-                MediaPlayer sfx = new MediaPlayer(media);
-                sfx.setOnError(() -> {
-                    System.out.println("Player error: " + sfx.getError());
-                });
-                sfx.setVolume(0.167);
-                sfx.setOnEndOfMedia(sfx::dispose);
-                sfx.play();
+            if(!soundCache.containsKey(filename)) {
+                URL path = getClass().getClassLoader().getResource("sound/" + filename);
+                if (path != null) {
+//                    Media media = new Media(path.toString());
+//                    media.setOnError(() -> {
+//                        System.out.println("Media error: " + media.getError());
+//                    });
+//                    MediaPlayer sfx = new MediaPlayer(media);
+//                    sfx.setOnError(() -> {
+//                        System.out.println("Player error: " + sfx.getError());
+//                    });
+                    AudioClip sfx = new AudioClip(path.toString());
+                    sfx.setVolume(0.167);
+                    soundCache.put(filename, sfx);
+                    //sfx.play();
+                }
             }
+            soundCache.get(filename).play();
         } catch (Exception e) {
             e.getStackTrace();
         }

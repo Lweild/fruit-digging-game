@@ -2,6 +2,7 @@ package model;
 
 import base.GameObject;
 import logic.GameLogic;
+import logic.SoundLogic;
 import logic.SquareMark;
 
 public class Bomb extends GameObject {
@@ -17,9 +18,13 @@ public class Bomb extends GameObject {
     public void onDig() {
         if(GameLogic.getInstance().isBombProtection()){
             GameLogic.getInstance().setBombProtection(false);
-            return;
+            SoundLogic.getInstance().playSFX("Break.wav");
         }
-        GameLogic.getInstance().bombTrigger(getX(), getY());
+        else{
+            GameLogic.getInstance().bombTrigger(getX(), getY());
+            SoundLogic.getInstance().playSFX("explosion.wav");
+        }
+
 
     }
 

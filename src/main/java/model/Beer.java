@@ -2,6 +2,7 @@ package model;
 
 import base.GameObject;
 import logic.GameLogic;
+import logic.SoundLogic;
 import logic.SquareMark;
 
 public class Beer extends GameObject {
@@ -14,8 +15,14 @@ public class Beer extends GameObject {
     }
     @Override
     public void onDig() {
-        if(!GameLogic.getInstance().isBeerProtection()) GameLogic.getInstance().turnUse();
-        GameLogic.getInstance().setBeerProtection(false);
+        if(!GameLogic.getInstance().isBeerProtection()){
+            GameLogic.getInstance().turnUse();
+            SoundLogic.getInstance().playSFX("beer.wav");
+        }
+        else{
+            GameLogic.getInstance().setBeerProtection(false);
+            SoundLogic.getInstance().playSFX("enter1.wav");
+        }
     }
 
     @Override
