@@ -290,6 +290,7 @@ public class FruitSquare extends Pane {
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);
         BackgroundSize bgSize = new BackgroundSize(100, 100, false, false, false, false);
+
         BackgroundImage sandLayer = new BackgroundImage(IMGSand, null, null,null, bgSize);
         BackgroundImage objectLayer = new BackgroundImage(image, null, null, null, bgSize);
         this.setBackground(new Background(
