@@ -8,6 +8,7 @@ import model.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Random;
 
 public class GameLogic {
@@ -36,7 +37,7 @@ public class GameLogic {
     private Random random = new Random();
 
     private ArrayList<String> powerUpList;
-
+    private HashMap<SquareMark, Integer> summary;
 
     public GameLogic(){
         newGame();
@@ -48,6 +49,7 @@ public class GameLogic {
         turns = 15;
         board = initializeBoard();
         powerUpList = new ArrayList<>();
+        summary = new HashMap<>();
     }
     public ArrayList<GameObject> initializeBoard(){
         ArrayList<GameObject> board = new ArrayList<>();
@@ -427,5 +429,13 @@ public class GameLogic {
 
     public void setRandom(Random random) {
         this.random = random;
+    }
+
+    public HashMap<SquareMark, Integer> getSummary() {
+        return summary;
+    }
+
+    public void setSummary(SquareMark s, int n) {
+        this.summary.put(s, summary.getOrDefault(s,0)+n);
     }
 }

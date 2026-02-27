@@ -75,7 +75,7 @@ public class FruitSquare extends Pane {
             else if (shovelMode == SpecialShovelMode.UPGRADEFRUIT) upgradeFruit();
         }else {
             if (state == SquareState.SECURED || state == SquareState.DESTROYED) return;
-
+            GameLogic.getInstance().setSummary(mark, 1);
             int scoreGained = scoreHandler();
             soundHandler();
 
