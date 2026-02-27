@@ -17,7 +17,7 @@ public abstract class GameObject {
     public GameObject(){}
 
     public int pointAfterMulti(int add){
-        GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() + add/100);
+
         ControlPane.getInstance().updateCoins();
 
         double multi = 1.0;
@@ -31,6 +31,7 @@ public abstract class GameObject {
         }
 
         int totalPoint = (int) (add * multi);
+        GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() + totalPoint/100);
         return totalPoint;
     }
 

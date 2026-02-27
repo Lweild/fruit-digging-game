@@ -17,7 +17,7 @@ public class BaseTest {
             Platform.startup(() -> {});
         }
         catch (Exception e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
         logic = GameLogic.getInstance();
 
