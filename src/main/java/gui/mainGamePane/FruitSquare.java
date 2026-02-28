@@ -2,7 +2,6 @@ package gui.mainGamePane;
 
 import gui.EndScreen;
 import gui.controlPane.ControlPane;
-import gui.controlPane.shop.itemInShop.RecoverDestroyedTile;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
@@ -17,7 +16,6 @@ import logic.*;
 import base.GameObject;
 
 import java.awt.*;
-import java.util.ArrayList;
 
 public class FruitSquare extends Pane {
     private int x,y;
@@ -408,5 +406,9 @@ public class FruitSquare extends Pane {
 
     public void setDraft(boolean draft) {
         isDraft = draft;
+    }
+
+    public void onClickTest(){
+        onClickHandler();
     }
 }
