@@ -271,7 +271,9 @@ public class FruitSquare extends Pane {
             ControlPane.getInstance().addLogMessage("The fruit in this pane is done upgrading");
             if(isDraft) {
                 clearDraft();
+                isDraft = false;
                 drawDraft(newMark);
+                if(!isDraft) drawDestroyedDraft(newMark);
             }
         }
         System.out.println("working");
