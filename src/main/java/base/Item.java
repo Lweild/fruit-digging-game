@@ -48,10 +48,9 @@ public abstract class Item {
     }
 
     public boolean purchase(){
-        if(GameLogic.getInstance().checkGameEnd() || !canUse()) return false;
-
+        if(GameLogic.getInstance().checkGameEnd()) return false;
         int curCoins = GameLogic.getInstance().getCoins();
-        if(curCoins >= price){
+        if(curCoins >= price && canUse()){
             GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() - price);
             ControlPane.getInstance().updateCoins();
 //            ControlPane.getInstance().updateScore();

@@ -32,6 +32,7 @@ public abstract class GameObject {
 
         int totalPoint = (int) (add * multi);
         GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() + totalPoint/100);
+        ControlPane.getInstance().updateCoins();
         return totalPoint;
     }
 
