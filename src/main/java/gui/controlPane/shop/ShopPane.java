@@ -30,7 +30,7 @@ public class ShopPane extends VBox {
             -fx-text-fill: #3a2e1f;
         """);
         this.getChildren().add(shopTitle);
-
+        this.setSpacing(30);
         initializeAllItemList();
 
         shopLayout = new TilePane();

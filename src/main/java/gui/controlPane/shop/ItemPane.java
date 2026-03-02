@@ -11,6 +11,12 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.TextAlignment;
+
+import javafx.animation.Interpolator;
+import javafx.animation.PauseTransition;
+import javafx.animation.TranslateTransition;
+import javafx.util.Duration;
+
 import logic.GameLogic;
 
 public class ItemPane extends StackPane {
@@ -36,8 +42,10 @@ public class ItemPane extends StackPane {
                 if(item instanceof Inflationable){
                     updateItemPrice(((Inflationable) item).addPrice());
                 }
+                playFeedbackAnimation(Color.rgb(144, 238, 144, 0.5));
             }else{
-
+                playFeedbackAnimation(Color.rgb(255, 99, 71, 0.5));
+                playShakeAnimation();
             }
         });
         content.setOnMouseEntered(e -> {
@@ -130,5 +138,25 @@ public class ItemPane extends StackPane {
 
         animThread.setDaemon(true);
         animThread.start();
+    }
+
+    private void playFeedbackAnimation(Color color) {
+        // เปลี่ยนสีพื้นหลังชั่วคราว
+        content.setBackground(new Background(new BackgroundFill(color, new CornerRadii(5), Insets.EMPTY)));
+
+        // ตั้งเวลา 300ms แล้วเปลี่ยนกลับเป็นพื้นหลังว่าง (หรือสีเดิมของคุณ)
+        PauseTransition pause = new PauseTransition(Duration.millis(300));
+        pause.setOnFinished(e -> content.setBackground(Background.EMPTY));
+        pause.play();
+    }
+
+    private void playShakeAnimation() {
+        TranslateTransition tt = new TranslateTransition(Duration.millis(50), content);
+        tt.setFromX(0);
+        tt.setByX(10); // ส่ายไปทางขวา 10 หน่วย
+        tt.setCycleCount(6); // ทำซ้ำ 6 ครั้ง (ไป-กลับ)
+        tt.setAutoReverse(true); // ส่ายกลับมาที่เดิม
+        tt.setInterpolator(Interpolator.LINEAR);
+        tt.play();
     }
 }
