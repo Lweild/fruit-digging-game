@@ -14,6 +14,8 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import logic.*;
 import base.GameObject;
+import model.Plum;
+import model.Pomelo;
 
 import java.awt.*;
 
@@ -256,18 +258,22 @@ public class FruitSquare extends Pane {
     public void upgradeFruit(){
         SquareMark curMark = GameLogic.getInstance().getSquareMarks()[x][y];
         SquareMark newMark = SquareMark.EMPTY;
+
         if(curMark == SquareMark.BOMB || curMark == SquareMark.BEER || curMark == SquareMark.POMEGRANATE)
             ControlPane.getInstance().addLogMessage("You just wasted your power up");
-        else if(curMark == SquareMark.PLUM) newMark = SquareMark.POMELO;
+        else if(curMark == SquareMark.PLUM) {
+            GameLogic.getInstance().setGrid(new Pomelo(),x,y);
+            newMark = SquareMark.POMELO;
+        }
         else if(curMark == SquareMark.POMELO) newMark = SquareMark.PUMPKIN;
         else if(curMark == SquareMark.PUMPKIN) newMark = SquareMark.PINEAPPLE;
         else if(curMark == SquareMark.PINEAPPLE) newMark = SquareMark.PEAR;
         else if(curMark == SquareMark.PEAR) newMark = SquareMark.PEACH;
         else if(curMark == SquareMark.PEACH) newMark = SquareMark.PAPAYA;
         else if(curMark == SquareMark.PAPAYA) newMark = SquareMark.POMEGRANATE;
-
         if(newMark != SquareMark.EMPTY){
             GameLogic.getInstance().setSquareMarks(newMark,x,y);
+            GameLogic.getInstance().setGrid(GameLogic.getInstance().getFruitByMarks(x,y),x,y);
             ControlPane.getInstance().addLogMessage("The fruit in this pane is done upgrading");
             if(isDraft) {
                 clearDraft();
@@ -276,7 +282,6 @@ public class FruitSquare extends Pane {
                 if(!isDraft) drawDestroyedDraft(newMark);
             }
         }
-        System.out.println("working");
         successfulUseSpecialShovel();
     }
     private void turnHandler(int scoreGained){

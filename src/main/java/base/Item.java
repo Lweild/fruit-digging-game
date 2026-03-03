@@ -56,13 +56,11 @@ public abstract class Item {
 //            ControlPane.getInstance().updateScore();
 //            ControlPane.getInstance().updateLastPoints(-1*price);
             ControlPane.getInstance().updatePowerUpPane();
-            SoundLogic.getInstance().playSFX("NoteBlockPling.wav");
-
             usePower();
             return true;
         }
         else{
-            SoundLogic.getInstance().playSFX("EnderTele.wav");
+
 
         }
         return false;

@@ -244,6 +244,10 @@ public class GameLogic {
         return grid;
     }
 
+    public void setGrid(GameObject obj,int x,int y) {
+        this.grid[x][y] = obj;
+    }
+
     public SquareState[][] getSquareStates() {
         return squareStates;
     }
@@ -254,6 +258,23 @@ public class GameLogic {
 
     public SquareMark[][] getSquareMarks() {
         return squareMarks;
+    }
+    public GameObject getFruitByMarks(int x, int y) {
+        SquareMark mark = squareMarks[x][y];
+
+        return switch (mark) {
+            case BEER        -> new Beer();
+            case BOMB        -> new Bomb();
+            case PAPAYA      -> new Papaya();
+            case PEACH       -> new Peach();
+            case PEAR        -> new Pear();
+            case PINEAPPLE   -> new Pineapple();
+            case PLUM        -> new Plum();
+            case POMEGRANATE -> new Pomegranate();
+            case POMELO      -> new Pomelo();
+            case PUMPKIN     -> new Pumpkin();
+            default          -> null;
+        };
     }
     public void setSquareMarks(SquareMark mark,int x,int y) { this.squareMarks[x][y] = mark;}
     public ShovelMode getShovelMode() {

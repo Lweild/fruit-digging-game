@@ -18,6 +18,7 @@ import javafx.animation.TranslateTransition;
 import javafx.util.Duration;
 
 import logic.GameLogic;
+import logic.SoundLogic;
 
 public class ItemPane extends StackPane {
     private Thread animThread;
@@ -36,17 +37,7 @@ public class ItemPane extends StackPane {
         content.setAlignment(Pos.CENTER);
 
         content.setOnMouseClicked(e->{
-            if(GameLogic.getInstance().isUsingSpecial()) return;
-            if(item.purchase()){
-
-                if(item instanceof Inflationable){
-                    updateItemPrice(((Inflationable) item).addPrice());
-                }
-                playFeedbackAnimation(Color.rgb(144, 238, 144, 0.5));
-            }else{
-                playFeedbackAnimation(Color.rgb(255, 99, 71, 0.5));
-                playShakeAnimation();
-            }
+            contentOnClickedHandler(item);
         });
         content.setOnMouseEntered(e -> {
             animateScale(content.getScaleX(), 1.12, 300);
@@ -100,6 +91,26 @@ public class ItemPane extends StackPane {
         content.getChildren().addAll(imageView,name,price);
 //        itemDescriptionBox.getChildren().add(name);
         this.getChildren().addAll(content);
+    }
+    private void contentOnClickedHandler(Item item){
+        if(GameLogic.getInstance().isUsingSpecial()) {
+            failedPurchase();
+            return;
+        }
+        if(item.purchase()){
+            if(item instanceof Inflationable){
+                updateItemPrice(((Inflationable) item).addPrice());
+            }
+            playFeedbackAnimation(Color.rgb(144, 238, 144, 0.5));
+            SoundLogic.getInstance().playSFX("NoteBlockPling.wav");
+        }else{
+            failedPurchase();
+        }
+    }
+    private void failedPurchase(){
+        SoundLogic.getInstance().playSFX("EnderTele.wav");
+        playFeedbackAnimation(Color.rgb(255, 99, 71, 0.5));
+        playShakeAnimation();
     }
     public void updateItemPrice(int price){
         this.price.setText(String.valueOf(price));
