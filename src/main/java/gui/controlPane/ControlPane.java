@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import logic.GameLogic;
 import logic.ShovelMode;
 import logic.SoundLogic;
+import javafx.scene.image.Image;
 
 public class ControlPane extends VBox {
     private static ControlPane instance;
@@ -33,9 +34,16 @@ public class ControlPane extends VBox {
         this.setPrefWidth(400);
         this.setPadding(new Insets(30));
         this.setAlignment(Pos.CENTER);
-        this.setStyle("""
-            -fx-background-color: linear-gradient(to bottom, #f3f1dc, #e8e4c9);
-        """);
+        //Set Background
+        Image bgImg = new Image("image/Gameplay_bg3.png");
+        BackgroundImage backgroundImage = new BackgroundImage(
+                bgImg,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.DEFAULT,
+                new BackgroundSize(100, 100, true, true, false, true)
+        );
+        this.setBackground(new Background(backgroundImage));
 //        this.setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
         initializeText();
         initializeGameLog();

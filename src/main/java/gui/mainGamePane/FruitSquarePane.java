@@ -37,11 +37,18 @@ public class FruitSquarePane extends GridPane {
                 CornerRadii.EMPTY,
                 BorderWidths.DEFAULT
         )));
-        setBackground(new Background(new BackgroundFill(
-                Color.LIGHTYELLOW,
-                CornerRadii.EMPTY,
-                Insets.EMPTY
-        )));
+
+        //Set Background
+        Image bgImage = new Image("image/Gameplay_bg2.png");
+        BackgroundImage backgroundImage = new BackgroundImage(
+                bgImage,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                new BackgroundSize(1.0, 1.0, true, true, false, false)
+        );
+        setBackground(new Background(backgroundImage));
+
         for(int i=0;i<7;i++){
             for(int j=0;j<7;j++){
                 FruitSquare square = new FruitSquare(i,j);

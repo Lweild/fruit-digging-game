@@ -27,7 +27,6 @@ public class PowerUpPane extends VBox {
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
         setPrefWidth(130);
-        setBackground(new Background(new BackgroundFill(Color.LIGHTYELLOW, CornerRadii.EMPTY, Insets.EMPTY)));
         Label modificationTitle = new Label("MODIFICATION");
         modificationTitle.setStyle("""
             -fx-font-size: 20px;

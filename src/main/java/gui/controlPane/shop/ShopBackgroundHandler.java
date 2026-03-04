@@ -6,7 +6,7 @@ import javafx.scene.layout.StackPane;
 
 public class ShopBackgroundHandler extends StackPane {
     private static ShopBackgroundHandler instance;
-    private Image img = new Image("image/left_bg.png");
+    private Image img = new Image("image/Gameplay_bg1.png");
 
     public ShopBackgroundHandler(){
         ImageView iv = new ImageView(img);
