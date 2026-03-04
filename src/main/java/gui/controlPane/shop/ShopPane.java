@@ -24,40 +24,23 @@ public class ShopPane extends VBox {
         this.setAlignment(Pos.CENTER);
         this.setPrefWidth(300);
 
-        // Set background image from left_bg.png
-        try {
-            var imageStream = getClass().getResourceAsStream("/image/left_bg.png");
-            if (imageStream != null) {
-                Image bgImage = new Image(imageStream);
-                BackgroundSize bgSize = new BackgroundSize(100, 100, true, true, true, false);
-                BackgroundImage bg = new BackgroundImage(bgImage,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundPosition.CENTER,
-                        bgSize);
-                this.setBackground(new Background(bg));
-            } else {
-                System.err.println("Warning: Could not find left_bg.png resource");
-            }
-        } catch (Exception e) {
-            System.err.println("Error: Could not load left_bg.png for ShopPane: " + e.getMessage());
-        }
-
-        Label shopTitle = new Label("SHOP");
-        shopTitle.setStyle("""
-            -fx-font-size: 36px;
-            -fx-font-weight: bold;
-            -fx-text-fill: #3a2e1f;
-        """);
-        this.getChildren().add(shopTitle);
-        this.setSpacing(30);
+//        Label shopTitle = new Label("SHOP");
+//        shopTitle.setStyle("""
+//            -fx-font-size: 36px;
+//            -fx-font-weight: bold;
+//            -fx-text-fill: #3a2e1f;
+//        """);
+//        this.getChildren().add(shopTitle);
+//        this.setSpacing(30);
         initializeAllItemList();
 
         shopLayout = new TilePane();
-        shopLayout.setVgap(40);
-        shopLayout.setHgap(40);
+        shopLayout.setVgap(30);
+        shopLayout.setHgap(30);
         shopLayout.setPrefTileWidth(50);
         shopLayout.setPrefTileHeight(60);
+        shopLayout.setPrefWidth(250);
+        shopLayout.setMaxWidth(250);
         shopLayout.setAlignment(Pos.CENTER);
         for(Item item : allItemList){
             shopLayout.getChildren().add(new ItemPane(item));

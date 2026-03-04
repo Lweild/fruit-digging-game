@@ -8,8 +8,6 @@ public class animPane extends Pane {
     private Thread animThread;
     private volatile boolean hovering = false;
 
-
-
     public animPane(){
         this.setOnMouseEntered(e -> {
             animateScale(this.getScaleX(), 1.12, 300);

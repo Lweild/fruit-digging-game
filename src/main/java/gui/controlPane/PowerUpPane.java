@@ -42,12 +42,8 @@ public class PowerUpPane extends VBox {
         powerBox.setPrefHeight(130);
         powerBox.setAlignment(Pos.TOP_CENTER);
 
-
-
         getChildren().addAll(modificationTitle,powerBox);
     }
-
-
 
     public void updatePowerPane(){
         double imgSize = 60;

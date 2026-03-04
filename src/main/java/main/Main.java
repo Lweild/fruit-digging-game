@@ -1,6 +1,7 @@
 package main;
 
 import gui.controlPane.ControlPane;
+import gui.controlPane.shop.ShopBackgroundHandler;
 import gui.controlPane.shop.ShopPane;
 import gui.mainGamePane.FruitSquarePane;
 import gui.TitleScreen;
@@ -35,11 +36,14 @@ public class Main extends Application {
     public static void mainScreen(Stage primaryStage){
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
         ControlPane controlPane = ControlPane.getInstance();
-        ShopPane shopPane = ShopPane.getInstance();
+//        ShopPane shopPane = ShopPane.getInstance();
+
+        ShopBackgroundHandler shopBackgroundHandler = ShopBackgroundHandler.getInstance();
+
         GameLogic.getInstance().setUiPane(fruitSquarePane);
         HBox root = new HBox(-2);
         root.setAlignment(Pos.CENTER);
-        root.getChildren().addAll(shopPane,fruitSquarePane,controlPane);
+        root.getChildren().addAll(shopBackgroundHandler,fruitSquarePane,controlPane);
         Scene scene = new Scene(root);
         primaryStage.setTitle("Fruit Digging Game");
         primaryStage.setScene(scene);
