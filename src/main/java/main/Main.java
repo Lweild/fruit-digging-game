@@ -9,7 +9,8 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
-import javafx.scene.layout.HBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import logic.GameLogic;
@@ -21,29 +22,40 @@ public class Main extends Application {
         TitleScreen titleScreen = new TitleScreen(primaryStage);
         primaryStage.setTitle("Fruit Square Game");
         primaryStage.setScene(titleScreen.getScene());
-        // Size the window to the available screen area so the title background fills it
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
         primaryStage.setX(bounds.getMinX());
         primaryStage.setY(bounds.getMinY());
         primaryStage.setWidth(bounds.getWidth());
         primaryStage.setHeight(bounds.getHeight());
-        // Also maximize so users see it at full available size; still resizable
         primaryStage.setMaximized(true);
         primaryStage.setResizable(true);
         SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         primaryStage.show();
     }
-    public static void mainScreen(Stage primaryStage){
+
+    public static void mainScreen(Stage primaryStage) {
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
         ControlPane controlPane = ControlPane.getInstance();
-//        ShopPane shopPane = ShopPane.getInstance();
-
         ShopBackgroundHandler shopBackgroundHandler = ShopBackgroundHandler.getInstance();
 
         GameLogic.getInstance().setUiPane(fruitSquarePane);
-        HBox root = new HBox(-2);
+
+        HBox root = new HBox(0);
         root.setAlignment(Pos.CENTER);
-        root.getChildren().addAll(shopBackgroundHandler,fruitSquarePane,controlPane);
+
+        // ===== วาง background รวมที่ root เพียงจุดเดียว =====
+        Image bgImage = new Image("image/Gameplay_bg.png");
+        BackgroundImage backgroundImage = new BackgroundImage(
+                bgImage,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                new BackgroundSize(1.0, 1.0, true, true, false, false) // stretch เต็ม root
+        );
+        root.setBackground(new Background(backgroundImage));
+        // =====================================================
+
+        root.getChildren().addAll(shopBackgroundHandler, fruitSquarePane, controlPane);
         Scene scene = new Scene(root);
         primaryStage.setTitle("Fruit Digging Game");
         primaryStage.setScene(scene);

@@ -1,26 +1,21 @@
 package gui.controlPane.shop;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.*;
 
 public class ShopBackgroundHandler extends StackPane {
     private static ShopBackgroundHandler instance;
-    private Image img = new Image("image/Gameplay_bg1.png");
 
-    public ShopBackgroundHandler(){
-        ImageView iv = new ImageView(img);
-        iv.setFitWidth(370);
-        iv.setFitHeight(800);
+    public ShopBackgroundHandler() {
+        // ===== โปร่งใส — ให้ background ของ root HBox โชว์แทน =====
+        this.setBackground(Background.EMPTY);
+        // ===========================================================
 
-        ShopPane shopPane = new ShopPane();
-
-        this.getChildren().add(iv);
+        ShopPane shopPane = ShopPane.getInstance();
         this.getChildren().add(shopPane);
     }
 
-    public static ShopBackgroundHandler getInstance(){
-        if(instance == null) instance = new ShopBackgroundHandler();
+    public static ShopBackgroundHandler getInstance() {
+        if (instance == null) instance = new ShopBackgroundHandler();
         return instance;
     }
 }
