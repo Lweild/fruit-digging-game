@@ -152,10 +152,8 @@ public class ItemPane extends StackPane {
     }
 
     private void playFeedbackAnimation(Color color) {
-        // เปลี่ยนสีพื้นหลังชั่วคราว
         content.setBackground(new Background(new BackgroundFill(color, new CornerRadii(5), Insets.EMPTY)));
 
-        // ตั้งเวลา 300ms แล้วเปลี่ยนกลับเป็นพื้นหลังว่าง (หรือสีเดิมของคุณ)
         PauseTransition pause = new PauseTransition(Duration.millis(300));
         pause.setOnFinished(e -> content.setBackground(Background.EMPTY));
         pause.play();
@@ -164,9 +162,9 @@ public class ItemPane extends StackPane {
     private void playShakeAnimation() {
         TranslateTransition tt = new TranslateTransition(Duration.millis(50), content);
         tt.setFromX(0);
-        tt.setByX(10); // ส่ายไปทางขวา 10 หน่วย
-        tt.setCycleCount(6); // ทำซ้ำ 6 ครั้ง (ไป-กลับ)
-        tt.setAutoReverse(true); // ส่ายกลับมาที่เดิม
+        tt.setByX(10);
+        tt.setCycleCount(6);
+        tt.setAutoReverse(true);
         tt.setInterpolator(Interpolator.LINEAR);
         tt.play();
     }
