@@ -30,8 +30,6 @@ public class SoundLogic {
                 bgm.setVolume(0.067);
                 bgm.play();
             }
-
-
         } catch (Exception e) {
             e.getStackTrace();
         }
@@ -42,25 +40,15 @@ public class SoundLogic {
             if(!soundCache.containsKey(filename)) {
                 URL path = getClass().getClassLoader().getResource("sound/" + filename);
                 if (path != null) {
-//                    Media media = new Media(path.toString());
-//                    media.setOnError(() -> {
-//                        System.out.println("Media error: " + media.getError());
-//                    });
-//                    MediaPlayer sfx = new MediaPlayer(media);
-//                    sfx.setOnError(() -> {
-//                        System.out.println("Player error: " + sfx.getError());
-//                    });
                     AudioClip sfx = new AudioClip(path.toString());
                     sfx.setVolume(0.167);
                     soundCache.put(filename, sfx);
-                    //sfx.play();
                 }
             }
             soundCache.get(filename).play();
         } catch (Exception e) {
             e.getStackTrace();
         }
-
     }
     public boolean toggleMuteMusic(){
         muteMusic = !muteMusic;
