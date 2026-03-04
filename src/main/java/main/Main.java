@@ -1,7 +1,6 @@
 package main;
 
 import gui.controlPane.ControlPane;
-import gui.controlPane.shop.ShopBackgroundHandler;
 import gui.controlPane.shop.ShopPane;
 import gui.mainGamePane.FruitSquarePane;
 import gui.TitleScreen;
