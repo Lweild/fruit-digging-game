@@ -36,6 +36,7 @@ public class ItemPane extends StackPane {
         content.setMaxSize(50,60);
         content.setAlignment(Pos.CENTER);
 
+
         content.setOnMouseClicked(e->{
             contentOnClickedHandler(item);
         });

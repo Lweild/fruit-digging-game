@@ -4,8 +4,8 @@ import base.Item;
 import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 
 import java.util.ArrayList;
 
@@ -23,6 +23,26 @@ public class ShopPane extends VBox {
         this.getChildren().clear();
         this.setAlignment(Pos.CENTER);
         this.setPrefWidth(300);
+
+        // Set background image from left_bg.png
+        try {
+            var imageStream = getClass().getResourceAsStream("/image/left_bg.png");
+            if (imageStream != null) {
+                Image bgImage = new Image(imageStream);
+                BackgroundSize bgSize = new BackgroundSize(100, 100, true, true, true, false);
+                BackgroundImage bg = new BackgroundImage(bgImage,
+                        BackgroundRepeat.NO_REPEAT,
+                        BackgroundRepeat.NO_REPEAT,
+                        BackgroundPosition.CENTER,
+                        bgSize);
+                this.setBackground(new Background(bg));
+            } else {
+                System.err.println("Warning: Could not find left_bg.png resource");
+            }
+        } catch (Exception e) {
+            System.err.println("Error: Could not load left_bg.png for ShopPane: " + e.getMessage());
+        }
+
         Label shopTitle = new Label("SHOP");
         shopTitle.setStyle("""
             -fx-font-size: 36px;
