@@ -36,7 +36,7 @@ public class Main extends Application {
     public static void mainScreen(Stage primaryStage) {
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
         ControlPane controlPane = ControlPane.getInstance();
-        ShopBackgroundHandler shopBackgroundHandler = ShopBackgroundHandler.getInstance();
+        ShopPane shopPane = ShopPane.getInstance();
 
         GameLogic.getInstance().setUiPane(fruitSquarePane);
 
@@ -55,7 +55,7 @@ public class Main extends Application {
         root.setBackground(new Background(backgroundImage));
         // =====================================================
 
-        root.getChildren().addAll(shopBackgroundHandler, fruitSquarePane, controlPane);
+        root.getChildren().addAll(shopPane, fruitSquarePane, controlPane);
         Scene scene = new Scene(root);
         primaryStage.setTitle("Fruit Digging Game");
         primaryStage.setScene(scene);
