@@ -1,5 +1,6 @@
 package gui.controlPane;
 
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -13,7 +14,9 @@ import javafx.scene.text.Text;
 import logic.GameLogic;
 
 public class PowerUpPane extends VBox {
+
     private TilePane powerBox;
+
     private static final Image IMGPowerUpPomelo = new Image("image/powerUp/powerup_pomelo.png");
     private static final Image IMGPowerUpPeach = new Image("image/powerUp/powerup_peach.png");
     private static final Image IMGDebuffHalf = new Image("image/powerUp/debuff0.5.png");
@@ -34,13 +37,17 @@ public class PowerUpPane extends VBox {
 
         powerBox = new TilePane();
         powerBox.setPrefColumns(3);
-        powerBox.setHgap(5);
-        powerBox.setVgap(5);
+        powerBox.setHgap(10);
+        powerBox.setVgap(10);
         powerBox.setPrefHeight(130);
         powerBox.setAlignment(Pos.TOP_CENTER);
 
+
+
         getChildren().addAll(modificationTitle,powerBox);
     }
+
+
 
     public void updatePowerPane(){
         double imgSize = 60;
@@ -63,12 +70,18 @@ public class PowerUpPane extends VBox {
             }else if(power.equals("beerProtection")){
                 img = IMGBeerProtection;
             }
+
             ImageView pic = new ImageView(img);
+
             pic.setFitWidth(imgSize);
             pic.setFitHeight(imgSize);
-            powerBox.getChildren().add(pic);
+
+            animPane anim = new animPane();
+            anim.getChildren().add(pic);
+            powerBox.getChildren().add(anim);
         }
         if(pomeloCount>0) {
+
             pomeloHandler(pomeloCount,imgSize);
         }
     }
@@ -90,7 +103,8 @@ public class PowerUpPane extends VBox {
         text.setTranslateY(5);
 
         pomeloShow.getChildren().addAll(pomelo, text);
-
-        powerBox.getChildren().addFirst(pomeloShow);
+        animPane anim = new animPane();
+        anim.getChildren().add(pomeloShow);
+        powerBox.getChildren().add(anim);
     }
 }
