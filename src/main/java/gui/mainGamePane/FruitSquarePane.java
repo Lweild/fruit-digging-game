@@ -16,9 +16,14 @@ public class FruitSquarePane extends GridPane {
     private ArrayList<FruitSquare> allCells;
 
     private static FruitSquarePane instance;
-    private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
-    private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
-    private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
+    private static final Image IMGMines =
+            new Image("image/pickax/Pickax1.png", 32, 32, true, true);
+
+    private static final Image IMGAnchor =
+            new Image("image/pickax/Pickax2.png", 32, 32, true, true);
+
+    private static final Image IMGTreasure =
+            new Image("image/pickax/Pickax3.png", 32, 32, true, true);
     public FruitSquarePane(){
         allCells = new ArrayList<FruitSquare>();
         setHgap(8);
