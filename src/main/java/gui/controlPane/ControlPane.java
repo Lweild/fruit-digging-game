@@ -77,10 +77,11 @@ public class ControlPane extends VBox {
         StackPane treasurePane = new ShovelSelection(ShovelMode.TREASURE);
 
         shovel = new HBox();
-        shovel.setPrefWidth(200);
+        shovel.setPrefWidth(270);
         shovel.setPrefHeight(minesPane.getPrefHeight());
         shovel.setAlignment(Pos.CENTER);
-        shovel.setSpacing(15);
+        shovel.setSpacing(20);
+        shovel.setPadding(new Insets(10, 0, 10, 0));
         shovel.getChildren().addAll(minesPane, anchorPane, treasurePane);
 
         this.getChildren().add(shovel);
@@ -93,22 +94,23 @@ public class ControlPane extends VBox {
 
     private void initializeNewGame() {
         newGameButton = new Button("New Game");
-        newGameButton.setPrefWidth(150);
-        newGameButton.setPrefHeight(40);
-        newGameButton.setFont(Font.font(15));
-        newGameButton.setAlignment(Pos.BOTTOM_CENTER);
+        newGameButton.setPrefWidth(180);
+        newGameButton.setPrefHeight(45);
+        newGameButton.setFont(Font.font(16));
+        newGameButton.setAlignment(Pos.CENTER);
         newGameButton.setStyle("""
                 -fx-background-color: linear-gradient(#ffcc66, #ff9933);
-                -fx-background-radius: 20;
+                -fx-background-radius: 22;
                 -fx-font-size: 16px;
                 -fx-font-weight: bold;
                 -fx-text-fill: #3a2e1f;
-                -fx-padding: 10 30 10 30;
+                -fx-padding: 10 35 10 35;
+                -fx-cursor: hand;
                 """);
 
         newGameButton.setOnMouseEntered(e -> {
-            newGameButton.setScaleX(1.05);
-            newGameButton.setScaleY(1.05);
+            newGameButton.setScaleX(1.08);
+            newGameButton.setScaleY(1.08);
         });
         newGameButton.setOnMouseExited(e -> {
             newGameButton.setScaleX(1);
@@ -119,7 +121,13 @@ public class ControlPane extends VBox {
             powerUpPane.updatePowerPane();
             reset();
         });
-        this.getChildren().add(newGameButton);
+
+        // Wrap button in an HBox for better centering
+        HBox newGameWrapper = new HBox();
+        newGameWrapper.setAlignment(Pos.CENTER);
+        newGameWrapper.setPrefHeight(50);
+        newGameWrapper.getChildren().add(newGameButton);
+        this.getChildren().add(newGameWrapper);
     }
 
     private void initializePowerUpPane() {
@@ -168,8 +176,26 @@ public class ControlPane extends VBox {
         Button muteMusic = new Button("Mute Music");
         Button muteSfx = new Button("Mute SFX");
         Button back = new Button("Back to Main Menu");
-        settings.setSpacing(10);
+
+        // Configure button styling
+        String buttonStyle = """
+                -fx-font-size: 13px;
+                -fx-font-weight: bold;
+                -fx-padding: 8 15 8 15;
+                -fx-background-radius: 8;
+                -fx-cursor: hand;
+                -fx-border-width: 1;
+                -fx-border-color: #8b7355;
+                """;
+
+        muteMusic.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+        muteSfx.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+        back.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+
+        settings.setSpacing(12);
         settings.setAlignment(Pos.CENTER);
+        settings.setPadding(new Insets(8, 0, 8, 0));
+
         muteMusic.setOnMouseClicked(e -> {
             boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
             if (isMuted)

@@ -15,7 +15,7 @@ import logic.ShovelMode;
 import logic.SoundLogic;
 
 public class ShovelSelection extends StackPane {
-    private int buttonSize = 60;
+    private int buttonSize = 70;
     private static final Image IMGMines = new Image("image/pickax/Pickax1.png");
     private static final Image IMGAnchor = new Image("image/pickax/Pickax2.png");
     private static final Image IMGTreasure = new Image("image/pickax/Pickax3.png");
@@ -49,8 +49,8 @@ public class ShovelSelection extends StackPane {
         this.setCursor(Cursor.HAND);
         this.setPrefSize(buttonSize,buttonSize);
         this.setStyle("""
-            -fx-background-radius: 12;
-            -fx-border-radius: 12;
+            -fx-background-radius: 15;
+            -fx-border-radius: 15;
             -fx-border-width: 3;
             -fx-border-color: transparent;
         """);
@@ -59,6 +59,8 @@ public class ShovelSelection extends StackPane {
             this.setStyle("""
             -fx-border-color: black;
             -fx-border-width: 2;
+            -fx-background-radius: 15;
+            -fx-border-radius: 15;
         """);
         });
         this.setOnMouseExited(e -> {
@@ -66,6 +68,8 @@ public class ShovelSelection extends StackPane {
             this.setStyle("""
             -fx-border-color: white;
             -fx-border-width: 0;
+            -fx-background-radius: 15;
+            -fx-border-radius: 15;
         """);
         });
 
@@ -82,8 +86,8 @@ public class ShovelSelection extends StackPane {
     }
     private ImageView initializeShovelImageView(Image image){
         ImageView imageView = new ImageView(image);
-        imageView.setFitHeight(buttonSize*.7);
-        imageView.setFitWidth(buttonSize*.7);
+        imageView.setFitHeight(buttonSize*.75);
+        imageView.setFitWidth(buttonSize*.75);
         imageView.setMouseTransparent(true);
         return imageView;
     }
