@@ -2,6 +2,7 @@ package gui.controlPane;
 
 import gui.TitleScreen;
 import gui.controlPane.shop.ShopPane;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -21,7 +22,7 @@ public class ControlPane extends VBox {
     private Text money;
     private Text lastPoints;
     private Text bombShield;
-    private HBox shovel;
+    private GridPane shovel;
     private Text gameLog;
     private Button newGameButton;
     private ShopPane shopPane;
@@ -76,13 +77,28 @@ public class ControlPane extends VBox {
         StackPane anchorPane = new ShovelSelection(ShovelMode.ANCHOR);
         StackPane treasurePane = new ShovelSelection(ShovelMode.TREASURE);
 
-        shovel = new HBox();
-        shovel.setPrefWidth(270);
-        shovel.setPrefHeight(minesPane.getPrefHeight());
-        shovel.setAlignment(Pos.CENTER);
-        shovel.setSpacing(20);
-        shovel.setPadding(new Insets(10, 0, 10, 0));
-        shovel.getChildren().addAll(minesPane, anchorPane, treasurePane);
+        GridPane shovelGrid = new GridPane();
+        shovelGrid.setAlignment(Pos.CENTER);
+        shovelGrid.setHgap(20); // spacing between columns
+        shovelGrid.setPadding(new Insets(10, 0, 10, 0));
+
+        // Set column constraints to make them evenly spaced
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(33.33);
+        col1.setHalignment(HPos.CENTER);
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(33.33);
+        col2.setHalignment(HPos.CENTER);
+        ColumnConstraints col3 = new ColumnConstraints();
+        col3.setPercentWidth(33.33);
+        col3.setHalignment(HPos.CENTER);
+        shovelGrid.getColumnConstraints().addAll(col1, col2, col3);
+
+        shovelGrid.add(minesPane, 0, 0);
+        shovelGrid.add(anchorPane, 1, 0);
+        shovelGrid.add(treasurePane, 2, 0);
+
+        shovel = shovelGrid;
 
         this.getChildren().add(shovel);
     }
