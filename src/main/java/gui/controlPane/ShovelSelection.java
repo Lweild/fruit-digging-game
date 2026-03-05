@@ -51,12 +51,12 @@ public class ShovelSelection extends StackPane {
         this.setStyle("""
             -fx-background-radius: 15;
         """);
-        this.setOnMouseEntered(e -> {
-            this.setOpacity(0.85);
-        });
-        this.setOnMouseExited(e -> {
-            this.setOpacity(1);
-        });
+//        this.setOnMouseEntered(e -> {
+//            this.setOpacity(0.85);
+//        });
+//        this.setOnMouseExited(e -> {
+//            this.setOpacity(1);
+//        });
         this.setOnMousePressed(e -> {
             button.fire();
             this.setScaleX(0.9);
