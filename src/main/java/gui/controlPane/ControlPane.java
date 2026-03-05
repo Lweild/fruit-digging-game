@@ -61,7 +61,7 @@ public class ControlPane extends VBox {
         lastPoints.setStyle("-fx-font-size:20px;"
                 + "-fx-font-family:'Fredoka';"
                 + "-fx-fill:black;");
-        //money = new Text("0");
+        money = new Text("0");
         turns = new Text("15");
         turns.setStyle("-fx-font-size:30px;"
                 + "-fx-font-family:'Fredoka';"
