@@ -113,7 +113,6 @@ public class ControlPane extends VBox {
 
         Button newGameButton = new Button("New Game");
         newGameButton.setPrefSize(220, 50);
-        newGameButton.setFont(Font.font(15));
         newGameButton.setStyle("""
         -fx-background-color: linear-gradient(#ffcc66, #ff9933);
         -fx-background-radius: 22;

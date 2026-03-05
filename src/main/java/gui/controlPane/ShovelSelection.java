@@ -26,15 +26,15 @@ public class ShovelSelection extends StackPane {
         switch (shovelMode){
             case MINES:
                 pic = initializeShovelImageView(IMGMines);
-                button = initializeShovelButton(Color.LIGHTGRAY);
+                button = initializeShovelButton();
                 break;
             case ANCHOR:
                 pic = initializeShovelImageView(IMGAnchor);
-                button = initializeShovelButton(Color.LIGHTBLUE);
+                button = initializeShovelButton();
                 break;
             case TREASURE:
                 pic = initializeShovelImageView(IMGTreasure);
-                button = initializeShovelButton(Color.LIGHTYELLOW);
+                button = initializeShovelButton();
                 break;
         }
         if(pic == null) return;
@@ -47,7 +47,7 @@ public class ShovelSelection extends StackPane {
 
     private void initializeShovelPane(ImageView imageView,Button button){
         this.setCursor(Cursor.HAND);
-        this.setPrefSize(buttonSize,buttonSize);
+        this.setPrefSize(buttonSize, buttonSize);
         this.setStyle("""
             -fx-background-radius: 15;
         """);
@@ -75,10 +75,13 @@ public class ShovelSelection extends StackPane {
         imageView.setMouseTransparent(true);
         return imageView;
     }
-    private Button initializeShovelButton(Color color){
+    private Button initializeShovelButton(){
         Button button = new Button();
-        button.setPrefSize(buttonSize,buttonSize);
-        button.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
+        button.setPrefSize(buttonSize, buttonSize);
+
+        button.setBackground(Background.EMPTY);
+        button.setBorder(null);
+        //button.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
         button.setMouseTransparent(true);
         return button;
     }
