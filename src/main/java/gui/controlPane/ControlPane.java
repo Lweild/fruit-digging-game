@@ -179,7 +179,7 @@ public class ControlPane extends VBox {
         buttonGrid.setAlignment(Pos.CENTER);
         buttonGrid.setHgap(12);   // ปรับระยะห่างตรงนี้
         buttonGrid.setVgap(18);
-        buttonGrid.setPadding(new Insets(50, 0, 10, -35));
+        buttonGrid.setPadding(new Insets(50, 0, 10, -20));
 
 
         ColumnConstraints col1 = new ColumnConstraints();
