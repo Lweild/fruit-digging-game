@@ -139,9 +139,14 @@ public class GameLogic {
         for(int i=x-1;i<=x+1;i++){
             for(int j=y-1;j<=y+1;j++){
                 if(!(i==x && j==y) && ((0<=i && i<=6)&&(0<=j && j<=6))){
-                    if(!grid[i][j].isRevealed() &&
+                    if(!grid[i][j].isRevealed() && !squareStates[i][j].equals(SquareState.DESTROYED) &&
                     squareMarks[i][j]!=SquareMark.BEER && squareMarks[i][j]!=SquareMark.BOMB){
-                        int point = grid[i][j].getPoints();
+                        int point;
+                        if(grid[i][j] instanceof Pomelo){
+                            point = 100*getT2();
+                        }else{
+                            point = grid[i][j].getPoints();
+                        }
                         if(point < minPoint){
                             minPoint = point;
                             ans = new Point(i,j);
