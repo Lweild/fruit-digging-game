@@ -1,14 +1,13 @@
 package gui.controlPane;
 
 import javafx.application.Platform;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
-public class animPane extends Pane {
+public class AnimPane extends Pane {
     private Thread animThread;
     private volatile boolean hovering = false;
 
-    public animPane(){
+    public AnimPane(){
         this.setOnMouseEntered(e -> {
             hovering = true;
             animateScale(this.getScaleX(), 1.12, 300);

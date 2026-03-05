@@ -33,7 +33,8 @@ public class ControlPane extends VBox {
         this.setBackground(Background.EMPTY);
 
         initializeText();
-        initializeGameLog();
+        //initializeGameLog();
+        gameLog = new Text();
         initializeShovel();
         initializePowerUpPane();
         Region spacer = new Region();
@@ -52,32 +53,46 @@ public class ControlPane extends VBox {
     }
 
     private void initializeText() {
-        HBox hbox = new HBox();
-        score = new Text("0");
-        score.setStyle("-fx-font-size:30px;"
-                + "-fx-font-family:'Fredoka';"
-                + "-fx-fill:black;");
-        lastPoints = new Text(" (+ 0)");
-        lastPoints.setStyle("-fx-font-size:20px;"
-                + "-fx-font-family:'Fredoka';"
-                + "-fx-fill:black;");
-        money = new Text("0");
         turns = new Text("15");
         turns.setStyle("-fx-font-size:30px;"
                 + "-fx-font-family:'Fredoka';"
                 + "-fx-fill:black;");
+        turns.setTranslateX(100);
+        turns.setTranslateY(4);
+
+        HBox hbox = new HBox();
+
+        int scoreX = 170;
+        int scoreY = 8;
+        score = new Text("0");
+        score.setStyle("-fx-font-size:30px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
+        score.setTranslateX(scoreX);
+        score.setTranslateY(scoreY);
+        lastPoints = new Text(" (+ 0)");
+        lastPoints.setStyle("-fx-font-size:20px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
+        lastPoints.setTranslateX(scoreX);
+        lastPoints.setTranslateY(scoreY*1.2);
+        money = new Text("0");
+
+
         hbox.getChildren().addAll(score, lastPoints);
-        hbox.setAlignment(Pos.CENTER);
+        hbox.setAlignment(Pos.CENTER_LEFT);
 
         this.getChildren().addAll(turns, hbox);
         this.setSpacing(35);
-        this.setPadding(new Insets(35, 0, 0, 200));
     }
 
     private void initializeShovel() {
         StackPane minesPane = new ShovelSelection(ShovelMode.MINES);
+        minesPane.setTranslateX(-5);
         StackPane anchorPane = new ShovelSelection(ShovelMode.ANCHOR);
+        anchorPane.setTranslateX(12);
         StackPane treasurePane = new ShovelSelection(ShovelMode.TREASURE);
+        treasurePane.setTranslateX(30);
 
         GridPane shovelGrid = new GridPane();
         shovelGrid.setAlignment(Pos.CENTER);
@@ -86,16 +101,16 @@ public class ControlPane extends VBox {
         shovelGrid.setMaxWidth(Double.MAX_VALUE);
 
         // Set column constraints to make them evenly spaced
-        ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(33.33);
-        col1.setHalignment(HPos.CENTER);
-        ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(33.33);
-        col2.setHalignment(HPos.CENTER);
-        ColumnConstraints col3 = new ColumnConstraints();
-        col3.setPercentWidth(33.33);
-        col3.setHalignment(HPos.CENTER);
-        shovelGrid.getColumnConstraints().addAll(col1, col2, col3);
+//        ColumnConstraints col1 = new ColumnConstraints();
+//        col1.setPercentWidth(33.33);
+//        col1.setHalignment(HPos.CENTER);
+//        ColumnConstraints col2 = new ColumnConstraints();
+//        col2.setPercentWidth(33.33);
+//        col2.setHalignment(HPos.CENTER);
+//        ColumnConstraints col3 = new ColumnConstraints();
+//        col3.setPercentWidth(33.33);
+//        col3.setHalignment(HPos.CENTER);
+//        shovelGrid.getColumnConstraints().addAll(col1, col2, col3);
 
         shovelGrid.add(minesPane, 0, 0);
         shovelGrid.add(anchorPane, 1, 0);

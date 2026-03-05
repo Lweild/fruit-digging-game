@@ -1,9 +1,6 @@
 package gui.controlPane;
 
-import javafx.application.Platform;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -27,13 +24,17 @@ public class PowerUpPane extends VBox {
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
         setPrefWidth(130);
-        Label modificationTitle = new Label("MODIFICATION");
-        modificationTitle.setStyle("""
-            -fx-font-size: 20px;
-            -fx-font-weight: bold;
-            -fx-text-fill: #3a2e1f;
-        """);
+//        Label modificationTitle = new Label("MODIFICATION");
+//        modificationTitle.setStyle("""
+//            -fx-font-size: 20px;
+//            -fx-font-weight: bold;
+//            -fx-text-fill: #3a2e1f;
+//        """);
 
+        //this.setBackground(new Background((new BackgroundFill(Color.LIGHTBLUE,CornerRadii.EMPTY,Insets.EMPTY))));
+
+        this.setTranslateX(17);
+        this.setTranslateY(60);
         powerBox = new TilePane();
         powerBox.setPrefColumns(3);
         powerBox.setHgap(10);
@@ -41,7 +42,7 @@ public class PowerUpPane extends VBox {
         powerBox.setPrefHeight(130);
         powerBox.setAlignment(Pos.TOP_CENTER);
 
-        getChildren().addAll(modificationTitle,powerBox);
+        getChildren().add(powerBox);
     }
 
     public void updatePowerPane(){
@@ -71,7 +72,7 @@ public class PowerUpPane extends VBox {
             pic.setFitWidth(imgSize);
             pic.setFitHeight(imgSize);
 
-            animPane anim = new animPane();
+            AnimPane anim = new AnimPane();
             anim.getChildren().add(pic);
             powerBox.getChildren().add(anim);
         }
@@ -98,7 +99,7 @@ public class PowerUpPane extends VBox {
         text.setTranslateY(5);
 
         pomeloShow.getChildren().addAll(pomelo, text);
-        animPane anim = new animPane();
+        AnimPane anim = new AnimPane();
         anim.getChildren().add(pomeloShow);
         powerBox.getChildren().add(anim);
     }
