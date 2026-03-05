@@ -5,6 +5,7 @@ import gui.controlPane.shop.ShopPane;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
@@ -13,7 +14,6 @@ import javafx.stage.Stage;
 import logic.GameLogic;
 import logic.ShovelMode;
 import logic.SoundLogic;
-import javafx.scene.image.Image;
 
 public class ControlPane extends VBox {
     private static ControlPane instance;
@@ -21,13 +21,8 @@ public class ControlPane extends VBox {
     private Text score;
     private Text money;
     private Text lastPoints;
-    private Text bombShield;
-    private GridPane shovel;
     private Text gameLog;
-    private Button newGameButton;
-    private ShopPane shopPane;
     private PowerUpPane powerUpPane;
-    private HBox settings;
 
     public ControlPane() {
         this.setPadding(new Insets(30));
@@ -43,12 +38,10 @@ public class ControlPane extends VBox {
         initializeGameLog();
         initializeShovel();
         initializePowerUpPane();
-
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         this.getChildren().add(spacer);
-        initializeNewGame();
-        initializeSettings();
+        initializeButtonGrid();
     }
 
     public void reset() {
@@ -99,9 +92,7 @@ public class ControlPane extends VBox {
         shovelGrid.add(anchorPane, 1, 0);
         shovelGrid.add(treasurePane, 2, 0);
 
-        shovel = shovelGrid;
-
-        this.getChildren().add(shovel);
+        this.getChildren().add(shovelGrid);
     }
 
     private void initializeGameLog() {
@@ -109,12 +100,10 @@ public class ControlPane extends VBox {
         this.getChildren().add(gameLog);
     }
 
-    private void initializeNewGame() {
-        newGameButton = new Button("New Game");
-        newGameButton.setPrefWidth(180);
+    private void initializeButtonGrid() {
+        Button newGameButton = new Button("New Game");
         newGameButton.setPrefHeight(45);
         newGameButton.setFont(Font.font(16));
-        newGameButton.setAlignment(Pos.CENTER);
         newGameButton.setStyle("""
                 -fx-background-color: linear-gradient(#ffcc66, #ff9933);
                 -fx-background-radius: 22;
@@ -124,27 +113,81 @@ public class ControlPane extends VBox {
                 -fx-padding: 10 35 10 35;
                 -fx-cursor: hand;
                 """);
-
-        newGameButton.setOnMouseEntered(e -> {
+        newGameButton.setOnMouseEntered(_ -> {
             newGameButton.setScaleX(1.08);
             newGameButton.setScaleY(1.08);
         });
-        newGameButton.setOnMouseExited(e -> {
+        newGameButton.setOnMouseExited(_ -> {
             newGameButton.setScaleX(1);
             newGameButton.setScaleY(1);
         });
-        newGameButton.setOnAction(e -> {
+        newGameButton.setOnAction(_ -> {
             GameLogic.getInstance().newGame();
             powerUpPane.updatePowerPane();
             reset();
         });
 
-        // Wrap button in an HBox for better centering
-        HBox newGameWrapper = new HBox();
-        newGameWrapper.setAlignment(Pos.CENTER);
-        newGameWrapper.setPrefHeight(50);
-        newGameWrapper.getChildren().add(newGameButton);
-        this.getChildren().add(newGameWrapper);
+        Button muteMusic = new Button("Mute Music");
+        Button muteSfx = new Button("Mute SFX");
+        Button back = new Button("Back to Main Menu");
+        String buttonStyle = """
+                -fx-font-size: 13px;
+                -fx-font-weight: bold;
+                -fx-padding: 8 15 8 15;
+                -fx-background-radius: 8;
+                -fx-cursor: hand;
+                -fx-border-width: 1;
+                -fx-border-color: #8b7355;
+                """;
+        muteMusic.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+        muteSfx.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+        back.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
+        muteMusic.setOnMouseClicked(_ -> {
+            boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
+            muteMusic.setText(isMuted ? "Unmute Music" : "Mute Music");
+        });
+        muteSfx.setOnMouseClicked(_ -> {
+            boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
+            muteSfx.setText(isMuted ? "Unmute SFX" : "Mute SFX");
+        });
+        back.setOnMouseClicked(_ -> {
+            Stage window = (Stage) back.getScene().getWindow();
+            TitleScreen titleScreen = new TitleScreen(window);
+            window.setScene(titleScreen.getScene());
+            GameLogic.getInstance().newGame();
+            reset();
+            SoundLogic.getInstance().playBGM("TitleScreen.mp3");
+        });
+
+        GridPane buttonGrid = new GridPane();
+        buttonGrid.setAlignment(Pos.CENTER);
+        buttonGrid.setHgap(18);
+        buttonGrid.setVgap(18);
+        buttonGrid.setPadding(new Insets(10, 0, 10, 0));
+        buttonGrid.setMaxWidth(Double.MAX_VALUE);
+
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50);
+        col1.setHalignment(HPos.CENTER);
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50);
+        col2.setHalignment(HPos.CENTER);
+        buttonGrid.getColumnConstraints().addAll(col1, col2);
+
+        RowConstraints row1 = new RowConstraints();
+        row1.setPercentHeight(50);
+        row1.setValignment(VPos.CENTER);
+        RowConstraints row2 = new RowConstraints();
+        row2.setPercentHeight(50);
+        row2.setValignment(VPos.CENTER);
+        buttonGrid.getRowConstraints().addAll(row1, row2);
+
+        buttonGrid.add(newGameButton, 0, 0);
+        buttonGrid.add(muteMusic, 1, 0);
+        buttonGrid.add(muteSfx, 0, 1);
+        buttonGrid.add(back, 1, 1);
+
+        this.getChildren().add(buttonGrid);
     }
 
     private void initializePowerUpPane() {
@@ -152,10 +195,6 @@ public class ControlPane extends VBox {
         this.getChildren().add(powerUpPane);
     }
 
-    private void initializeShopPane() {
-        shopPane = new ShopPane();
-        this.getChildren().add(shopPane);
-    }
 
     public static ControlPane getInstance() {
         if (instance == null) instance = new ControlPane();
@@ -186,56 +225,5 @@ public class ControlPane extends VBox {
 
     public void updatePowerUpPane() {
         powerUpPane.updatePowerPane();
-    }
-
-    private void initializeSettings() {
-        settings = new HBox();
-        Button muteMusic = new Button("Mute Music");
-        Button muteSfx = new Button("Mute SFX");
-        Button back = new Button("Back to Main Menu");
-
-        // Configure button styling
-        String buttonStyle = """
-                -fx-font-size: 13px;
-                -fx-font-weight: bold;
-                -fx-padding: 8 15 8 15;
-                -fx-background-radius: 8;
-                -fx-cursor: hand;
-                -fx-border-width: 1;
-                -fx-border-color: #8b7355;
-                """;
-
-        muteMusic.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-        muteSfx.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-        back.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-
-        settings.setSpacing(12);
-        settings.setAlignment(Pos.CENTER);
-        settings.setPadding(new Insets(8, 0, 8, 0));
-
-        muteMusic.setOnMouseClicked(e -> {
-            boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
-            if (isMuted)
-                muteMusic.setText("Unmute Music");
-            else
-                muteMusic.setText("Mute Music");
-        });
-        muteSfx.setOnMouseClicked(e -> {
-            boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
-            if (isMuted)
-                muteSfx.setText("Unmute SFX");
-            else
-                muteSfx.setText("Mute SFX");
-        });
-        back.setOnMouseClicked(e -> {
-            Stage window = (Stage) back.getScene().getWindow();
-            TitleScreen titleScreen = new TitleScreen(window);
-            window.setScene(titleScreen.getScene());
-            GameLogic.getInstance().newGame();
-            reset();
-            SoundLogic.getInstance().playBGM("TitleScreen.mp3");
-        });
-        settings.getChildren().addAll(muteMusic, muteSfx, back);
-        this.getChildren().add(settings);
     }
 }
