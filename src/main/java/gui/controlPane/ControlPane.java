@@ -30,9 +30,7 @@ public class ControlPane extends VBox {
         this.setPrefWidth(400);
         this.setAlignment(Pos.CENTER);
 
-        // ===== โปร่งใส — ให้ background ของ root HBox โชว์แทน =====
         this.setBackground(Background.EMPTY);
-        // ===========================================================
 
         initializeText();
         initializeGameLog();
@@ -55,14 +53,25 @@ public class ControlPane extends VBox {
 
     private void initializeText() {
         HBox hbox = new HBox();
-        score = new Text("Score: 0");
+        score = new Text("0");
+        score.setStyle("-fx-font-size:30px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
         lastPoints = new Text(" (+ 0)");
-        money = new Text("Money : 0");
-        turns = new Text("Turns Left: 15");
-        hbox.setAlignment(Pos.CENTER);
+        lastPoints.setStyle("-fx-font-size:20px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
+        //money = new Text("0");
+        turns = new Text("15");
+        turns.setStyle("-fx-font-size:30px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
         hbox.getChildren().addAll(score, lastPoints);
+        hbox.setAlignment(Pos.CENTER);
 
-        this.getChildren().addAll(turns, money, hbox);
+        this.getChildren().addAll(turns, hbox);
+        this.setSpacing(35);
+        this.setPadding(new Insets(35, 0, 0, 200));
     }
 
     private void initializeShovel() {
@@ -219,15 +228,15 @@ public class ControlPane extends VBox {
     }
 
     public void updateScore() {
-        score.setText("Score: " + GameLogic.getInstance().getPoints());
+        score.setText("" + GameLogic.getInstance().getPoints());
     }
 
     public void updateCoins() {
-        money.setText("Coin : " + GameLogic.getInstance().getCoins());
+        money.setText("" + GameLogic.getInstance().getCoins());
     }
 
     public void updateTurn() {
-        turns.setText("Turns Left: " + GameLogic.getInstance().getTurns());
+        turns.setText("" + GameLogic.getInstance().getTurns());
     }
 
     public void addLogMessage(String message) {
