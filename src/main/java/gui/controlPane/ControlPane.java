@@ -23,10 +23,17 @@ public class ControlPane extends VBox {
     private Text lastPoints;
     private Text gameLog;
     private PowerUpPane powerUpPane;
+    private Pane backToMenuButton;
+    private Pane muteMusicButton;
+    private Pane muteSFXButton;
+    private Pane newGameButton;
+    private GridPane buttonPane;
 
     private static final Image backToMenuImg = new Image("image/button/BackToMenu.png");
     private static final Image muteMusicImg = new Image("image/button/MuteMusic.png");
     private static final Image muteSFXImg = new Image("image/button/MuteSFX.png");
+    private static final Image unMuteMusicImg = new Image("image/button/UnmuteMusic.png");
+    private static final Image unMuteSFXImg = new Image("image/button/UnmuteSFX.png");
     private static final Image newGameImg = new Image("image/button/NewGame.png");
 
     public ControlPane() {
@@ -45,6 +52,7 @@ public class ControlPane extends VBox {
         Region spacer = new Region();
         spacer.setPrefHeight(30);
         this.getChildren().add(spacer);
+
         initializeButtonGrid();
     }
 
@@ -126,13 +134,17 @@ public class ControlPane extends VBox {
 
     private void initializeButtonGrid() {
 
-        Pane backToMenuButton = initializeButton(backToMenuImg);
-        Pane muteMusicButton = initializeButton(muteMusicImg);
-        Pane muteSFXButton = initializeButton(muteSFXImg);
-        Pane newGameButton = initializeButton(newGameImg);
+        backToMenuButton = initializeButton(backToMenuImg);
+        if(SoundLogic.getInstance().toggleMuteMusic()){
+            muteMusicButton = initializeButton(unMuteMusicImg);
+        }else{
+            muteMusicButton = initializeButton(muteMusicImg);
+        }
+        muteSFXButton = initializeButton(muteSFXImg);
+        newGameButton = initializeButton(newGameImg);
 
-        GridPane buttonPane = new GridPane();
 
+        buttonPane = new GridPane();
         buttonPane.setAlignment(Pos.CENTER);
         buttonPane.setMaxWidth(420);
         buttonPane.setHgap(-65);
@@ -163,11 +175,13 @@ public class ControlPane extends VBox {
                 GameLogic.getInstance().newGame();
                 reset();
                 SoundLogic.getInstance().playBGM("TitleScreen.mp3");
-            }else if(image.equals(muteMusicImg)){
+            }else if(image.equals(muteMusicImg) || image.equals(unMuteMusicImg)){
                 boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
+                imageView.setImage(isMuted ? unMuteMusicImg : muteMusicImg);
                 //muteMusic.setText(isMuted ? "Unmute Music" : "Mute Music");
-            }else if(image.equals(muteSFXImg)){
+            }else if(image.equals(muteSFXImg) || image.equals(unMuteSFXImg)){
                 boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
+                imageView.setImage(isMuted ? unMuteSFXImg : muteSFXImg);
                 //muteSfx.setText(isMuted ? "Unmute SFX" : "Mute SFX");
             }else if(image.equals(newGameImg)){
                 GameLogic.getInstance().newGame();
