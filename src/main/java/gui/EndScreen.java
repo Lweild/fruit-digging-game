@@ -61,10 +61,10 @@ public class EndScreen {
 
         // ---------- TEXT ----------
         Text scoreText = new Text("Score: " + score);
-        scoreText.setFont(new Font(25));
+        scoreText.setFont(new Font(23));
 
         Text sumText = new Text(summary);
-        sumText.setFont(new Font(18));
+        sumText.setFont(new Font(15));
 
         VBox textBox = new VBox(5); // ระยะห่าง score กับ summary
         textBox.setAlignment(Pos.CENTER);
