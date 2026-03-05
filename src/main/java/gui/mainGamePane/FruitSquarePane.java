@@ -22,6 +22,8 @@ public class FruitSquarePane extends GridPane {
             new Image("image/pickax/Pickax2.png", 32, 32, true, true);
     private static final Image IMGTreasure =
             new Image("image/pickax/Pickax3.png", 32, 32, true, true);
+    private static final Image IMGSpecial =
+            new Image("image/pickax/spepixax.png",32,32,true,true);
 
     public FruitSquarePane() {
         allCells = new ArrayList<FruitSquare>();
@@ -86,17 +88,22 @@ public class FruitSquarePane extends GridPane {
     public void setCursorImage() {
         ShovelMode sm = GameLogic.getInstance().getShovelMode();
         Image img = null;
-        switch (sm) {
-            case MINES:
-                img = IMGMines;
-                break;
-            case ANCHOR:
-                img = IMGAnchor;
-                break;
-            case TREASURE:
-                img = IMGTreasure;
-                break;
+        if(GameLogic.getInstance().isUsingSpecial()){
+            img = IMGSpecial;
+        }else{
+            switch (sm) {
+                case MINES:
+                    img = IMGMines;
+                    break;
+                case ANCHOR:
+                    img = IMGAnchor;
+                    break;
+                case TREASURE:
+                    img = IMGTreasure;
+                    break;
+            }
         }
+
         setCursor(new ImageCursor(img));
     }
 

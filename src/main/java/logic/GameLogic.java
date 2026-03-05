@@ -406,6 +406,7 @@ public class GameLogic {
 
     public void setUsingSpecial(boolean usingSpecial) {
         isUsingSpecial = usingSpecial;
+        uiPane.setCursorImage();
     }
 
     public boolean isBeerProtection() {
