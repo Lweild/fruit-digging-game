@@ -10,9 +10,11 @@ public class animPane extends Pane {
 
     public animPane(){
         this.setOnMouseEntered(e -> {
+            hovering = true;
             animateScale(this.getScaleX(), 1.12, 300);
         });
         this.setOnMouseExited(e -> {
+            hovering = false;
             animateScale(this.getScaleX(), 1.0, 150);
         });
     }
@@ -21,7 +23,6 @@ public class animPane extends Pane {
         if (animThread != null && animThread.isAlive()) {
             animThread.interrupt();
         }
-        hovering = true;
 
         animThread = new Thread(() -> {
 
