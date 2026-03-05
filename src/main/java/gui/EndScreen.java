@@ -101,13 +101,13 @@ public class EndScreen {
         });
 
 // ปุ่มเรียงแนวนอน
-        HBox buttonBox = new HBox(40);
+        HBox buttonBox = new HBox(30);
         buttonBox.setAlignment(Pos.CENTER);
         buttonBox.getChildren().addAll(restart, menu);
         // ----------------------------
 
 
-        VBox layout = new VBox(18);
+        VBox layout = new VBox(0);
         layout.setAlignment(Pos.CENTER);
 
         layout.getChildren().addAll(
@@ -116,8 +116,8 @@ public class EndScreen {
         );
 
         // ปรับตำแหน่งให้ตรงกระดาษ
-        layout.setTranslateY(10);
-        layout.setTranslateX(-35);
+        layout.setTranslateY(7);
+        layout.setTranslateX(-30);
 
         root.getChildren().addAll(bg, layout);
 
