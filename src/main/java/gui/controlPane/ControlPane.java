@@ -39,7 +39,7 @@ public class ControlPane extends VBox {
         initializeShovel();
         initializePowerUpPane();
         Region spacer = new Region();
-        VBox.setVgrow(spacer, Priority.ALWAYS);
+        spacer.setPrefHeight(30);
         this.getChildren().add(spacer);
         initializeButtonGrid();
     }
@@ -101,91 +101,108 @@ public class ControlPane extends VBox {
     }
 
     private void initializeButtonGrid() {
+
         Button newGameButton = new Button("New Game");
-        newGameButton.setPrefHeight(45);
-        newGameButton.setFont(Font.font(16));
+        newGameButton.setPrefSize(220, 50);
+        newGameButton.setFont(Font.font(15));
         newGameButton.setStyle("""
-                -fx-background-color: linear-gradient(#ffcc66, #ff9933);
-                -fx-background-radius: 22;
-                -fx-font-size: 16px;
-                -fx-font-weight: bold;
-                -fx-text-fill: #3a2e1f;
-                -fx-padding: 10 35 10 35;
-                -fx-cursor: hand;
-                """);
-        newGameButton.setOnMouseEntered(_ -> {
-            newGameButton.setScaleX(1.08);
-            newGameButton.setScaleY(1.08);
+        -fx-background-color: linear-gradient(#ffcc66, #ff9933);
+        -fx-background-radius: 22;
+        -fx-font-size: 15px;
+        -fx-font-weight: bold;
+        -fx-text-fill: #3a2e1f;
+        -fx-cursor: hand;
+        """);
+
+        newGameButton.setOnMouseEntered(e -> {
+            newGameButton.setScaleX(1.05);
+            newGameButton.setScaleY(1.05);
         });
-        newGameButton.setOnMouseExited(_ -> {
+
+        newGameButton.setOnMouseExited(e -> {
             newGameButton.setScaleX(1);
             newGameButton.setScaleY(1);
         });
-        newGameButton.setOnAction(_ -> {
+
+        newGameButton.setOnAction(e -> {
             GameLogic.getInstance().newGame();
             powerUpPane.updatePowerPane();
             reset();
         });
 
+
         Button muteMusic = new Button("Mute Music");
         Button muteSfx = new Button("Mute SFX");
         Button back = new Button("Back to Main Menu");
+
+        muteMusic.setPrefSize(140, 40);
+        muteSfx.setPrefSize(140, 40);
+        back.setPrefSize(240, 40);
+
         String buttonStyle = """
-                -fx-font-size: 13px;
-                -fx-font-weight: bold;
-                -fx-padding: 8 15 8 15;
-                -fx-background-radius: 8;
-                -fx-cursor: hand;
-                -fx-border-width: 1;
-                -fx-border-color: #8b7355;
-                """;
-        muteMusic.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-        muteSfx.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-        back.setStyle(buttonStyle + "-fx-background-color: #d4a574;");
-        muteMusic.setOnMouseClicked(_ -> {
+        -fx-font-size: 12px;
+        -fx-font-weight: bold;
+        -fx-background-color: #d4a574;
+        -fx-background-radius: 8;
+        -fx-border-width: 1;
+        -fx-border-color: #8b7355;
+        -fx-cursor: hand;
+        """;
+
+        muteMusic.setStyle(buttonStyle);
+        muteSfx.setStyle(buttonStyle);
+        back.setStyle(buttonStyle);
+
+
+        muteMusic.setOnMouseClicked(e -> {
             boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
             muteMusic.setText(isMuted ? "Unmute Music" : "Mute Music");
         });
-        muteSfx.setOnMouseClicked(_ -> {
+
+        muteSfx.setOnMouseClicked(e -> {
             boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
             muteSfx.setText(isMuted ? "Unmute SFX" : "Mute SFX");
         });
-        back.setOnMouseClicked(_ -> {
+
+        back.setOnMouseClicked(e -> {
             Stage window = (Stage) back.getScene().getWindow();
             TitleScreen titleScreen = new TitleScreen(window);
             window.setScene(titleScreen.getScene());
+
             GameLogic.getInstance().newGame();
             reset();
             SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         });
 
+
         GridPane buttonGrid = new GridPane();
         buttonGrid.setAlignment(Pos.CENTER);
-        buttonGrid.setHgap(18);
+        buttonGrid.setHgap(12);   // ปรับระยะห่างตรงนี้
         buttonGrid.setVgap(18);
-        buttonGrid.setPadding(new Insets(10, 0, 10, 0));
-        buttonGrid.setMaxWidth(Double.MAX_VALUE);
+        buttonGrid.setPadding(new Insets(50, 0, 10, -35));
+
 
         ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(50);
-        col1.setHalignment(HPos.CENTER);
+        col1.setHalignment(HPos.RIGHT);
+
         ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(50);
-        col2.setHalignment(HPos.CENTER);
+        col2.setHalignment(HPos.LEFT);
+
         buttonGrid.getColumnConstraints().addAll(col1, col2);
 
-        RowConstraints row1 = new RowConstraints();
-        row1.setPercentHeight(50);
-        row1.setValignment(VPos.CENTER);
-        RowConstraints row2 = new RowConstraints();
-        row2.setPercentHeight(50);
-        row2.setValignment(VPos.CENTER);
-        buttonGrid.getRowConstraints().addAll(row1, row2);
 
-        buttonGrid.add(newGameButton, 0, 0);
-        buttonGrid.add(muteMusic, 1, 0);
-        buttonGrid.add(muteSfx, 0, 1);
-        buttonGrid.add(back, 1, 1);
+        buttonGrid.add(newGameButton, 0, 0, 2, 1);
+        buttonGrid.add(muteMusic, 0, 1);
+        buttonGrid.add(muteSfx, 1, 1);
+        buttonGrid.add(back, 0, 2, 2, 1);
+
+
+        buttonGrid.setMaxWidth(420);
+        buttonGrid.setPrefWidth(420);
+
+        GridPane.setHalignment(newGameButton, HPos.CENTER);
+        GridPane.setHalignment(back, HPos.CENTER);
+
 
         this.getChildren().add(buttonGrid);
     }
