@@ -72,7 +72,7 @@ public class FruitSquare extends Pane {
             if(shovelMode == SpecialShovelMode.REVEALTILE) revealATileHandler(state);
             else if (shovelMode == SpecialShovelMode.REVEALDESTROYEDTILE) revealADestroyedTileHandler(state);
             else if (shovelMode == SpecialShovelMode.RECOVERDESTROYEDTILE) recoverADestroyedTile(state);
-            else if (shovelMode == SpecialShovelMode.UPGRADEFRUIT) upgradeFruit();
+            else if (shovelMode == SpecialShovelMode.UPGRADEFRUIT) upgradeFruitHandler();
         }else {
             if (state == SquareState.SECURED || state == SquareState.DESTROYED) return;
             GameLogic.getInstance().setSummary(mark, 1);
@@ -255,7 +255,7 @@ public class FruitSquare extends Pane {
             ControlPane.getInstance().addLogMessage("You need to choose the destroyed tile");
         }
     }
-    public void upgradeFruit(){
+    public void upgradeFruitHandler(){
         SquareMark curMark = GameLogic.getInstance().getSquareMarks()[x][y];
         SquareMark newMark = SquareMark.EMPTY;
 
