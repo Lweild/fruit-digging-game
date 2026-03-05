@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -73,7 +74,7 @@ public class EndScreen {
 
         // ---------- BUTTON ----------
         Button restart = new Button();
-        restart.setPrefSize(170, 60);
+        restart.setPrefSize(150, 40);
         restart.setStyle("-fx-background-color: transparent;");
 
         restart.setOnAction(e -> {
@@ -85,7 +86,7 @@ public class EndScreen {
 
 
         Button menu = new Button();
-        menu.setPrefSize(170, 60);
+        menu.setPrefSize(150, 40);
         menu.setStyle("-fx-background-color: transparent;");
 
         menu.setOnAction(e -> {
@@ -97,8 +98,12 @@ public class EndScreen {
             GameLogic.getInstance().newGame();
             ControlPane.getInstance().reset();
             SoundLogic.getInstance().playBGM("TitleScreen.mp3");
-            System.out.println("Returning to Main Menu...");
         });
+
+// ปุ่มเรียงแนวนอน
+        HBox buttonBox = new HBox(40);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(restart, menu);
         // ----------------------------
 
 
@@ -107,12 +112,11 @@ public class EndScreen {
 
         layout.getChildren().addAll(
                 textBox,
-                restart,
-                menu
+                buttonBox
         );
 
         // ปรับตำแหน่งให้ตรงกระดาษ
-        layout.setTranslateY(70);
+        layout.setTranslateY(10);
         layout.setTranslateX(-35);
 
         root.getChildren().addAll(bg, layout);
