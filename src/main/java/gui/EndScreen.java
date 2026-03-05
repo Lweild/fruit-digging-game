@@ -1,10 +1,13 @@
 package gui;
 
-
 import gui.controlPane.ControlPane;
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -14,40 +17,78 @@ import logic.GameLogic;
 import logic.SoundLogic;
 
 public class EndScreen {
-    public static void display(Stage mainStage){
+
+    public static void display(Stage mainStage) {
+
         int score = GameLogic.getInstance().getPoints();
+
         StringBuilder summaryB = new StringBuilder();
-        Stage window = new Stage();
-        System.out.println(GameLogic.getInstance().getSummary());
         GameLogic.getInstance().getSummary().forEach((key, val) -> {
             summaryB.append(key).append(" x").append(val).append("\n");
         });
+
         String summary = summaryB.toString();
 
+        Stage window = new Stage();
         window.initModality(Modality.APPLICATION_MODAL);
         window.setTitle("Game Results");
-        window.setMinWidth(800);
-        window.setMinHeight(600);
 
-        VBox layout = new VBox(20);
-        layout.setAlignment(Pos.CENTER);
+        StackPane root = new StackPane();
 
-        Text titleText = new Text("Game Over!");
-        titleText.setFont(new Font(36));
+        // ---------- Background ----------
+        Image img = new Image(
+                EndScreen.class.getResource("/image/gameover_bg.png").toExternalForm()
+        );
+
+        ImageView bg = new ImageView(img);
+        bg.setPreserveRatio(true);
+
+        bg.scaleXProperty().bind(
+                Bindings.createDoubleBinding(() ->
+                                Math.max(
+                                        root.getWidth() / img.getWidth(),
+                                        root.getHeight() / img.getHeight()
+                                ),
+                        root.widthProperty(),
+                        root.heightProperty()
+                )
+        );
+
+        bg.scaleYProperty().bind(bg.scaleXProperty());
+        // --------------------------------
+
+
+        // ---------- TEXT ----------
         Text scoreText = new Text("Score: " + score);
-        scoreText.setFont(new Font(28));
+        scoreText.setFont(new Font(25));
+
         Text sumText = new Text(summary);
-        sumText.setFont(new Font(22));
-        Button restart = new Button("New Game");
-        restart.setOnMouseClicked(e -> {
+        sumText.setFont(new Font(18));
+
+        VBox textBox = new VBox(5); // ระยะห่าง score กับ summary
+        textBox.setAlignment(Pos.CENTER);
+        textBox.getChildren().addAll(scoreText, sumText);
+        // --------------------------
+
+
+        // ---------- BUTTON ----------
+        Button restart = new Button();
+        restart.setPrefSize(170, 60);
+        restart.setStyle("-fx-background-color: transparent;");
+
+        restart.setOnAction(e -> {
             window.close();
             GameLogic.getInstance().newGame();
             ControlPane.getInstance().updatePowerUpPane();
             ControlPane.getInstance().reset();
         });
 
-        Button menu = new Button("Main Menu");
-        menu.setOnMouseClicked(e -> {
+
+        Button menu = new Button();
+        menu.setPrefSize(170, 60);
+        menu.setStyle("-fx-background-color: transparent;");
+
+        menu.setOnAction(e -> {
             window.close();
 
             TitleScreen titleScreen = new TitleScreen(mainStage);
@@ -56,12 +97,29 @@ public class EndScreen {
             GameLogic.getInstance().newGame();
             ControlPane.getInstance().reset();
             SoundLogic.getInstance().playBGM("TitleScreen.mp3");
+            System.out.println("Returning to Main Menu...");
         });
+        // ----------------------------
 
-        layout.getChildren().addAll(titleText, scoreText, sumText,
-                restart, menu);
-        Scene scene = new Scene(layout);
+
+        VBox layout = new VBox(18);
+        layout.setAlignment(Pos.CENTER);
+
+        layout.getChildren().addAll(
+                textBox,
+                restart,
+                menu
+        );
+
+        // ปรับตำแหน่งให้ตรงกระดาษ
+        layout.setTranslateY(70);
+        layout.setTranslateX(-35);
+
+        root.getChildren().addAll(bg, layout);
+
+        Scene scene = new Scene(root, 900, 650);
         window.setScene(scene);
+
         window.showAndWait();
     }
 }
