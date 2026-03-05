@@ -29,13 +29,12 @@ public class ItemPane extends StackPane {
     private VBox itemDescriptionBox;
 
     public ItemPane(Item item){
-        int iconSize = 50;
+        int iconSize = 45;
         content = new VBox();
         content.setPrefWidth(50);
         content.setPrefHeight(60);
         content.setMaxSize(50,60);
         content.setAlignment(Pos.CENTER);
-
 
         content.setOnMouseClicked(e->{
             contentOnClickedHandler(item);
@@ -45,8 +44,6 @@ public class ItemPane extends StackPane {
 
             Platform.runLater(() -> {
                 itemDescriptionBox.setOpacity(1);
-//                name.setOpacity(1);
-//                name.setTranslateY(-50);
             });
         });
         content.setOnMouseExited(e -> {
@@ -54,8 +51,6 @@ public class ItemPane extends StackPane {
 
             Platform.runLater(() -> {
                 itemDescriptionBox.setOpacity(0);
-//                name.setOpacity(0);
-//                name.setTranslateY(-25);
             });
         });
         content.setOnMousePressed(e->{
@@ -66,7 +61,6 @@ public class ItemPane extends StackPane {
             content.setScaleX(1);
             content.setScaleY(1);
         });
-
 
         ImageView imageView = new ImageView(item.getImg());
         imageView.setFitHeight(iconSize);
@@ -85,12 +79,17 @@ public class ItemPane extends StackPane {
                 ))
         );
         name = new Text(item.getName());
-        name.setFont(Font.font(11));
+        name.setStyle("-fx-font-size:9.5px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
         name.setTextAlignment(TextAlignment.CENTER);
         name.setOpacity(1);
+
         price = new Text(String.valueOf(item.getPrice()));
-        content.getChildren().addAll(imageView,name,price);
-//        itemDescriptionBox.getChildren().add(name);
+        price.setStyle("-fx-font-size:9.5px;"
+                + "-fx-font-family:'Fredoka';"
+                + "-fx-fill:black;");
+        content.getChildren().addAll(imageView, name, price);
         this.getChildren().addAll(content);
     }
     private void contentOnClickedHandler(Item item){

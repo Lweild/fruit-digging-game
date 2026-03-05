@@ -53,8 +53,6 @@ public abstract class Item {
         if(curCoins >= price && canUse()){
             GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() - price);
             ControlPane.getInstance().updateCoins();
-//            ControlPane.getInstance().updateScore();
-//            ControlPane.getInstance().updateLastPoints(-1*price);
             ControlPane.getInstance().updatePowerUpPane();
             usePower();
             return true;

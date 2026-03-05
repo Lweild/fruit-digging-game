@@ -2,13 +2,11 @@ package gui.controlPane.shop;
 
 import base.Item;
 import gui.controlPane.shop.itemInShop.*;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 
 import java.util.ArrayList;
-
 
 public class ShopPane extends VBox {
     private static ShopPane instance;
@@ -23,19 +21,12 @@ public class ShopPane extends VBox {
         this.getChildren().clear();
         this.setAlignment(Pos.CENTER);
         this.setPrefWidth(300);
+        this.setPadding(new Insets(70, 0, 0, 10));
 
-//        Label shopTitle = new Label("SHOP");
-//        shopTitle.setStyle("""
-//            -fx-font-size: 36px;
-//            -fx-font-weight: bold;
-//            -fx-text-fill: #3a2e1f;
-//        """);
-//        this.getChildren().add(shopTitle);
-//        this.setSpacing(30);
         initializeAllItemList();
 
         shopLayout = new TilePane();
-        shopLayout.setVgap(30);
+        shopLayout.setVgap(15);
         shopLayout.setHgap(30);
         shopLayout.setPrefTileWidth(50);
         shopLayout.setPrefTileHeight(60);
@@ -65,7 +56,6 @@ public class ShopPane extends VBox {
         TreasureShovelUpgrade treasureShovelUpgrade = new TreasureShovelUpgrade();
         UpgradeTheFruitByOneTier upgradeTheFruitByOneTier = new UpgradeTheFruitByOneTier();
 
-
         allItemList.add(resetBoard);
         allItemList.add(addingOneTurn);
         allItemList.add(buyBeerProtection);
@@ -79,7 +69,6 @@ public class ShopPane extends VBox {
         allItemList.add(minesShovelUpgrade);
         allItemList.add(anchorShovelUpgrade);
         allItemList.add(treasureShovelUpgrade);
-
     }
 
     public static ShopPane getInstance(){
