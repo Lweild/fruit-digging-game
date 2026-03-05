@@ -247,6 +247,7 @@ public class ControlPane extends VBox {
 
     public void updateCoins() {
         money.setText("" + GameLogic.getInstance().getCoins());
+        ShopPane.getInstance().updateCoins(GameLogic.getInstance().getCoins());
     }
 
     public void updateTurn() {
