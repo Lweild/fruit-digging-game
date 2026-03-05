@@ -81,6 +81,7 @@ public class ControlPane extends VBox {
         shovelGrid.setAlignment(Pos.CENTER);
         shovelGrid.setHgap(20); // spacing between columns
         shovelGrid.setPadding(new Insets(10, 0, 10, 0));
+        shovelGrid.setMaxWidth(Double.MAX_VALUE);
 
         // Set column constraints to make them evenly spaced
         ColumnConstraints col1 = new ColumnConstraints();

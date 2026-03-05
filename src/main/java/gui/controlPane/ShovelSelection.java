@@ -50,29 +50,13 @@ public class ShovelSelection extends StackPane {
         this.setPrefSize(buttonSize,buttonSize);
         this.setStyle("""
             -fx-background-radius: 15;
-            -fx-border-radius: 15;
-            -fx-border-width: 3;
-            -fx-border-color: transparent;
         """);
         this.setOnMouseEntered(e -> {
             this.setOpacity(0.85);
-            this.setStyle("""
-            -fx-border-color: black;
-            -fx-border-width: 2;
-            -fx-background-radius: 15;
-            -fx-border-radius: 15;
-        """);
         });
         this.setOnMouseExited(e -> {
             this.setOpacity(1);
-            this.setStyle("""
-            -fx-border-color: white;
-            -fx-border-width: 0;
-            -fx-background-radius: 15;
-            -fx-border-radius: 15;
-        """);
         });
-
         this.setOnMousePressed(e -> {
             button.fire();
             this.setScaleX(0.9);
@@ -103,5 +87,3 @@ public class ShovelSelection extends StackPane {
         return buttonSize;
     }
 }
-
-
