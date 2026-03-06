@@ -17,8 +17,22 @@ import javafx.stage.Stage;
 import logic.GameLogic;
 import logic.SoundLogic;
 
+/**
+ * The EndScreen class is responsible for displaying the game result screen
+ * when the game ends. It shows the player's final score and a summary of
+ * collected fruits, and provides buttons to restart the game or return
+ * to the main menu.
+ */
 public class EndScreen {
 
+    /**
+     * Displays the game result window as a modal popup.
+     * This screen shows the player's final score and a summary
+     * of collected fruits. It also provides options to restart
+     * the game or return to the title screen.
+     *
+     * @param mainStage the primary stage of the application
+     */
     public static void display(Stage mainStage) {
 
         int score = GameLogic.getInstance().getPoints();
@@ -66,7 +80,7 @@ public class EndScreen {
         Text sumText = new Text(summary);
         sumText.setFont(new Font(15));
 
-        VBox textBox = new VBox(5); // ระยะห่าง score กับ summary
+        VBox textBox = new VBox(5); // spacing between score and summary
         textBox.setAlignment(Pos.CENTER);
         textBox.getChildren().addAll(scoreText, sumText);
         // --------------------------
@@ -100,7 +114,7 @@ public class EndScreen {
             SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         });
 
-// ปุ่มเรียงแนวนอน
+        // Arrange buttons horizontally
         HBox buttonBox = new HBox(30);
         buttonBox.setAlignment(Pos.CENTER);
         buttonBox.getChildren().addAll(restart, menu);
@@ -115,7 +129,7 @@ public class EndScreen {
                 buttonBox
         );
 
-        // ปรับตำแหน่งให้ตรงกระดาษ
+        // Adjust position to align with the background design
         layout.setTranslateY(7);
         layout.setTranslateX(-30);
 

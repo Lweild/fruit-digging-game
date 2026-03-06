@@ -19,12 +19,35 @@ import model.Pomelo;
 
 import java.awt.*;
 
+/**
+ * FruitSquare represents a single tile in the fruit digging game board.
+ * Each square stores its position, visual state, and handles user interaction
+ * such as digging, revealing, or using special shovel abilities.
+ *
+ * This class is responsible for:
+ * - Rendering the tile background and objects
+ * - Handling click events
+ * - Displaying draft hints
+ * - Updating the tile based on game logic
+ */
 public class FruitSquare extends Pane {
+
+    /** X coordinate of the square in the grid. */
     private int x,y;
+
+    /** Indicates whether the square has already been drawn. */
     private boolean isDrawn;
+
+    /** Indicates whether the square is currently showing a draft hint. */
     private boolean isDraft;
+
+    /** Base background color of the square. */
     private Color baseColor;
+
+    /** ImageView used for displaying draft hints. */
     private ImageView draftView;
+
+    /** Image resources used for rendering game objects. */
     private static final Image IMGBomb = new Image("image/object/other/bomb.png");
     private static final Image IMGPeach = new Image("image/object/fruit/peach.png");
     private static final Image IMGPear = new Image("image/object/fruit/pear.png");
@@ -35,11 +58,16 @@ public class FruitSquare extends Pane {
     private static final Image IMGPapaya = new Image("image/object/fruit/papaya.png");
     private static final Image IMGPomegranate = new Image("image/object/fruit/pomegranate.png");
     private static final Image IMGBeer = new Image("image/object/other/beer.png");
-    //private static final Image IMG404 = new Image("image/unnamed.png");
     private static final Image IMGDestroy = new Image("image/destroy.png");
     private static final Image IMGSand = new Image("image/sand.png");
     private static final Image IMGCross = new Image("image/cross.png");
 
+    /**
+     * Constructs a FruitSquare with the specified grid coordinates.
+     *
+     * @param x the x-coordinate of the square
+     * @param y the y-coordinate of the square
+     */
     public FruitSquare(int x, int y){
         setX(x);
         setY(y);
@@ -50,6 +78,9 @@ public class FruitSquare extends Pane {
         setOnMouseClicked(e -> onClickHandler());
     }
 
+    /**
+     * Initializes the square's background and resets its visual state.
+     */
     public void initializeCellColor(){
         this.getChildren().clear();
         BackgroundFill bgFill = new BackgroundFill(baseColor, CornerRadii.EMPTY, Insets.EMPTY);
@@ -59,6 +90,11 @@ public class FruitSquare extends Pane {
         setDraft(false);
     }
 
+    /**
+     * Handles click events on the square.
+     * This method triggers digging logic, score updates, special shovel usage,
+     * and checks whether the game has ended.
+     */
     private void onClickHandler(){
         if(GameLogic.getInstance().checkGameEnd()) return;
 
@@ -90,7 +126,6 @@ public class FruitSquare extends Pane {
             else if (shovelMode == ShovelMode.ANCHOR) anchorModeHandler();
             else if (shovelMode == ShovelMode.TREASURE) treasureModeHandler();
 
-
             Image correctMark = drawCorrectState(mark);
             draw(correctMark, Color.AQUA);
 
@@ -103,18 +138,26 @@ public class FruitSquare extends Pane {
             EndScreen.display(mainStage);
         }
     }
+
+    /**
+     * Plays sound effects depending on the object revealed in the square.
+     */
     private void soundHandler(){
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
         if(mark == SquareMark.BEER){
-            //SoundLogic.getInstance().playSFX("beer.wav");
         }
         else if(mark == SquareMark.BOMB){
-            //SoundLogic.getInstance().playSFX("explosion.wav");
         }
         else{
             SoundLogic.getInstance().playSFX("dig1.wav");
         }
     }
+
+    /**
+     * Handles scoring when a square is dug.
+     *
+     * @return the score gained from digging this square
+     */
     private int scoreHandler(){
         int scoreBefore = GameLogic.getInstance().getPoints();
         GameLogic.getInstance().updateState(x,y, SquareState.SECURED);
@@ -123,6 +166,11 @@ public class FruitSquare extends Pane {
         int scoreAfter = GameLogic.getInstance().getPoints();
         return scoreAfter - scoreBefore;
     }
+
+    /**
+     * Handles Mines shovel mode logic.
+     * Displays the number of bombs around the selected square.
+     */
     private void minesModeHandler(){
         int bombs = GameLogic.getInstance().minesMode(this.x,this.y);
         String b = "";
@@ -136,6 +184,10 @@ public class FruitSquare extends Pane {
             GameLogic.getInstance().setMinesUpgrade(false);
         }
     }
+
+    /**
+     * Handles Anchor shovel mode logic which reveals a nearby fruit.
+     */
     private void anchorModeHandler(){
         if(GameLogic.getInstance().isAnchorUpgrade()){
             GameLogic.getInstance().upgradeAnchorMode(x,y);
@@ -157,6 +209,10 @@ public class FruitSquare extends Pane {
             }
         }
     }
+
+    /**
+     * Handles Treasure shovel mode logic which reveals valuable fruits nearby.
+     */
     private void treasureModeHandler(){
         if(GameLogic.getInstance().isTreasureUpgrade()){
             Point p = GameLogic.getInstance().upgradeTreasureMode(this.x, this.y);
@@ -185,6 +241,10 @@ public class FruitSquare extends Pane {
             showMostValuableFruit();
         }
     }
+
+    /**
+     * Displays the number of nearby bombs visually on the square.
+     */
     public void showAmountOfMines(){
         double picSize = 25;
         StackPane box = new StackPane();
@@ -195,7 +255,6 @@ public class FruitSquare extends Pane {
         iv.setFitHeight(picSize);
         iv.setFitWidth(picSize);
 
-
         Text t = new Text(String.valueOf(GameLogic.getInstance().minesMode(this.x,this.y)));
         t.setFont(Font.font("Arial", FontWeight.BOLD, picSize / 2));
         t.setFill(Color.WHITE);
@@ -203,9 +262,12 @@ public class FruitSquare extends Pane {
         t.setTranslateY(1.5);
 
         box.getChildren().addAll(iv,t);
-
         this.getChildren().add(box);
     }
+
+    /**
+     * Displays the most valuable fruit detected in treasure mode.
+     */
     public void showMostValuableFruit(){
         SquareMark s = GameLogic.getInstance().treasureMode(this.x, this.y);
         Image i;
@@ -218,11 +280,18 @@ public class FruitSquare extends Pane {
         else if(s == SquareMark.PUMPKIN) i =  IMGPumpkin;
         else if(s == SquareMark.POMEGRANATE) i =  IMGPomegranate;
         else i =  IMGCross;
+
         ImageView iv = new ImageView(i);
         iv.setFitWidth(20);
         iv.setFitHeight(20);
         this.getChildren().add(iv);
     }
+
+    /**
+     * Reveals a concealed tile using the special shovel ability.
+     *
+     * @param state current state of the square
+     */
     public void revealATileHandler(SquareState state){
         if(state == SquareState.CONCEALED) {
             this.drawDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
@@ -231,6 +300,12 @@ public class FruitSquare extends Pane {
             ControlPane.getInstance().addLogMessage("You need to choose the concealed tile");
         }
     }
+
+    /**
+     * Reveals a destroyed tile using a special shovel.
+     *
+     * @param state current state of the square
+     */
     public void revealADestroyedTileHandler(SquareState state){
         if(state == SquareState.DESTROYED){
             this.drawDestroyedDraft(GameLogic.getInstance().getSquareMarks()[x][y]);
@@ -239,6 +314,12 @@ public class FruitSquare extends Pane {
             ControlPane.getInstance().addLogMessage("You need to choose the destroyed tile");
         }
     }
+
+    /**
+     * Recovers a destroyed tile and resets it to a concealed state.
+     *
+     * @param state current state of the square
+     */
     public void recoverADestroyedTile(SquareState state){
         if(state == SquareState.DESTROYED){
             GameLogic.getInstance().setSquareStates(SquareState.CONCEALED,x,y);
@@ -249,6 +330,10 @@ public class FruitSquare extends Pane {
             ControlPane.getInstance().addLogMessage("You need to choose the destroyed tile");
         }
     }
+
+    /**
+     * Upgrades the fruit in the current tile to a higher-value fruit.
+     */
     public void upgradeFruitHandler(){
         SquareMark curMark = GameLogic.getInstance().getSquareMarks()[x][y];
         SquareMark newMark = SquareMark.EMPTY;
@@ -265,6 +350,7 @@ public class FruitSquare extends Pane {
         else if(curMark == SquareMark.PEAR) newMark = SquareMark.PEACH;
         else if(curMark == SquareMark.PEACH) newMark = SquareMark.PAPAYA;
         else if(curMark == SquareMark.PAPAYA) newMark = SquareMark.POMEGRANATE;
+
         if(newMark != SquareMark.EMPTY){
             GameLogic.getInstance().setSquareMarks(newMark,x,y);
             GameLogic.getInstance().setGrid(GameLogic.getInstance().getFruitByMarks(x,y),x,y);
@@ -278,6 +364,12 @@ public class FruitSquare extends Pane {
         }
         successfulUseSpecialShovel();
     }
+
+    /**
+     * Updates turn usage, score display, and remaining turns.
+     *
+     * @param scoreGained score gained during the turn
+     */
     private void turnHandler(int scoreGained){
         GameLogic.getInstance().turnUse();
         if(GameLogic.getInstance().getTurns()>15) GameLogic.getInstance().setTurns(15);
@@ -285,6 +377,13 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().updateTurn();
         ControlPane.getInstance().updateLastPoints(scoreGained);
     }
+
+    /**
+     * Draws an image on the square with the specified background color.
+     *
+     * @param image object image
+     * @param backgroundColor background color of the square
+     */
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);
         BackgroundSize bgSize = new BackgroundSize(100, 100, false, false, false, false);
@@ -297,6 +396,12 @@ public class FruitSquare extends Pane {
         ));
         setDrawn(true);
     }
+
+    /**
+     * Draws a draft hint of a fruit on the square.
+     *
+     * @param mark fruit type to display
+     */
     public void drawDraft(SquareMark mark){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         if(state != SquareState.CONCEALED) return;
@@ -311,6 +416,12 @@ public class FruitSquare extends Pane {
         setDraft(true);
         this.getChildren().add(draftView);
     }
+
+    /**
+     * Draws a draft hint for a destroyed tile.
+     *
+     * @param mark fruit type to display
+     */
     public void drawDestroyedDraft(SquareMark mark){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         if(state != SquareState.DESTROYED) return;
@@ -325,6 +436,13 @@ public class FruitSquare extends Pane {
         setDraft(true);
         this.getChildren().add(draftView);
     }
+
+    /**
+     * Returns the correct image corresponding to a SquareMark.
+     *
+     * @param mark the mark to render
+     * @return image corresponding to the mark
+     */
     public Image drawCorrectState(SquareMark mark){
         if(mark == SquareMark.BOMB) return IMGBomb;
         else if(mark == SquareMark.BEER) return IMGBeer;
@@ -339,6 +457,10 @@ public class FruitSquare extends Pane {
         else if(mark == SquareMark.EMPTY) return IMGDestroy;
         else return IMGSand;
     }
+
+    /**
+     * Updates the image displayed on the square based on the current game state.
+     */
     public void updateImage(){
         SquareState state = GameLogic.getInstance().getSquareStates()[x][y];
         SquareMark mark = GameLogic.getInstance().getSquareMarks()[x][y];
@@ -347,8 +469,8 @@ public class FruitSquare extends Pane {
             clearDraft();
         }
         if(grid[x][y]!=null && grid[x][y].isRevealed()){
-           Image correctMark = drawCorrectState(mark);
-           draw(correctMark, Color.AQUA);
+            Image correctMark = drawCorrectState(mark);
+            draw(correctMark, Color.AQUA);
         }
         else if (state == SquareState.DESTROYED){
             draw(IMGDestroy, Color.RED);
@@ -356,58 +478,43 @@ public class FruitSquare extends Pane {
         else {
             initializeCellColor();
         }
-
     }
+
+    /**
+     * Removes any draft hint currently displayed on the square.
+     */
     public void clearDraft(){
         if(draftView != null){
             this.getChildren().remove(draftView);
             draftView = null;
         }
     }
+
+    /**
+     * Marks the successful use of a special shovel.
+     */
     private void successfulUseSpecialShovel(){
         GameLogic.getInstance().setUsingSpecial(false);
     }
 
-    public int getX() {
-        return x;
-    }
+    public int getX() { return x; }
+    public void setX(int x) { this.x = x; }
 
-    public void setX(int x) {
-        this.x = x;
-    }
+    public int getY() { return y; }
+    public void setY(int y) { this.y = y; }
 
-    public int getY() {
-        return y;
-    }
+    public boolean isDrawn() { return isDrawn; }
+    public void setDrawn(boolean drawn) { isDrawn = drawn; }
 
-    public void setY(int y) {
-        this.y = y;
-    }
+    public Color getBaseColor() { return baseColor; }
+    public void setBaseColor(Color baseColor) { this.baseColor = baseColor; }
 
-    public boolean isDrawn() {
-        return isDrawn;
-    }
+    public boolean isDraft() { return isDraft; }
+    public void setDraft(boolean draft) { isDraft = draft; }
 
-    public void setDrawn(boolean drawn) {
-        isDrawn = drawn;
-    }
-
-    public Color getBaseColor() {
-        return baseColor;
-    }
-
-    public void setBaseColor(Color baseColor) {
-        this.baseColor = baseColor;
-    }
-
-    public boolean isDraft() {
-        return isDraft;
-    }
-
-    public void setDraft(boolean draft) {
-        isDraft = draft;
-    }
-
+    /**
+     * Method used for testing click behavior programmatically.
+     */
     public void onClickTest(){
         onClickHandler();
     }

@@ -11,12 +11,27 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * The TutorialScreen class represents the tutorial interface of the game.
+ * It displays a sequence of tutorial images that explain how to play the game.
+ * Users can navigate through the tutorial pages using left and right arrow buttons
+ * and return to the title screen using the back button.
+ */
 public class TutorialScreen {
 
+    /** Root layout of the tutorial screen. */
     private final AnchorPane root;
+
+    /** Scene object used to display the tutorial interface. */
     private final Scene scene;
+
+    /** Reference to the main application stage for scene switching. */
     private final Stage stage;
+
+    /** Current tutorial page index. */
     private int currentPage = 0;
+
+    /** List of tutorial image paths. */
     private final String[] tutorialPages = {
             "/image/howtoplay/1.png",
             "/image/howtoplay/2.png",
@@ -24,9 +39,20 @@ public class TutorialScreen {
             "/image/howtoplay/4.png",
             "/image/howtoplay/5.png"
     };
+
+    /** ImageView used to display the current tutorial page. */
     private ImageView currentImageView;
+
+    /** Container used to hold tutorial images. */
     private StackPane imageContainer;
 
+    /**
+     * Constructs the TutorialScreen and initializes all UI elements,
+     * including the background, tutorial images, navigation buttons,
+     * and back button.
+     *
+     * @param stage the primary stage of the application
+     */
     public TutorialScreen(Stage stage) {
         this.stage = stage;
         root = new AnchorPane();
@@ -59,10 +85,10 @@ public class TutorialScreen {
         AnchorPane.setBottomAnchor(imageContainer, 100.0);
         root.getChildren().add(imageContainer);
 
-        // Load and display the first tutorial page with pop animation
+        // Load and display the first tutorial page with animation
         displayTutorialPage(0);
 
-        // Create navigation buttons (left and right arrows)
+        // Create navigation buttons
         createNavigationButtons();
 
         // Create back button using backmenu.png image
@@ -78,21 +104,21 @@ public class TutorialScreen {
             backBtn.setGraphic(backMenuView);
             backBtn.setStyle(
                     "-fx-background-color: transparent;" +
-                    "-fx-cursor: hand;" +
-                    "-fx-padding: 5px;"
+                            "-fx-cursor: hand;" +
+                            "-fx-padding: 5px;"
             );
         } else {
-            // Fallback to text button if backmenu.png is not found
+            // Fallback to text button if image is not found
             System.err.println("Warning: backmenu.png not found. Using text button as fallback.");
             backBtn.setText("Back");
             backBtn.setStyle(
                     "-fx-font-size: 14px;" +
-                    "-fx-padding: 10px 25px;" +
-                    "-fx-background-color: #8B4513;" +
-                    "-fx-text-fill: white;" +
-                    "-fx-cursor: hand;" +
-                    "-fx-border-radius: 5px;" +
-                    "-fx-background-radius: 5px;"
+                            "-fx-padding: 10px 25px;" +
+                            "-fx-background-color: #8B4513;" +
+                            "-fx-text-fill: white;" +
+                            "-fx-cursor: hand;" +
+                            "-fx-border-radius: 5px;" +
+                            "-fx-background-radius: 5px;"
             );
         }
 
@@ -109,6 +135,13 @@ public class TutorialScreen {
         scene = new Scene(root);
     }
 
+    /**
+     * Displays a tutorial page based on the specified page index.
+     * The page image is loaded and shown with a pop animation
+     * consisting of scale and fade transitions.
+     *
+     * @param pageIndex the index of the tutorial page to display
+     */
     private void displayTutorialPage(int pageIndex) {
         if (pageIndex < 0 || pageIndex >= tutorialPages.length) {
             return;
@@ -150,8 +183,12 @@ public class TutorialScreen {
         }
     }
 
+    /**
+     * Creates the navigation buttons used to move between tutorial pages.
+     * The left arrow shows the previous page and the right arrow shows the next page.
+     * Arrow buttons are vertically centered relative to the stage height.
+     */
     private void createNavigationButtons() {
-        // Load arrow image
         var arrowStream = getClass().getResourceAsStream("/image/howtoplay/arrow.png");
         if (arrowStream == null) {
             System.err.println("Error: Could not find arrow.png");
@@ -160,18 +197,17 @@ public class TutorialScreen {
 
         Image arrowImage = new Image(arrowStream);
 
-        // Left arrow button (previous page)
         Button leftArrowBtn = new Button();
         ImageView leftArrow = new ImageView(arrowImage);
         leftArrow.setFitWidth(90);
         leftArrow.setFitHeight(90);
         leftArrow.setPreserveRatio(true);
-        leftArrow.setRotate(180); // Rotate to point left
+        leftArrow.setRotate(180);
         leftArrowBtn.setGraphic(leftArrow);
         leftArrowBtn.setStyle(
                 "-fx-background-color: transparent;" +
-                "-fx-cursor: hand;" +
-                "-fx-padding: 10px;"
+                        "-fx-cursor: hand;" +
+                        "-fx-padding: 10px;"
         );
         leftArrowBtn.setOnAction(e -> {
             if (currentPage > 0) {
@@ -183,7 +219,6 @@ public class TutorialScreen {
         AnchorPane.setTopAnchor(leftArrowBtn, stage.getHeight() / 2 - 20);
         root.getChildren().add(leftArrowBtn);
 
-        // Right arrow button (next page)
         Button rightArrowBtn = new Button();
         ImageView rightArrow = new ImageView(arrowImage);
         rightArrow.setFitWidth(90);
@@ -192,8 +227,8 @@ public class TutorialScreen {
         rightArrowBtn.setGraphic(rightArrow);
         rightArrowBtn.setStyle(
                 "-fx-background-color: transparent;" +
-                "-fx-cursor: hand;" +
-                "-fx-padding: 10px;"
+                        "-fx-cursor: hand;" +
+                        "-fx-padding: 10px;"
         );
         rightArrowBtn.setOnAction(e -> {
             if (currentPage < tutorialPages.length - 1) {
@@ -205,13 +240,17 @@ public class TutorialScreen {
         AnchorPane.setTopAnchor(rightArrowBtn, stage.getHeight() / 2 - 20);
         root.getChildren().add(rightArrowBtn);
 
-        // Make arrow buttons dynamically position themselves vertically centered
         stage.heightProperty().addListener((obs, oldVal, newVal) -> {
             AnchorPane.setTopAnchor(leftArrowBtn, newVal.doubleValue() / 2 - 20);
             AnchorPane.setTopAnchor(rightArrowBtn, newVal.doubleValue() / 2 - 20);
         });
     }
 
+    /**
+     * Returns the scene associated with the tutorial screen.
+     *
+     * @return the Scene object of this tutorial screen
+     */
     public Scene getScene() {
         return scene;
     }
