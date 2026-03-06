@@ -8,12 +8,28 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import main.Main;
 
+/**
+ * The TitleScreen class represents the main menu of the game.
+ * It displays the title background and provides buttons for
+ * starting the game, viewing the tutorial, and exiting the application.
+ */
 public class TitleScreen {
 
+    /** Root layout of the title screen. */
     private AnchorPane root;
+
+    /** Scene object used for displaying the title screen. */
     private Scene scene;
+
+    /** Reference to the main application stage used for switching scenes. */
     private Stage stage; // เก็บ stage ไว้สำหรับเปลี่ยนหน้า
 
+    /**
+     * Constructs the TitleScreen and initializes all UI elements
+     * including the background and interactive buttons.
+     *
+     * @param stage the primary stage of the application
+     */
     public TitleScreen(Stage stage) {
         this.stage = stage;
         root = new AnchorPane();
@@ -63,10 +79,23 @@ public class TitleScreen {
         scene = new Scene(root);
     }
 
+    /**
+     * Returns the scene associated with the title screen.
+     *
+     * @return the Scene object for this title screen
+     */
     public Scene getScene() {
         return scene;
     }
 
+    /**
+     * Creates an invisible button used to overlay clickable areas
+     * on top of graphical buttons in the background image.
+     *
+     * @param width  the preferred width of the button
+     * @param height the preferred height of the button
+     * @return an invisible styled Button
+     */
     //invisible button ทับปุ่มในภาพ
     private Button createInvisibleButton(double width, double height) {
         Button btn = new Button();
