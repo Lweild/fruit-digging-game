@@ -61,4 +61,7 @@ public class SoundLogic {
         muteSfx = !muteSfx;
         return muteSfx;
     }
+    public boolean isMuteMusic() {
+        return muteMusic;
+    }
 }
