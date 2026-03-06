@@ -1,13 +1,12 @@
 package model;
 
-import base.Fruit;
 import base.GameObject;
 import logic.GameLogic;
 import logic.SquareMark;
 
 import javax.sql.rowset.FilteredRowSet;
 
-public class Pomelo extends GameObject implements Fruit {
+public class Pomelo extends GameObject {
     public Pomelo(int x, int y){
         super(x,y, 0);
     }

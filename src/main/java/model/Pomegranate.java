@@ -1,11 +1,10 @@
 package model;
 
-import base.Fruit;
 import base.GameObject;
 import logic.GameLogic;
 import logic.SquareMark;
 
-public class Pomegranate extends GameObject implements Fruit {
+public class Pomegranate extends GameObject {
     public Pomegranate(int x, int y){
         super(x,y, 1200);
     }
