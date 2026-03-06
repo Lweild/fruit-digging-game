@@ -146,4 +146,3 @@ public class ShovelSelection extends StackPane {
         return buttonSize;
     }
 }
-//done
