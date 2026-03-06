@@ -41,6 +41,7 @@ public class ControlPane extends VBox {
         this.setSpacing(25);
         this.setPrefWidth(400);
         this.setAlignment(Pos.CENTER);
+        this.setTranslateY(-10);
 
         this.setBackground(Background.EMPTY);
 
@@ -147,10 +148,10 @@ public class ControlPane extends VBox {
         buttonPane = new GridPane();
         buttonPane.setAlignment(Pos.CENTER);
         buttonPane.setMaxWidth(420);
-        buttonPane.setHgap(-65);
-        buttonPane.setVgap(-55);
-        buttonPane.setTranslateX(-8);
-        buttonPane.setTranslateY(10);
+        buttonPane.setHgap(-50);
+        buttonPane.setVgap(-35);
+        buttonPane.setTranslateX(0);
+        buttonPane.setTranslateY(20);
         buttonPane.add(newGameButton,1,0);
         buttonPane.add(muteMusicButton,0,1);
         buttonPane.add(muteSFXButton,2,1);
@@ -163,7 +164,7 @@ public class ControlPane extends VBox {
 
     private Pane initializeButton(Image image){
         ImageView imageView = new ImageView(image);
-        imageView.setFitHeight(110);
+        imageView.setFitHeight(90);
         imageView.setPreserveRatio(true);
 
         imageView.setOnMouseClicked(e -> {
