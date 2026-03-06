@@ -62,6 +62,7 @@ public class ControlPane extends VBox {
         updateTurn();
         updateCoins();
         updateLastPoints(0);
+        powerUpPane.updatePowerPane();
         ShopPane.getInstance().newGame();
     }
 
