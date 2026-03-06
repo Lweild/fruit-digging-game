@@ -14,7 +14,7 @@ public class SoundLogic {
     private boolean muteMusic;
     private boolean muteSfx;
     private final HashMap<String, AudioClip> soundCache = new HashMap<>();
-    private SoundLogic(){}
+    public SoundLogic(){}
     public static SoundLogic getInstance(){
         if(instance == null) instance = new SoundLogic();
         return instance;
