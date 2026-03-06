@@ -19,7 +19,6 @@ public class ControlPane extends VBox {
     private static ControlPane instance;
     private Text turns;
     private Text score;
-    private Text money;
     private Text lastPoints;
     private Text gameLog;
     private PowerUpPane powerUpPane;
@@ -90,8 +89,6 @@ public class ControlPane extends VBox {
                 + "-fx-fill:black;");
         lastPoints.setTranslateX(scoreX);
         lastPoints.setTranslateY(scoreY*1.2);
-        money = new Text("0");
-
 
         hbox.getChildren().addAll(score, lastPoints);
         hbox.setAlignment(Pos.CENTER_LEFT);
