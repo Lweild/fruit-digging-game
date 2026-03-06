@@ -46,8 +46,6 @@ public class FruitSquare extends Pane {
         setBaseColor(Color.MOCCASIN);
         setPrefHeight(100);
         setPrefWidth(100);
-//        setMinHeight(80);
-//        setMinWidth(80);
         initializeCellColor();
         setOnMouseClicked(e -> onClickHandler());
     }
@@ -192,7 +190,6 @@ public class FruitSquare extends Pane {
         StackPane box = new StackPane();
         box.setPrefSize(picSize,picSize);
         box.setAlignment(Pos.CENTER);
-//        box.setLayoutY(-5);
 
         ImageView iv = new ImageView(IMGBomb);
         iv.setFitHeight(picSize);
@@ -224,9 +221,6 @@ public class FruitSquare extends Pane {
         ImageView iv = new ImageView(i);
         iv.setFitWidth(20);
         iv.setFitHeight(20);
-//        Text temp = new Text(s.name());
-//        temp.setFont(Font.font(15));
-//        p.getChildren().add(temp);
         this.getChildren().add(iv);
     }
     public void revealATileHandler(SquareState state){
@@ -290,7 +284,6 @@ public class FruitSquare extends Pane {
         ControlPane.getInstance().updateScore();
         ControlPane.getInstance().updateTurn();
         ControlPane.getInstance().updateLastPoints(scoreGained);
-//        ControlPane.getInstance().updateBombShield();
     }
     private void draw(Image image, Color backgroundColor){
         BackgroundFill backgroundFill = new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY);

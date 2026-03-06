@@ -33,9 +33,7 @@ public class FruitSquarePane extends GridPane {
         setPrefWidth(800);
         setAlignment(Pos.CENTER);
 
-        // ===== โปร่งใส — ให้ background ของ root HBox โชว์แทน =====
         setBackground(Background.EMPTY);
-        // ===========================================================
 
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {

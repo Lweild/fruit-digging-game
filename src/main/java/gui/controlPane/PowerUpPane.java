@@ -24,14 +24,6 @@ public class PowerUpPane extends VBox {
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
         setPrefWidth(130);
-//        Label modificationTitle = new Label("MODIFICATION");
-//        modificationTitle.setStyle("""
-//            -fx-font-size: 20px;
-//            -fx-font-weight: bold;
-//            -fx-text-fill: #3a2e1f;
-//        """);
-
-        //this.setBackground(new Background((new BackgroundFill(Color.LIGHTBLUE,CornerRadii.EMPTY,Insets.EMPTY))));
 
         this.setTranslateX(17);
         this.setTranslateY(60);

@@ -46,7 +46,6 @@ public class ControlPane extends VBox {
         this.setBackground(Background.EMPTY);
 
         initializeText();
-        //initializeGameLog();
         gameLog = new Text();
         initializeShovel();
         initializePowerUpPane();
@@ -179,11 +178,9 @@ public class ControlPane extends VBox {
             }else if(image.equals(muteMusicImg) || image.equals(unMuteMusicImg)){
                 boolean isMuted = SoundLogic.getInstance().toggleMuteMusic();
                 imageView.setImage(isMuted ? unMuteMusicImg : muteMusicImg);
-                //muteMusic.setText(isMuted ? "Unmute Music" : "Mute Music");
             }else if(image.equals(muteSFXImg) || image.equals(unMuteSFXImg)){
                 boolean isMuted = SoundLogic.getInstance().toggleMuteSfx();
                 imageView.setImage(isMuted ? unMuteSFXImg : muteSFXImg);
-                //muteSfx.setText(isMuted ? "Unmute SFX" : "Mute SFX");
             }else if(image.equals(newGameImg)){
                 GameLogic.getInstance().newGame();
                 powerUpPane.updatePowerPane();

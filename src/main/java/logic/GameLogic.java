@@ -82,11 +82,7 @@ public class GameLogic {
         }
         return board;
     }
-//    public void cycleShovelMode(){
-//        ShovelMode[] modes = ShovelMode.values();
-//        int next = (shovelMode.ordinal()+1) % modes.length;
-//        shovelMode = modes[next];
-//    }
+
     public String getShovelModeName(){
         if(shovelMode==ShovelMode.MINES)
             return "Mines";

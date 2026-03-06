@@ -23,8 +23,6 @@ public class TitleScreen {
         if (imageStream != null) {
             Image bgImage = new Image(imageStream);
 
-            // Use BackgroundImage with a BackgroundSize configured to 'cover' the pane
-            // BackgroundSize(width, height, widthAsPercentage, heightAsPercentage, contain, cover)
             BackgroundSize bgSize = new BackgroundSize(100, 100, true, true, false, true);
             BackgroundImage bg = new BackgroundImage(bgImage,
                     BackgroundRepeat.NO_REPEAT,

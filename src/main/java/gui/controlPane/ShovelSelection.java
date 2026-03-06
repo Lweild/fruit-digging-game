@@ -51,12 +51,6 @@ public class ShovelSelection extends StackPane {
         this.setStyle("""
             -fx-background-radius: 15;
         """);
-//        this.setOnMouseEntered(e -> {
-//            this.setOpacity(0.85);
-//        });
-//        this.setOnMouseExited(e -> {
-//            this.setOpacity(1);
-//        });
         this.setOnMousePressed(e -> {
             button.fire();
             this.setScaleX(0.9);
@@ -81,7 +75,6 @@ public class ShovelSelection extends StackPane {
 
         button.setBackground(Background.EMPTY);
         button.setBorder(null);
-        //button.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
         button.setMouseTransparent(true);
         return button;
     }
