@@ -186,6 +186,15 @@ public class ControlPane extends VBox {
             }
         });
 
+        imageView.setOnMousePressed(e -> {
+            imageView.setScaleX(0.8);
+            imageView.setScaleY(0.8);
+        });
+        imageView.setOnMouseReleased(e -> {
+            imageView.setScaleX(1);
+            imageView.setScaleY(1);
+        });
+
         AnimPane pane = new AnimPane();
         pane.getChildren().add(imageView);
 
