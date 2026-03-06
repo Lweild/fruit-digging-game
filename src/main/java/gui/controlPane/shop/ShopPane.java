@@ -7,22 +7,42 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.scene.control.Label;
 import logic.GameLogic;
 
 import java.util.ArrayList;
 
+/**
+ * The ShopPane class represents the side panel UI where players can purchase upgrades and items.
+ * <p>
+ * It follows the Singleton pattern to ensure only one shop exists and can be updated globally.
+ * It manages a list of {@link Item} objects and displays them within an {@link ItemPane} grid.
+ * </p>
+ */
 public class ShopPane extends VBox {
+    /** The single instance of ShopPane. */
     private static ShopPane instance;
+    /** List containing all items available for purchase in the shop. */
     private ArrayList<Item> allItemList;
+    /** Grid layout for displaying item icons. */
     private TilePane shopLayout;
+    /** UI Label that displays the player's current coin balance. */
     private Label coinLabel;
 
+    /**
+     * Constructs a new ShopPane and initializes the game state.
+     */
     public ShopPane(){
         newGame();
     }
 
+    /**
+     * Resets the shop for a new game session.
+     * <p>
+     * This method clears existing UI elements, sets up the layout dimensions,
+     * re-initializes the item list, and populates the {@link TilePane} with new {@link ItemPane} instances.
+     * </p>
+     */
     public void newGame(){
         this.getChildren().clear();
 
@@ -44,7 +64,8 @@ public class ShopPane extends VBox {
         shopLayout.setMaxWidth(250);
         shopLayout.setAlignment(Pos.CENTER);
 
-        VBox.setMargin(shopLayout, new Insets(175,0,0,10));
+        // Adjust margin to align with the background UI graphics
+        VBox.setMargin(shopLayout, new Insets(175, 0, 0, 10));
 
         for(Item item : allItemList){
             shopLayout.getChildren().add(new ItemPane(item));
@@ -53,6 +74,13 @@ public class ShopPane extends VBox {
         updateCoins(GameLogic.getInstance().getCoins());
     }
 
+    /**
+     * Instantiates all available shop items and adds them to the internal list.
+     * <p>
+     * Includes utility items (Refills, Reveals), protections (Beer/Bomb),
+     * and shovel upgrades (Mines, Anchor, Treasure).
+     * </p>
+     */
     public void initializeAllItemList(){
         allItemList = new ArrayList<>();
 
@@ -85,19 +113,25 @@ public class ShopPane extends VBox {
         allItemList.add(treasureShovelUpgrade);
     }
 
+    /**
+     * Retrieves the Singleton instance of ShopPane.
+     * @return The active ShopPane instance.
+     */
     public static ShopPane getInstance(){
         if(instance == null) instance = new ShopPane();
         return instance;
     }
 
+    /**
+     * Configures the layout and styling for the currency (coin) display.
+     */
     private void setupCoinDisplay() {
         HBox coinBox = new HBox(10);
         coinBox.setAlignment(Pos.CENTER);
-        // Position it to match your "Coin:" background image area
+        // Position it to align with the "Coin:" graphic in the background image
         coinBox.setPadding(new Insets(25, 20, 0, 40));
 
         Label labelName = new Label();
-
         labelName.setFont(Font.font("Tahoma", 22));
         labelName.setTextFill(Color.BLACK);
 
@@ -108,6 +142,11 @@ public class ShopPane extends VBox {
         coinBox.getChildren().addAll(labelName, coinLabel);
         this.getChildren().add(coinBox);
     }
+
+    /**
+     * Updates the coin label text to reflect the player's current balance.
+     * @param amount The current number of coins to display.
+     */
     public void updateCoins(int amount) {
         if (coinLabel != null) {
             coinLabel.setText(String.valueOf(amount));
