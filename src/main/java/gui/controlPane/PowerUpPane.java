@@ -10,17 +10,49 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import logic.GameLogic;
 
+/**
+ * PowerUpPane is a UI component responsible for displaying
+ * the current power-ups owned by the player in the game.
+ *
+ * <p>This pane retrieves the player's power-up list from
+ * {@link GameLogic} and displays each power-up as an image
+ * inside a {@link TilePane}. If multiple Pomelo power-ups
+ * are collected, they will be grouped and displayed with
+ * a count indicator.</p>
+ *
+ * <p>The pane also wraps power-up icons inside {@code AnimPane}
+ * to allow animation effects.</p>
+ */
 public class PowerUpPane extends VBox {
 
+    /** Container that holds power-up icons in a grid layout */
     private TilePane powerBox;
 
+    /** Image resource for Pomelo power-up */
     private static final Image IMGPowerUpPomelo = new Image("image/powerUp/powerup_pomelo.png");
+
+    /** Image resource for Peach power-up */
     private static final Image IMGPowerUpPeach = new Image("image/powerUp/powerup_peach.png");
+
+    /** Image resource for Half score debuff */
     private static final Image IMGDebuffHalf = new Image("image/powerUp/debuff0.5.png");
+
+    /** Image resource for 1.5x score power-up */
     private static final Image IMGPowerUpOnePointFive = new Image("image/powerUp/powerup_1.5.png");
+
+    /** Image resource for Bomb protection power-up */
     private static final Image IMGBombProtection = new Image("image/powerUp/bombprotection.png");
+
+    /** Image resource for Beer protection power-up */
     private static final Image IMGBeerProtection = new Image("image/powerUp/beerprotect.png");
 
+    /**
+     * Constructs a PowerUpPane and initializes the layout
+     * for displaying power-up icons.
+     *
+     * <p>The pane uses a {@link TilePane} to arrange
+     * power-up icons in 3 columns with spacing between them.</p>
+     */
     public PowerUpPane(){
         setAlignment(Pos.CENTER);
         setPrefWidth(130);
@@ -37,6 +69,17 @@ public class PowerUpPane extends VBox {
         getChildren().add(powerBox);
     }
 
+    /**
+     * Updates the power-up display panel.
+     *
+     * <p>This method retrieves the list of power-ups from
+     * {@link GameLogic#getInstance()} and renders each
+     * corresponding image icon.</p>
+     *
+     * <p>If the player has multiple Pomelo power-ups ("t2"),
+     * they are grouped together and displayed with a
+     * numeric counter.</p>
+     */
     public void updatePowerPane(){
         double imgSize = 60;
         int pomeloCount = 0;
@@ -74,6 +117,16 @@ public class PowerUpPane extends VBox {
         }
     }
 
+    /**
+     * Handles the display of Pomelo power-ups when more than one is collected.
+     *
+     * <p>This method groups Pomelo power-ups into a single icon
+     * and overlays a number indicating how many Pomelos the
+     * player currently has.</p>
+     *
+     * @param pomeloCount number of Pomelo power-ups collected
+     * @param imgSize size used for displaying the Pomelo icon
+     */
     private void pomeloHandler(int pomeloCount,double imgSize){
         StackPane pomeloShow = new StackPane();
         pomeloShow.setAlignment(Pos.CENTER);
