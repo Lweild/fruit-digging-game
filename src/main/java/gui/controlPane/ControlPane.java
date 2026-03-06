@@ -129,12 +129,12 @@ public class ControlPane extends VBox {
                 + "-fx-font-family:'Fredoka';"
                 + "-fx-fill:black;");
         turns.setTranslateX(100);
-        turns.setTranslateY(8);
+        turns.setTranslateY(4);
 
         HBox hbox = new HBox();
 
         int scoreX = 170;
-        int scoreY = 16;
+        int scoreY = 8;
         score = new Text("0");
         score.setStyle("-fx-font-size:30px;"
                 + "-fx-font-family:'Fredoka';"
