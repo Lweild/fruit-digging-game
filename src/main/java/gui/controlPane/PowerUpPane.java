@@ -57,13 +57,12 @@ public class PowerUpPane extends VBox {
         setAlignment(Pos.CENTER);
         setPrefWidth(130);
 
-        this.setTranslateX(17);
-        this.setTranslateY(60);
+        setMinWidth(0);
         powerBox = new TilePane();
         powerBox.setPrefColumns(3);
         powerBox.setHgap(10);
         powerBox.setVgap(10);
-        powerBox.setPrefHeight(130);
+        powerBox.setPrefHeight(Region.USE_COMPUTED_SIZE);
         powerBox.setAlignment(Pos.TOP_CENTER);
 
         getChildren().add(powerBox);
@@ -110,6 +109,9 @@ public class PowerUpPane extends VBox {
             AnimPane anim = new AnimPane();
             anim.getChildren().add(pic);
             powerBox.getChildren().add(anim);
+        }
+        if (powerBox.getChildren().isEmpty() && pomeloCount == 0) {
+            powerBox.getChildren().add(new javafx.scene.control.Label("No active effects"));
         }
         if(pomeloCount>0) {
 

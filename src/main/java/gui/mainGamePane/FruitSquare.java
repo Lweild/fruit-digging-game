@@ -495,6 +495,7 @@ public class FruitSquare extends Pane {
      */
     private void successfulUseSpecialShovel(){
         GameLogic.getInstance().setUsingSpecial(false);
+        ControlPane.getInstance().refreshToolSelection();
     }
 
     public int getX() { return x; }

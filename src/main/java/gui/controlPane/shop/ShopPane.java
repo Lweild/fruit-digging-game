@@ -4,19 +4,20 @@ import base.Item;
 import gui.controlPane.shop.itemInShop.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.scene.control.Label;
 import logic.GameLogic;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * The ShopPane class represents the side panel UI where players can purchase upgrades and items.
  * <p>
  * It follows the Singleton pattern to ensure only one shop exists and can be updated globally.
- * It manages a list of {@link Item} objects and displays them within an {@link ItemPane} grid.
+ * It manages a list of {@link Item} objects and displays them as readable {@link ItemPane} cards.
  * </p>
  */
 public class ShopPane extends VBox {
@@ -24,8 +25,12 @@ public class ShopPane extends VBox {
     private static ShopPane instance;
     /** List containing all items available for purchase in the shop. */
     private ArrayList<Item> allItemList;
-    /** Grid layout for displaying item icons. */
-    private TilePane shopLayout;
+    /** Item cards indexed by name for targeted UI updates and verification. */
+    private Map<String, ItemPane> itemCards;
+    /** Vertical layout for readable shop cards. */
+    private VBox shopLayout;
+    /** Scrolls item cards while the shop balance remains visible. */
+    private ScrollPane itemScroll;
     /** UI Label that displays the player's current coin balance. */
     private Label coinLabel;
 
@@ -40,37 +45,37 @@ public class ShopPane extends VBox {
      * Resets the shop for a new game session.
      * <p>
      * This method clears existing UI elements, sets up the layout dimensions,
-     * re-initializes the item list, and populates the {@link TilePane} with new {@link ItemPane} instances.
+     * re-initializes the item list, and populates the {@link VBox} with new {@link ItemPane} instances.
      * </p>
      */
     public void newGame(){
         this.getChildren().clear();
 
         this.setAlignment(Pos.TOP_CENTER);
-        this.setMinWidth(300);
-        this.setPrefWidth(300);
-        this.setMaxWidth(300);
-        this.setPadding(new Insets(20, 0, 0, 0));
-
+        this.setMinWidth(0);
+        this.setPrefWidth(250);
+        this.setPadding(new Insets(12));
+        this.setSpacing(12);
+        this.setId("shop-panel");
+        if (!getStyleClass().contains("panel")) getStyleClass().add("panel");
         setupCoinDisplay();
         initializeAllItemList();
-
-        shopLayout = new TilePane();
-        shopLayout.setVgap(15);
-        shopLayout.setHgap(30);
-        shopLayout.setPrefTileWidth(50);
-        shopLayout.setPrefTileHeight(60);
-        shopLayout.setPrefWidth(250);
-        shopLayout.setMaxWidth(250);
-        shopLayout.setAlignment(Pos.CENTER);
-
-        // Adjust margin to align with the background UI graphics
-        VBox.setMargin(shopLayout, new Insets(175, 0, 0, 10));
+        shopLayout = new VBox(10);
+        shopLayout.setFillWidth(true);
+        itemCards = new HashMap<>();
 
         for(Item item : allItemList){
-            shopLayout.getChildren().add(new ItemPane(item));
+            ItemPane card = new ItemPane(item);
+            itemCards.put(item.getName(), card);
+            shopLayout.getChildren().add(card);
         }
-        this.getChildren().add(shopLayout);
+        itemScroll = new ScrollPane(shopLayout);
+        itemScroll.setId("shop-items-scroll");
+        itemScroll.setFitToWidth(true);
+        itemScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        itemScroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        VBox.setVgrow(itemScroll, Priority.ALWAYS);
+        this.getChildren().add(itemScroll);
         updateCoins(GameLogic.getInstance().getCoins());
     }
 
@@ -126,21 +131,19 @@ public class ShopPane extends VBox {
      * Configures the layout and styling for the currency (coin) display.
      */
     private void setupCoinDisplay() {
-        HBox coinBox = new HBox(10);
-        coinBox.setAlignment(Pos.CENTER);
-        // Position it to align with the "Coin:" graphic in the background image
-        coinBox.setPadding(new Insets(25, 20, 0, 40));
-
-        Label labelName = new Label();
-        labelName.setFont(Font.font("Tahoma", 22));
-        labelName.setTextFill(Color.BLACK);
-
-        coinLabel = new Label("0");
-        coinLabel.setFont(Font.font("Tahoma", 22));
-        coinLabel.setTextFill(Color.BLACK);
-
-        coinBox.getChildren().addAll(labelName, coinLabel);
-        this.getChildren().add(coinBox);
+        Label heading = new Label("Supply shop");
+        heading.getStyleClass().add("section-heading");
+        coinLabel = new Label();
+        coinLabel.setId("coin-value");
+        coinLabel.getStyleClass().add("coin-balance");
+        Label help = new Label("Finish targeting a special ability before buying another item. Hover a buy button for price progression.");
+        help.setWrapText(true);
+        help.setMinHeight(Region.USE_PREF_SIZE);
+        help.getStyleClass().add("shop-help");
+        VBox header = new VBox(6, heading, coinLabel, help);
+        header.setId("shop-header");
+        header.getStyleClass().add("shop-header");
+        this.getChildren().add(header);
     }
 
     /**
@@ -149,7 +152,12 @@ public class ShopPane extends VBox {
      */
     public void updateCoins(int amount) {
         if (coinLabel != null) {
-            coinLabel.setText(String.valueOf(amount));
+            coinLabel.setText("Coins: " + amount);
         }
+    }
+
+    /** Returns an item card by its display name. */
+    public ItemPane getItemCard(String name) {
+        return itemCards.get(name);
     }
 }
