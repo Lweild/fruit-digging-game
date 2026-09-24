@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import logic.GameLogic;
+import logic.DifficultyMode;
 import logic.SoundLogic;
 
 /**
@@ -62,12 +63,20 @@ public class Main extends Application {
      * @param primaryStage The primary stage where the game scene will be set.
      */
     public static void mainScreen(Stage primaryStage) {
+        mainScreen(primaryStage, DifficultyMode.NORMAL);
+    }
+
+    /** Starts a new game with the selected difficulty rules. */
+    public static void mainScreen(Stage primaryStage, DifficultyMode difficultyMode) {
+        GameLogic logic = GameLogic.getInstance();
+        logic.setDifficultyMode(difficultyMode);
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
+        // Connect the new board before resetting its contents and UI.
+        logic.setUiPane(fruitSquarePane);
+        logic.newGame();
         ControlPane controlPane = ControlPane.getInstance();
         ShopPane shopPane = ShopPane.getInstance();
-
-        // Connect logic to UI
-        GameLogic.getInstance().setUiPane(fruitSquarePane);
+        controlPane.reset();
 
         gui.GamePane root = new gui.GamePane(fruitSquarePane, shopPane, controlPane);
         controlPane.refreshToolSelection();

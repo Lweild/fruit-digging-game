@@ -6,7 +6,6 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import main.Main;
 
 /**
  * The TitleScreen class represents the main menu of the game.
@@ -52,11 +51,13 @@ public class TitleScreen {
         }
 
         Button startBtn = createInvisibleButton(175, 45);
+        startBtn.setId("start-game-button");
+        startBtn.setAccessibleText("Start game and choose difficulty");
         startBtn.setLayoutX(20);
         startBtn.setLayoutY(20);
         startBtn.setOnAction(e -> {
             System.out.println("Switching to Game Scene...");
-            Main.mainScreen(stage);
+            stage.setScene(new DifficultyScreen(stage).getScene());
         });
 
         Button tutorialBtn = createInvisibleButton(175, 45);

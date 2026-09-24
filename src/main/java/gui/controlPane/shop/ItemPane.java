@@ -85,6 +85,8 @@ public class ItemPane extends VBox {
     }
 
     private static String pricePolicy(Item item) {
+        if (!GameLogic.getInstance().getDifficultyMode().isPriceInflationEnabled())
+            return "Prices stay fixed in Easy mode.";
         if (item instanceof LinearInflationItem linear)
             return "Price increases by " + linear.getInflationRate() + " coins after each purchase.";
         if (item instanceof MultiplyInflationItem multiply)
@@ -100,7 +102,9 @@ public class ItemPane extends VBox {
         }
         int paid = item.getPrice();
         if (item.purchase()) {
-            if (item instanceof Inflationable inflation) updateItemPrice(inflation.addPrice());
+            if (logic.getDifficultyMode().isPriceInflationEnabled()
+                    && item instanceof Inflationable inflation) inflation.addPrice();
+            updateItemPrice(item.getPrice());
             ControlPane.getInstance().addLogMessage("Purchased " + item.getName() + " for " + paid + " coins.");
             ControlPane.getInstance().refreshToolSelection();
             feedback("purchase-success");

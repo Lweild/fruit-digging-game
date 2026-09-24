@@ -141,7 +141,10 @@ public class ShopPane extends VBox {
         coinLabel = new Label();
         coinLabel.setId("coin-value");
         coinLabel.getStyleClass().add("coin-balance");
-        Label help = new Label("Hover an item for details and price. Click it to purchase.");
+        String pricing = GameLogic.getInstance().getDifficultyMode().isPriceInflationEnabled()
+                ? "Normal: some prices rise."
+                : "Easy: fixed prices.";
+        Label help = new Label(pricing + " Hover for details.");
         help.setWrapText(true);
         help.setMinHeight(Region.USE_PREF_SIZE);
         help.getStyleClass().add("shop-help");

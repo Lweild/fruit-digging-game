@@ -56,3 +56,6 @@
 .volume-value { -fx-font-size: 11px; -fx-text-fill: #f3d68f; }
 .slider .track { -fx-background-color: #0f241b; -fx-background-radius: 4; -fx-pref-height: 6; }
 .slider .thumb { -fx-background-color: #efd28b; -fx-background-radius: 10; -fx-pref-width: 15; -fx-pref-height: 15; }
+.difficulty-card { -fx-background-color: #284b3b; -fx-background-radius: 16; -fx-border-color: #729469; -fx-border-radius: 16; }
+.difficulty-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f6d887; }
+.difficulty-card .label { -fx-text-fill: #e8efdc; }

@@ -8,6 +8,8 @@ import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
+import logic.DifficultyMode;
+import logic.GameLogic;
 
 /** Responsive gameplay layout. Compact windows stack the board above the panels. */
 public class GamePane extends BorderPane {
@@ -37,7 +39,11 @@ public class GamePane extends BorderPane {
         feedback.setId("compact-feedback");
         compactStatus.getChildren().addAll(toolHint, feedback);
         compactStatus.getStyleClass().add("tool-status");
-        Label subtitle = new Label("Explore the orchard. Unearth something extraordinary.");
+        DifficultyMode mode = GameLogic.getInstance().getDifficultyMode();
+        String shopRule = mode.isPriceInflationEnabled()
+                ? "Some shop prices rise."
+                : "Fixed shop prices.";
+        Label subtitle = new Label(mode.getDisplayName() + " mode · " + shopRule);
         subtitle.getStyleClass().add("game-subtitle");
         subtitle.setWrapText(true);
         VBox header = new VBox(4, title, subtitle, compactStatus);

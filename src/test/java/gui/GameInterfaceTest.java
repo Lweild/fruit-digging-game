@@ -17,6 +17,8 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import logic.DifficultyMode;
 import logic.GameLogic;
 import logic.ShovelMode;
 import logic.SoundLogic;
@@ -46,7 +48,12 @@ public class GameInterfaceTest {
     }
 
     private static GamePane freshGame() {
+        return freshGame(DifficultyMode.NORMAL);
+    }
+
+    private static GamePane freshGame(DifficultyMode difficultyMode) {
         GameLogic logic = GameLogic.getInstance();
+        logic.setDifficultyMode(difficultyMode);
         FruitSquarePane board = new FruitSquarePane();
         logic.setUiPane(board);
         logic.newGame();
@@ -333,6 +340,90 @@ public class GameInterfaceTest {
             assertNotNull(boardRef.get().getSquare(1, 1).lookup(".dig-animation"));
             logic.newGame();
             assertTrue(boardRef.get().lookupAll(".dig-animation").isEmpty(), "Reset must remove active effects");
+        });
+    }
+
+    @Test void titleScreenLetsPlayersChooseAndChangeDifficulty() throws Exception {
+        onFx(() -> {
+            Stage stage = new Stage();
+            try {
+                stage.setScene(new TitleScreen(stage).getScene());
+                ((Button) stage.getScene().lookup("#start-game-button")).fire();
+                assertNotNull(stage.getScene().lookup("#mode-easy"));
+                ((Button) stage.getScene().lookup("#mode-easy")).fire();
+                assertEquals(DifficultyMode.EASY, GameLogic.getInstance().getDifficultyMode());
+                assertInstanceOf(GamePane.class, stage.getScene().getRoot());
+
+                stage.setScene(new TitleScreen(stage).getScene());
+                ((Button) stage.getScene().lookup("#start-game-button")).fire();
+                ((Button) stage.getScene().lookup("#mode-normal")).fire();
+                assertEquals(DifficultyMode.NORMAL, GameLogic.getInstance().getDifficultyMode());
+                assertInstanceOf(GamePane.class, stage.getScene().getRoot());
+            } finally {
+                stage.close();
+            }
+        });
+    }
+
+    @Test void easyModeKeepsLinearAndMultiplicativeShopPricesFixed() throws Exception {
+        onFx(() -> {
+            GamePane root = freshGame(DifficultyMode.EASY);
+            scene(root, 1440, 900);
+            GameLogic logic = GameLogic.getInstance();
+            logic.setCoins(50);
+
+            var protectionCard = ShopPane.getInstance().getItemCard("Beer Protection");
+            Button protection = (Button) protectionCard.lookup(".shop-item-button");
+            protection.fire();
+            assertEquals(47, logic.getCoins());
+            assertTrue(protection.getTooltip().getText().contains("Prices stay fixed in Easy mode"));
+            logic.setBeerProtection(false);
+            protection.fire();
+            assertEquals(44, logic.getCoins());
+            assertTrue(protection.getText().contains("3 coins"));
+
+            Button reset = (Button) ShopPane.getInstance().getItemCard("Reset Board")
+                    .lookup(".shop-item-button");
+            reset.fire();
+            reset.fire();
+            assertEquals(24, logic.getCoins());
+            assertTrue(reset.getText().contains("10 coins"));
+
+            Button reveal = (Button) ShopPane.getInstance().getItemCard("Reveal Tile")
+                    .lookup(".shop-item-button");
+            reveal.fire();
+            logic.getUiPane().getSquare(0, 0).onClickTest();
+            reveal.fire();
+            assertTrue(reveal.getText().contains("Use free"));
+
+            logic.newGame();
+            ControlPane.getInstance().reset();
+            assertEquals(DifficultyMode.EASY, logic.getDifficultyMode());
+            assertTrue(((Button) ShopPane.getInstance().getItemCard("Reset Board")
+                    .lookup(".shop-item-button")).getText().contains("10 coins"));
+        });
+    }
+
+    @Test void normalModeRetainsShopInflation() throws Exception {
+        onFx(() -> {
+            GamePane root = freshGame();
+            scene(root, 1440, 900);
+            GameLogic logic = GameLogic.getInstance();
+            logic.setCoins(50);
+
+            Button protection = (Button) ShopPane.getInstance().getItemCard("Beer Protection")
+                    .lookup(".shop-item-button");
+            protection.fire();
+            assertTrue(protection.getText().contains("4 coins"));
+            logic.setBeerProtection(false);
+            protection.fire();
+            assertEquals(43, logic.getCoins());
+            assertTrue(protection.getText().contains("5 coins"));
+
+            Button reset = (Button) ShopPane.getInstance().getItemCard("Reset Board")
+                    .lookup(".shop-item-button");
+            reset.fire();
+            assertTrue(reset.getText().contains("20 coins"));
         });
     }
 }

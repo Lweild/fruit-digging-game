@@ -9,6 +9,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.Random;
 
 /**
@@ -33,6 +34,8 @@ public class GameLogic {
     private int points = 0;
     private int coins = 0;
     private int turns = 0;
+    /** The selected rules persist when the player restarts a run. */
+    private DifficultyMode difficultyMode = DifficultyMode.NORMAL;
     /** Counter for Pomelo (T2) stack multiplier. */
     private int T2 = 0;
     /** Flag for Peach (T6) special scoring logic. */
@@ -412,6 +415,10 @@ public class GameLogic {
     public void setUiPane(FruitSquarePane uiPane) { this.uiPane = uiPane; }
     public int getTurns() { return turns; }
     public void setTurns(int turns) { this.turns = Math.max(0,turns); }
+    public DifficultyMode getDifficultyMode() { return difficultyMode; }
+    public void setDifficultyMode(DifficultyMode difficultyMode) {
+        this.difficultyMode = Objects.requireNonNull(difficultyMode);
+    }
     public FruitSquarePane getUiPane() { return uiPane; }
     public ArrayList<String> getPowerUpList() { return powerUpList; }
     public void setPowerUpList(ArrayList<String> powerUpList) { this.powerUpList = powerUpList; }
