@@ -10,10 +10,16 @@ import javafx.geometry.Bounds;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollBar;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import logic.GameLogic;
 import logic.ShovelMode;
+import logic.SoundLogic;
 import logic.SquareState;
 import logic.SquareMark;
 import org.junit.jupiter.api.BeforeAll;
@@ -223,6 +229,110 @@ public class GameInterfaceTest {
             double topAfterScroll = balance.localToScene(balance.getLayoutBounds()).getMinY();
             assertEquals(topBeforeScroll, topAfterScroll, 0.1);
             assertTrue(((Label) root.lookup("#shop-header").lookup("#coin-value")).getText().startsWith("Coins: "));
+        });
+    }
+
+    @Test void shopUsesCompactHoverTilesWithoutDesktopScrolling() throws Exception {
+        onFx(() -> {
+            GamePane root = freshGame();
+            scene(root, 1440, 900);
+            TilePane grid = (TilePane) root.lookup("#shop-items-grid");
+            assertEquals(2, grid.getPrefColumns());
+            assertEquals(13, grid.getChildren().size());
+
+            var card = ShopPane.getInstance().getItemCard("Reset Board");
+            Button button = (Button) card.lookup(".shop-item-button");
+            assertEquals(ContentDisplay.GRAPHIC_ONLY, button.getContentDisplay());
+            assertInstanceOf(VBox.class, button.getGraphic());
+            VBox face = (VBox) button.getGraphic();
+            assertInstanceOf(ImageView.class, face.getChildren().getFirst());
+            assertEquals("Reset Board", ((Label) face.getChildren().get(1)).getText());
+            assertEquals("10 coins", ((Label) face.getChildren().getLast()).getText());
+            assertTrue(button.getTooltip().getText().contains("Replace the board"));
+            assertTrue(button.getTooltip().getText().contains("Buy · 10 coins"));
+            assertTrue(button.getTooltip().getText().contains("multiplied by 2.0"));
+
+            ScrollPane items = (ScrollPane) root.lookup("#shop-items-scroll");
+            boolean verticalBarVisible = items.lookupAll(".scroll-bar").stream()
+                    .filter(ScrollBar.class::isInstance)
+                    .map(ScrollBar.class::cast)
+                    .anyMatch(bar -> bar.getOrientation() == javafx.geometry.Orientation.VERTICAL && bar.isVisible());
+            assertFalse(verticalBarVisible, "The normal desktop shop should show all item tiles without scrolling");
+        });
+    }
+
+    @Test void shopPricesAndAudioSlidersUpdateImmediately() throws Exception {
+        onFx(() -> {
+            GamePane root = freshGame();
+            scene(root, 1440, 900);
+
+            var revealCard = ShopPane.getInstance().getItemCard("Reveal Tile");
+            Button reveal = (Button) revealCard.lookup(".shop-item-button");
+            VBox face = (VBox) reveal.getGraphic();
+            Label visiblePrice = (Label) face.getChildren().getLast();
+            assertEquals("FREE", visiblePrice.getText());
+            reveal.fire();
+            assertEquals("5 coins", visiblePrice.getText());
+            assertTrue(reveal.getTooltip().getText().contains("Buy · 5 coins"));
+
+            SoundLogic sound = SoundLogic.getInstance();
+            double originalMusic = sound.getMusicVolume();
+            double originalEffects = sound.getSfxVolume();
+            Slider music = (Slider) root.lookup("#music-volume-slider");
+            Slider effects = (Slider) root.lookup("#effects-volume-slider");
+            assertNotNull(music);
+            assertNotNull(effects);
+            music.setValue(25);
+            effects.setValue(0);
+            assertEquals(0.25, sound.getMusicVolume(), 0.001);
+            assertEquals(0, sound.getSfxVolume(), 0.001);
+            assertTrue(sound.isMuteSfx());
+            effects.setValue(70);
+            assertEquals(0.70, sound.getSfxVolume(), 0.001);
+            assertFalse(sound.isMuteSfx());
+            music.setValue(originalMusic * 100);
+            effects.setValue(originalEffects * 100);
+        });
+    }
+
+    @Test void digEffectsPreserveScoringAndClearOnCompletionAndReset() throws Exception {
+        var boardRef = new java.util.concurrent.atomic.AtomicReference<FruitSquarePane>();
+        onFx(() -> {
+            GamePane root = freshGame();
+            scene(root, 1440, 900);
+            GameLogic logic = GameLogic.getInstance();
+            FruitSquarePane board = logic.getUiPane();
+            boardRef.set(board);
+            logic.setGrid(new model.Plum(0, 0), 0, 0);
+            logic.setSquareMarks(SquareMark.PLUM, 0, 0);
+            logic.setSquareStates(SquareState.CONCEALED, 0, 0);
+            int before = logic.getPoints();
+            var tile = board.getSquare(0, 0);
+            tile.onClickTest();
+            int gained = logic.getPoints() - before;
+            assertTrue(gained > 0);
+            assertEquals(14, logic.getTurns());
+            var effect = tile.lookup(".dig-animation");
+            assertNotNull(effect);
+            assertTrue(effect.isMouseTransparent());
+            assertFalse(effect.isManaged());
+            assertEquals("+" + gained, ((javafx.scene.text.Text) effect.lookup(".dig-score")).getText());
+            tile.onClickTest();
+            assertEquals(14, logic.getTurns(), "Repeated clicks must not dig a secured tile twice");
+            assertEquals(before + gained, logic.getPoints());
+        });
+        // Wait off the FX thread so real animation pulses can finish.
+        Thread.sleep(1300);
+        onFx(() -> {
+            assertNull(boardRef.get().getSquare(0, 0).lookup(".dig-animation"));
+            GameLogic logic = GameLogic.getInstance();
+            logic.setGrid(new model.Plum(1, 1), 1, 1);
+            logic.setSquareMarks(SquareMark.PLUM, 1, 1);
+            logic.setSquareStates(SquareState.CONCEALED, 1, 1);
+            boardRef.get().getSquare(1, 1).onClickTest();
+            assertNotNull(boardRef.get().getSquare(1, 1).lookup(".dig-animation"));
+            logic.newGame();
+            assertTrue(boardRef.get().lookupAll(".dig-animation").isEmpty(), "Reset must remove active effects");
         });
     }
 }

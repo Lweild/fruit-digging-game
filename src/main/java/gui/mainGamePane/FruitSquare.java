@@ -46,6 +46,7 @@ public class FruitSquare extends Pane {
 
     /** ImageView used for displaying draft hints. */
     private ImageView draftView;
+    private DigAnimation digAnimation;
 
     /** Image resources used for rendering game objects. */
     private static final Image IMGBomb = new Image("image/object/other/bomb.png");
@@ -76,12 +77,16 @@ public class FruitSquare extends Pane {
         setPrefWidth(100);
         initializeCellColor();
         setOnMouseClicked(e -> onClickHandler());
+        sceneProperty().addListener((observable, previous, current) -> {
+            if (current == null) stopDigAnimation();
+        });
     }
 
     /**
      * Initializes the square's background and resets its visual state.
      */
     public void initializeCellColor(){
+        stopDigAnimation();
         this.getChildren().clear();
         BackgroundFill bgFill = new BackgroundFill(baseColor, CornerRadii.EMPTY, Insets.EMPTY);
         this.setBackground(new Background(bgFill));
@@ -130,12 +135,28 @@ public class FruitSquare extends Pane {
             draw(correctMark, Color.AQUA);
 
             turnHandler(scoreGained);
+            playDigAnimation(shovelMode, scoreGained);
         }
 
         if(GameLogic.getInstance().checkGameEnd()){
             GameLogic.getInstance().setGameEnd(true);
             Stage mainStage = (Stage) ControlPane.getInstance().getScene().getWindow();
             EndScreen.display(mainStage);
+        }
+    }
+
+    private void playDigAnimation(ShovelMode mode, int points) {
+        stopDigAnimation();
+        digAnimation = new DigAnimation(mode, points);
+        getChildren().add(digAnimation);
+        digAnimation.play(this::stopDigAnimation);
+    }
+
+    private void stopDigAnimation() {
+        if (digAnimation != null) {
+            digAnimation.stop();
+            getChildren().remove(digAnimation);
+            digAnimation = null;
         }
     }
 

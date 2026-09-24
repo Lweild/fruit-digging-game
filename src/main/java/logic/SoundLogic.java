@@ -16,6 +16,8 @@ import java.util.HashMap;
  * </p>
  */
 public class SoundLogic {
+    private static final double BGM_MAX_OUTPUT = 0.1675;
+    private static final double SFX_MAX_OUTPUT = 0.334;
     /** The single instance of SoundLogic. */
     private static SoundLogic instance;
 
@@ -27,6 +29,10 @@ public class SoundLogic {
 
     /** Flag to track if sound effects are muted. */
     private boolean muteSfx;
+
+    /** User-facing volume levels in the range 0.0 to 1.0. */
+    private double musicVolume = 0.4;
+    private double sfxVolume = 0.5;
 
     /** * A cache for {@link AudioClip} objects to avoid reloading the same sound files
      * from disk multiple times.
@@ -63,7 +69,7 @@ public class SoundLogic {
                 Media media = new Media(path.toString());
                 bgm = new MediaPlayer(media);
                 bgm.setCycleCount(MediaPlayer.INDEFINITE);
-                bgm.setVolume(0.067);
+                bgm.setVolume(musicVolume * BGM_MAX_OUTPUT);
                 bgm.play();
                 bgm.setMute(muteMusic);
             }
@@ -87,7 +93,7 @@ public class SoundLogic {
                 URL path = getClass().getClassLoader().getResource("sound/" + filename);
                 if (path != null) {
                     AudioClip sfx = new AudioClip(path.toString());
-                    sfx.setVolume(0.167);
+                    sfx.setVolume(sfxVolume * SFX_MAX_OUTPUT);
                     soundCache.put(filename, sfx);
                 }
             }
@@ -106,6 +112,7 @@ public class SoundLogic {
     public boolean toggleMuteMusic(){
         muteMusic = !muteMusic;
         if(bgm != null){
+            bgm.setVolume(musicVolume * BGM_MAX_OUTPUT);
             bgm.setMute(muteMusic);
         }
         return muteMusic;
@@ -117,6 +124,8 @@ public class SoundLogic {
      */
     public boolean toggleMuteSfx(){
         muteSfx = !muteSfx;
+        double output = (muteSfx ? 0 : sfxVolume) * SFX_MAX_OUTPUT;
+        soundCache.values().forEach(clip -> clip.setVolume(output));
         return muteSfx;
     }
 
@@ -126,5 +135,39 @@ public class SoundLogic {
      */
     public boolean isMuteMusic() {
         return muteMusic;
+    }
+
+    public boolean isMuteSfx() {
+        return muteSfx;
+    }
+
+    public double getMusicVolume() {
+        return muteMusic ? 0 : musicVolume;
+    }
+
+    public void setMusicVolume(double volume) {
+        double requested = clampVolume(volume);
+        muteMusic = requested == 0;
+        if (!muteMusic) musicVolume = requested;
+        if (bgm != null) {
+            bgm.setVolume((muteMusic ? 0 : musicVolume) * BGM_MAX_OUTPUT);
+            bgm.setMute(muteMusic);
+        }
+    }
+
+    public double getSfxVolume() {
+        return muteSfx ? 0 : sfxVolume;
+    }
+
+    public void setSfxVolume(double volume) {
+        double requested = clampVolume(volume);
+        muteSfx = requested == 0;
+        if (!muteSfx) sfxVolume = requested;
+        double output = (muteSfx ? 0 : sfxVolume) * SFX_MAX_OUTPUT;
+        soundCache.values().forEach(clip -> clip.setVolume(output));
+    }
+
+    private static double clampVolume(double volume) {
+        return Math.max(0, Math.min(1, volume));
     }
 }

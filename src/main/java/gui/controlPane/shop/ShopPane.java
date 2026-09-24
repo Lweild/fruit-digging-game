@@ -27,8 +27,8 @@ public class ShopPane extends VBox {
     private ArrayList<Item> allItemList;
     /** Item cards indexed by name for targeted UI updates and verification. */
     private Map<String, ItemPane> itemCards;
-    /** Vertical layout for readable shop cards. */
-    private VBox shopLayout;
+    /** Compact two-column layout for shop tiles. */
+    private TilePane shopLayout;
     /** Scrolls item cards while the shop balance remains visible. */
     private ScrollPane itemScroll;
     /** UI Label that displays the player's current coin balance. */
@@ -45,7 +45,7 @@ public class ShopPane extends VBox {
      * Resets the shop for a new game session.
      * <p>
      * This method clears existing UI elements, sets up the layout dimensions,
-     * re-initializes the item list, and populates the {@link VBox} with new {@link ItemPane} instances.
+     * re-initializes the item list, and populates a compact grid with new {@link ItemPane} instances.
      * </p>
      */
     public void newGame(){
@@ -60,8 +60,13 @@ public class ShopPane extends VBox {
         if (!getStyleClass().contains("panel")) getStyleClass().add("panel");
         setupCoinDisplay();
         initializeAllItemList();
-        shopLayout = new VBox(10);
-        shopLayout.setFillWidth(true);
+        shopLayout = new TilePane(6, 6);
+        shopLayout.setId("shop-items-grid");
+        shopLayout.setPrefColumns(2);
+        shopLayout.setPrefTileWidth(100);
+        shopLayout.setPrefTileHeight(88);
+        shopLayout.setAlignment(Pos.TOP_CENTER);
+        shopLayout.setTileAlignment(Pos.CENTER);
         itemCards = new HashMap<>();
 
         for(Item item : allItemList){
@@ -136,7 +141,7 @@ public class ShopPane extends VBox {
         coinLabel = new Label();
         coinLabel.setId("coin-value");
         coinLabel.getStyleClass().add("coin-balance");
-        Label help = new Label("Finish targeting a special ability before buying another item. Hover a buy button for price progression.");
+        Label help = new Label("Hover an item for details and price. Click it to purchase.");
         help.setWrapText(true);
         help.setMinHeight(Region.USE_PREF_SIZE);
         help.getStyleClass().add("shop-help");

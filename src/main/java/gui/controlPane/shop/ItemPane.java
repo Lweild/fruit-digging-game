@@ -8,47 +8,61 @@ import gui.controlPane.ControlPane;
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import logic.GameLogic;
 import logic.SoundLogic;
 
-/** Readable shop card. The existing Item remains responsible for purchase rules. */
+/** Compact shop tile. Details and pricing are shown on hover. */
 public class ItemPane extends VBox {
     private final Button buy = new Button();
+    private final Label priceLabel = new Label();
     private final Item item;
+    private final Tooltip tooltip = new Tooltip();
+    private final String description;
 
     public ItemPane(Item item) {
         this.item = item;
+        this.description = descriptionFor(item);
         setId("item-" + item.getName().toLowerCase().replaceAll("[^a-z0-9]+", "-"));
         getStyleClass().add("shop-card");
-        setSpacing(7);
         setMinWidth(0);
         setMaxWidth(Double.MAX_VALUE);
         ImageView image = new ImageView(item.getImg());
-        image.setFitWidth(36);
-        image.setFitHeight(36);
+        image.setFitWidth(26);
+        image.setFitHeight(26);
         image.setPreserveRatio(true);
         Label name = new Label(item.getName());
         name.setWrapText(true);
-        name.getStyleClass().add("section-heading");
-        HBox title = new HBox(8, image, name);
-        title.setAlignment(Pos.CENTER_LEFT);
-        Label description = new Label(descriptionFor(item));
-        description.setWrapText(true);
-        description.setMinHeight(Region.USE_PREF_SIZE);
-        description.setMaxWidth(Double.MAX_VALUE);
+        name.setAlignment(Pos.CENTER);
+        name.setTextAlignment(TextAlignment.CENTER);
+        name.setPrefWidth(88);
+        name.setMaxWidth(88);
+        name.setMinHeight(Region.USE_PREF_SIZE);
+        name.getStyleClass().add("shop-item-name");
+        priceLabel.getStyleClass().add("shop-item-price");
+        VBox face = new VBox(2, image, name, priceLabel);
+        face.setAlignment(Pos.CENTER);
+        face.setMouseTransparent(true);
+        buy.setGraphic(face);
+        buy.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+        buy.getStyleClass().add("shop-item-button");
+        buy.setPrefSize(100, 84);
+        buy.setMinSize(0, 84);
         buy.setMaxWidth(Double.MAX_VALUE);
         buy.setOnAction(e -> purchase());
-        updateItemPrice(item.getPrice());
-        Tooltip tooltip = new Tooltip(description.getText() + "\n" + pricePolicy(item));
         tooltip.setWrapText(true);
-        tooltip.setMaxWidth(300);
+        tooltip.setMaxWidth(320);
+        tooltip.setShowDelay(Duration.millis(180));
+        tooltip.setShowDuration(Duration.seconds(12));
         buy.setTooltip(tooltip);
-        getChildren().addAll(title, description, buy);
+        updateItemPrice(item.getPrice());
+        getChildren().add(buy);
     }
 
     public static String descriptionFor(Item item) {
@@ -120,7 +134,10 @@ public class ItemPane extends VBox {
     }
 
     public void updateItemPrice(int price) {
-        buy.setText(price == 0 ? "Use free" : "Buy · " + price + " coins");
-        buy.setAccessibleText(item.getName() + ", " + price + " coins");
+        String priceText = price == 0 ? "Use free" : "Buy · " + price + " coins";
+        priceLabel.setText(price == 0 ? "FREE" : price + " coins");
+        buy.setText(priceText);
+        buy.setAccessibleText(item.getName() + ", " + priceText + ". Click to purchase.");
+        tooltip.setText(item.getName() + "\n" + description + "\n\n" + priceText + "\n" + pricePolicy(item));
     }
 }

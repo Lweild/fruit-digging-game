@@ -5,6 +5,7 @@ import gui.controlPane.shop.ShopPane;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import logic.GameLogic;
@@ -12,6 +13,7 @@ import logic.ShovelMode;
 import logic.SoundLogic;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.function.DoubleConsumer;
 
 /** Statistics, active tool instructions and a bounded visible activity log. */
 public class ControlPane extends VBox {
@@ -63,7 +65,7 @@ public class ControlPane extends VBox {
         gameLog.setMinHeight(Region.USE_PREF_SIZE);
         getChildren().addAll(heading("Your expedition"), stats, tools, toolStatus,
                 heading("Active effects"), powerUpPane, heading("Recent activity"), gameLog,
-                createButtons());
+                createControls());
         updateScore();
         updateTurn();
         updateLastPoints(0);
@@ -78,7 +80,7 @@ public class ControlPane extends VBox {
         return label;
     }
 
-    private TilePane createButtons() {
+    private VBox createControls() {
         Button restart = new Button("New game");
         restart.getStyleClass().add("primary-button");
         restart.setOnAction(e -> { GameLogic.getInstance().newGame(); reset(); });
@@ -90,14 +92,38 @@ public class ControlPane extends VBox {
             reset();
             SoundLogic.getInstance().playBGM("TitleScreen.mp3");
         });
-        Button music = new Button(SoundLogic.getInstance().isMuteMusic() ? "Unmute music" : "Mute music");
-        music.setOnAction(e -> music.setText(SoundLogic.getInstance().toggleMuteMusic() ? "Unmute music" : "Mute music"));
-        Button sfx = new Button("Mute effects");
-        sfx.setOnAction(e -> sfx.setText(SoundLogic.getInstance().toggleMuteSfx() ? "Unmute effects" : "Mute effects"));
-        TilePane buttons = new TilePane(6, 6, restart, menu, music, sfx);
+        TilePane buttons = new TilePane(6, 6, restart, menu);
         buttons.setPrefColumns(2);
         for (var node : buttons.getChildren()) ((Button) node).setMaxWidth(Double.MAX_VALUE);
-        return buttons;
+        SoundLogic sound = SoundLogic.getInstance();
+        VBox audio = new VBox(7,
+                volumeControl("Music", "music-volume-slider", sound.getMusicVolume(), sound::setMusicVolume),
+                volumeControl("Effects", "effects-volume-slider", sound.getSfxVolume(), sound::setSfxVolume));
+        audio.getStyleClass().add("audio-controls");
+        return new VBox(10, buttons, audio);
+    }
+
+    private HBox volumeControl(String name, String id, double initialVolume, DoubleConsumer setter) {
+        Label title = new Label(name);
+        title.getStyleClass().add("volume-title");
+        Slider slider = new Slider(0, 100, initialVolume * 100);
+        slider.setId(id);
+        slider.setBlockIncrement(10);
+        slider.setMaxWidth(Double.MAX_VALUE);
+        Label value = new Label();
+        value.getStyleClass().add("volume-value");
+        value.setMinWidth(36);
+        value.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
+        value.setText(Math.round(slider.getValue()) + "%");
+        slider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            setter.accept(newValue.doubleValue() / 100.0);
+            value.setText(Math.round(newValue.doubleValue()) + "%");
+        });
+        HBox row = new HBox(8, title, slider, value);
+        row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        row.getStyleClass().add("volume-row");
+        HBox.setHgrow(slider, Priority.ALWAYS);
+        return row;
     }
 
     public void reset() {
