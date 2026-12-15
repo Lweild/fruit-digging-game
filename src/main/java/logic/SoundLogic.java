@@ -16,6 +16,8 @@ import java.util.HashMap;
  * </p>
  */
 public class SoundLogic {
+    /** Disables device audio during automated tests without changing volume settings. */
+    public static final String DISABLE_AUDIO_PROPERTY = "fruitdigging.audio.disabled";
     private static final double BGM_MAX_OUTPUT = 0.1675;
     private static final double SFX_MAX_OUTPUT = 0.334;
     /** The single instance of SoundLogic. */
@@ -62,6 +64,7 @@ public class SoundLogic {
      * @param filename The name of the audio file (e.g., "title.mp3").
      */
     public void playBGM(String filename){
+        if (Boolean.getBoolean(DISABLE_AUDIO_PROPERTY)) return;
         try{
             if(bgm != null) bgm.stop();
             URL path = getClass().getClassLoader().getResource("sound/"+ filename);
@@ -87,7 +90,7 @@ public class SoundLogic {
      * @param filename The name of the sound effect file (e.g., "dig.wav").
      */
     public void playSFX(String filename){
-        if(muteSfx) return;
+        if(muteSfx || Boolean.getBoolean(DISABLE_AUDIO_PROPERTY)) return;
         try{
             if(!soundCache.containsKey(filename)) {
                 URL path = getClass().getClassLoader().getResource("sound/" + filename);

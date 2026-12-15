@@ -44,6 +44,9 @@ run {
 test {
     useJUnitPlatform()
 
+    // Tests exercise game actions rapidly; keep the real game audio unchanged.
+    systemProperty 'fruitdigging.audio.disabled', 'true'
+
     // TestFX configuration for JavaFX 24
     systemProperty 'testfx.robot', 'glass'
     systemProperty 'testfx.setup.timeout', '60000'

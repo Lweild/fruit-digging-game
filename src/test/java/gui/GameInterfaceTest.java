@@ -37,6 +37,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** UI integration checks use the real shop, board and controls on the FX thread. */
 public class GameInterfaceTest {
     @BeforeAll static void startToolkit() {
+        System.setProperty(SoundLogic.DISABLE_AUDIO_PROPERTY, "true");
         try { Platform.startup(() -> Platform.setImplicitExit(false)); }
         catch (IllegalStateException alreadyStarted) { /* Shared with existing tests. */ }
     }

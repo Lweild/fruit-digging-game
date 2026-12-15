@@ -4,6 +4,7 @@ import gui.mainGamePane.FruitSquarePane;
 import javafx.application.Platform;
 import logic.DifficultyMode;
 import logic.GameLogic;
+import logic.SoundLogic;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -14,6 +15,7 @@ public class BaseTest {
 
     @BeforeAll
     public static void setupOnce(){
+        System.setProperty(SoundLogic.DISABLE_AUDIO_PROPERTY, "true");
         try{
             Platform.startup(() -> {});
         }
