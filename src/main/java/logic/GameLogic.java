@@ -33,6 +33,8 @@ public class GameLogic {
 
     private int points = 0;
     private int coins = 0;
+    /** Unpaid score toward the next coin in Hard mode. */
+    private int coinPointRemainder = 0;
     private int turns = 0;
     /** The selected rules persist when the player restarts a run. */
     private DifficultyMode difficultyMode = DifficultyMode.NORMAL;
@@ -79,8 +81,8 @@ public class GameLogic {
     public void newGame(){
         isGameEnd = pointFive = half = bombProtection = T6 = isUsingSpecial = beerProtection
                 = isMinesUpgrade = isAnchorUpgrade = isTreasureUpgrade = false;
-        coins = points = T2 = 0;
-        turns = 15;
+        coins = points = T2 = coinPointRemainder = 0;
+        turns = difficultyMode.getStartingTurns();
         board = initializeBoard();
         powerUpList = new ArrayList<>();
         summary = new HashMap<>();
@@ -304,6 +306,18 @@ public class GameLogic {
     public void pointAdd(int n){ points+=n; }
     public void pointSub(int n){ points-=n; }
 
+    /** Awards whole coins for scored points, retaining partial Hard-mode credit across digs. */
+    public void awardCoinsForPoints(int earnedPoints) {
+        if (difficultyMode == DifficultyMode.HARD) {
+            int total = coinPointRemainder + earnedPoints;
+            setCoins(coins + total / difficultyMode.getPointsPerCoin());
+            coinPointRemainder = total % difficultyMode.getPointsPerCoin();
+        } else {
+            // Preserve the existing per-dig rounding in Normal and Easy.
+            setCoins(coins + earnedPoints / difficultyMode.getPointsPerCoin());
+        }
+    }
+
     /**
      * Retrieves the Singleton instance of GameLogic.
      * @return The active GameLogic instance.
@@ -333,6 +347,7 @@ public class GameLogic {
     public int getPoints() { return points; }
     public void setPoints(int points) { this.points = points; }
     public int getCoins() { return coins; }
+    public int getCoinPointsTowardNext() { return coinPointRemainder; }
     public void setCoins(int coins) { this.coins = Math.max(0, coins); }
     public GameObject[][] getGrid() { return grid; }
     public void setGrid(GameObject obj,int x,int y) { this.grid[x][y] = obj; }
@@ -417,7 +432,9 @@ public class GameLogic {
     public void setTurns(int turns) { this.turns = Math.max(0,turns); }
     public DifficultyMode getDifficultyMode() { return difficultyMode; }
     public void setDifficultyMode(DifficultyMode difficultyMode) {
-        this.difficultyMode = Objects.requireNonNull(difficultyMode);
+        DifficultyMode selectedMode = Objects.requireNonNull(difficultyMode);
+        if (this.difficultyMode != selectedMode) coinPointRemainder = 0;
+        this.difficultyMode = selectedMode;
     }
     public FruitSquarePane getUiPane() { return uiPane; }
     public ArrayList<String> getPowerUpList() { return powerUpList; }

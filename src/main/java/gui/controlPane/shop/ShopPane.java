@@ -7,6 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.control.Label;
+import logic.DifficultyMode;
 import logic.GameLogic;
 
 import java.util.ArrayList;
@@ -33,6 +34,8 @@ public class ShopPane extends VBox {
     private ScrollPane itemScroll;
     /** UI Label that displays the player's current coin balance. */
     private Label coinLabel;
+    /** Shows saved progress toward the next Hard-mode coin. */
+    private Label coinProgressLabel;
 
     /**
      * Constructs a new ShopPane and initializes the game state.
@@ -141,14 +144,22 @@ public class ShopPane extends VBox {
         coinLabel = new Label();
         coinLabel.setId("coin-value");
         coinLabel.getStyleClass().add("coin-balance");
-        String pricing = GameLogic.getInstance().getDifficultyMode().isPriceInflationEnabled()
-                ? "Normal: some prices rise."
-                : "Easy: fixed prices.";
+        coinProgressLabel = new Label();
+        coinProgressLabel.setId("coin-progress");
+        coinProgressLabel.getStyleClass().add("shop-help");
+        boolean hardMode = GameLogic.getInstance().getDifficultyMode() == DifficultyMode.HARD;
+        coinProgressLabel.setVisible(hardMode);
+        coinProgressLabel.setManaged(hardMode);
+        String pricing = switch (GameLogic.getInstance().getDifficultyMode()) {
+            case NORMAL -> "Normal: some prices rise.";
+            case EASY -> "Easy: fixed prices.";
+            case HARD -> "Hard: 125 points per coin; some prices rise.";
+        };
         Label help = new Label(pricing + " Hover for details.");
         help.setWrapText(true);
         help.setMinHeight(Region.USE_PREF_SIZE);
         help.getStyleClass().add("shop-help");
-        VBox header = new VBox(6, heading, coinLabel, help);
+        VBox header = new VBox(6, heading, coinLabel, coinProgressLabel, help);
         header.setId("shop-header");
         header.getStyleClass().add("shop-header");
         this.getChildren().add(header);
@@ -161,6 +172,11 @@ public class ShopPane extends VBox {
     public void updateCoins(int amount) {
         if (coinLabel != null) {
             coinLabel.setText("Coins: " + amount);
+        }
+        if (coinProgressLabel != null && GameLogic.getInstance().getDifficultyMode() == DifficultyMode.HARD) {
+            GameLogic game = GameLogic.getInstance();
+            coinProgressLabel.setText(game.getCoinPointsTowardNext() + "/"
+                    + game.getDifficultyMode().getPointsPerCoin() + " points toward next coin");
         }
     }
 

@@ -23,8 +23,10 @@ public class DifficultyScreen {
         title.getStyleClass().add("difficulty-title");
         Label normalDescription = new Label("Original rules. Some shop items increase in price after purchase.");
         Label easyDescription = new Label("Shop prices stay at their starting values for the whole run.");
+        Label hardDescription = new Label("12 turns. Reveal Tile starts at 5 coins. Earn 1 coin per 125 points. Shop prices increase as in Normal.");
         normalDescription.setWrapText(true);
         easyDescription.setWrapText(true);
+        hardDescription.setWrapText(true);
 
         Button normal = new Button("Play Normal");
         normal.setId("mode-normal");
@@ -38,11 +40,18 @@ public class DifficultyScreen {
         easy.setMaxWidth(Double.MAX_VALUE);
         easy.setOnAction(event -> Main.mainScreen(stage, DifficultyMode.EASY));
 
+        Button hard = new Button("Play Hard");
+        hard.setId("mode-hard");
+        hard.setAccessibleText("Play Hard. 12 turns, Reveal Tile starts at 5 coins, and 125 points earn 1 coin.");
+        hard.setMaxWidth(Double.MAX_VALUE);
+        hard.setOnAction(event -> Main.mainScreen(stage, DifficultyMode.HARD));
+
         Button back = new Button("Back to menu");
         back.setId("mode-back");
         back.setOnAction(event -> stage.setScene(new TitleScreen(stage).getScene()));
 
-        VBox card = new VBox(12, title, normal, normalDescription, easy, easyDescription, back);
+        VBox card = new VBox(12, title, normal, normalDescription, easy, easyDescription,
+                hard, hardDescription, back);
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(24));
         card.setMaxWidth(440);

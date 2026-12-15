@@ -2,6 +2,7 @@ package base;
 
 import gui.mainGamePane.FruitSquarePane;
 import javafx.application.Platform;
+import logic.DifficultyMode;
 import logic.GameLogic;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,6 +28,7 @@ public class BaseTest {
         FruitSquarePane fruitSquarePane = new FruitSquarePane();
         logic.setUiPane(fruitSquarePane);
         logic.setRandom(new Random(67));
+        logic.setDifficultyMode(DifficultyMode.NORMAL);
         logic.newGame();
     }
 

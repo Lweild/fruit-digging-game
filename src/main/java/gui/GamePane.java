@@ -40,9 +40,11 @@ public class GamePane extends BorderPane {
         compactStatus.getChildren().addAll(toolHint, feedback);
         compactStatus.getStyleClass().add("tool-status");
         DifficultyMode mode = GameLogic.getInstance().getDifficultyMode();
-        String shopRule = mode.isPriceInflationEnabled()
-                ? "Some shop prices rise."
-                : "Fixed shop prices.";
+        String shopRule = switch (mode) {
+            case NORMAL -> "Some shop prices rise.";
+            case EASY -> "Fixed shop prices.";
+            case HARD -> "12 turns · 125 points per coin · Reveal Tile starts at 5 coins · some shop prices rise.";
+        };
         Label subtitle = new Label(mode.getDisplayName() + " mode · " + shopRule);
         subtitle.getStyleClass().add("game-subtitle");
         subtitle.setWrapText(true);

@@ -359,9 +359,51 @@ public class GameInterfaceTest {
                 ((Button) stage.getScene().lookup("#mode-normal")).fire();
                 assertEquals(DifficultyMode.NORMAL, GameLogic.getInstance().getDifficultyMode());
                 assertInstanceOf(GamePane.class, stage.getScene().getRoot());
+
+                stage.setScene(new TitleScreen(stage).getScene());
+                ((Button) stage.getScene().lookup("#start-game-button")).fire();
+                assertNotNull(stage.getScene().lookup("#mode-hard"));
+                ((Button) stage.getScene().lookup("#mode-hard")).fire();
+                assertEquals(DifficultyMode.HARD, GameLogic.getInstance().getDifficultyMode());
+                assertEquals(12, GameLogic.getInstance().getTurns());
+                assertInstanceOf(GamePane.class, stage.getScene().getRoot());
             } finally {
                 stage.close();
             }
+        });
+    }
+
+    @Test void hardModeChargesForTheFirstRevealAndResetsItsPrice() throws Exception {
+        onFx(() -> {
+            GamePane root = freshGame(DifficultyMode.HARD);
+            scene(root, 1440, 900);
+            GameLogic logic = GameLogic.getInstance();
+            Button reveal = (Button) ShopPane.getInstance().getItemCard("Reveal Tile")
+                    .lookup(".shop-item-button");
+            assertEquals(12, logic.getTurns());
+            assertTrue(reveal.getText().contains("5 coins"));
+
+            new model.Plum().pointAfterMulti(100);
+            assertEquals("Coins: 0", ((Label) root.lookup("#coin-value")).getText());
+            assertEquals("100/125 points toward next coin",
+                    ((Label) root.lookup("#coin-progress")).getText());
+
+            reveal.fire();
+            assertFalse(logic.isUsingSpecial());
+            assertTrue(newestMessage(root).contains("need 5, have 0"));
+
+            logic.setCoins(5);
+            reveal.fire();
+            assertTrue(logic.isUsingSpecial());
+            assertEquals(0, logic.getCoins());
+            assertTrue(reveal.getText().contains("10 coins"));
+
+            logic.newGame();
+            ControlPane.getInstance().reset();
+            assertEquals(DifficultyMode.HARD, logic.getDifficultyMode());
+            assertEquals(12, logic.getTurns());
+            assertTrue(((Button) ShopPane.getInstance().getItemCard("Reveal Tile")
+                    .lookup(".shop-item-button")).getText().contains("5 coins"));
         });
     }
 

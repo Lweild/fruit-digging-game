@@ -7,16 +7,16 @@ import logic.SpecialShovelMode;
 /**
  * Represents a shop item that reveals the content of a hidden tile.
  * <p>
- * This item uses linear inflation, starting at 0 coins (free first use)
- * and increasing by 5 coins per purchase.
+ * This item uses linear inflation, starting free in Easy and Normal or at
+ * 5 coins in Hard, then increasing by 5 coins per purchase when enabled.
  * </p>
  */
 public class RevealATile extends LinearInflationItem {
     /**
-     * Constructs the RevealATile item with a base price of 0 and inflation of 5.
+     * Constructs the RevealATile item using the selected mode's starting price.
      */
     public RevealATile(){
-        super("Reveal Tile", 0, 5);
+        super("Reveal Tile", GameLogic.getInstance().getDifficultyMode().getRevealTileStartingPrice(), 5);
     }
 
     /**

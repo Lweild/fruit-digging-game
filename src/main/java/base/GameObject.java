@@ -46,7 +46,7 @@ public abstract class GameObject {
     /**
      * Adds or subtracts the multiplier of the points (1.5x or 0.5x), 
      * then adds the coins gained to the GameLogic and updates the ControlPane.
-     * The coins are calculated as total points divided by 100.
+     * The coin rate depends on the selected difficulty.
      * @param add The base points to be multiplied.
      * @return The total points after applying active multipliers.
      */
@@ -65,7 +65,7 @@ public abstract class GameObject {
         }
 
         int totalPoint = (int) (add * multi);
-        GameLogic.getInstance().setCoins(GameLogic.getInstance().getCoins() + totalPoint/100);
+        GameLogic.getInstance().awardCoinsForPoints(totalPoint);
         ControlPane.getInstance().updateCoins();
         return totalPoint;
     }
