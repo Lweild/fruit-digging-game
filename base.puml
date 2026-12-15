@@ -1,0 +1,57 @@
+@startuml
+!include uml-style.iuml
+title Base types and shop pricing
+
+abstract class GameObject {
+  # int x
+  # int y
+  # int points
+  # boolean isRevealed
+  + GameObject(int, int, int)
+  + GameObject()
+  + int pointAfterMulti(int)
+  + {abstract} void onDig()
+  + {abstract} SquareMark getMark()
+}
+abstract class Item {
+  - int price
+  - String name
+  - Image img
+  + Item(String, int)
+  + Image setCorrectImage(String)
+  + boolean purchase()
+  + {abstract} void usePower()
+  + {abstract} boolean canUse()
+  + int getPrice()
+  + void setPrice(int)
+}
+interface Inflationable {
+  + int addPrice()
+}
+abstract class LinearInflationItem {
+  - int inflationRate
+  + LinearInflationItem(String, int, int)
+  + int addPrice()
+  + int getInflationRate()
+  + void setInflationRate(int)
+}
+abstract class MultiplyInflationItem {
+  - double inflationRate
+  + MultiplyInflationItem(String, int, double)
+  + int addPrice()
+  + double getInflationRate()
+  + void setInflationRate(double)
+}
+Item <|-- LinearInflationItem
+Item <|-- MultiplyInflationItem
+Inflationable <|.. LinearInflationItem
+Inflationable <|.. MultiplyInflationItem
+
+class GameLogic <<logic>> {
+  + void awardCoinsForPoints(int)
+  + int getCoins()
+  + void setCoins(int)
+}
+GameObject ..> GameLogic : earns coins
+Item ..> GameLogic : spends coins
+@enduml

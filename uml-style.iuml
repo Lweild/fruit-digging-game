@@ -1,0 +1,20 @@
+' Shared presentation for the Fruit Digging class diagrams.
+hide empty members
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontColor #19334B
+skinparam titleFontSize 21
+skinparam titleFontColor #153553
+skinparam arrowColor #48607A
+skinparam arrowFontColor #36556D
+skinparam classBackgroundColor #F7FAFD
+skinparam classHeaderBackgroundColor #DAEBFA
+skinparam classBorderColor #52718C
+skinparam classFontStyle bold
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #A8C0D0
+skinparam packageStyle rectangle
+skinparam noteBackgroundColor #FFF6DC
+skinparam noteBorderColor #C39952
+skinparam padding 5

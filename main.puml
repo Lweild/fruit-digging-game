@@ -1,0 +1,37 @@
+@startuml
+!include uml-style.iuml
+title Application startup and difficulty selection
+
+class Application <<JavaFX>>
+class Main {
+  + void start(Stage)
+  + {static} void mainScreen(Stage)
+  + {static} void mainScreen(Stage, DifficultyMode)
+  + {static} void main(String[])
+}
+class TitleScreen
+class TutorialScreen
+class DifficultyScreen
+class GamePane
+class GameLogic
+class SoundLogic
+enum DifficultyMode {
+  NORMAL
+  EASY
+  HARD
+}
+Application <|-- Main
+Main ..> TitleScreen : opens
+TitleScreen ..> TutorialScreen
+TitleScreen ..> DifficultyScreen
+DifficultyScreen ..> Main : mainScreen(stage, mode)
+DifficultyScreen ..> DifficultyMode : selects
+Main ..> GameLogic : sets mode and starts run
+Main ..> SoundLogic : plays music
+Main ..> GamePane : builds scene
+GameLogic --> DifficultyMode
+note bottom of GamePane
+  Main supplies the board, shop and controls.
+  mainScreen(Stage) defaults to Normal.
+end note
+@enduml

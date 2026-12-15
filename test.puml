@@ -1,0 +1,54 @@
+@startuml
+!include uml-style.iuml
+title JUnit tests and JavaFX setup
+
+class BaseTest <<base>> {
+  + {static} GameLogic logic
+  + {static} void setupOnce()
+  + void setup()
+}
+class GameLogicTest <<logic>> {
+  + void testNewGame()
+  + void testTurn()
+  + void testPointsAndCoins()
+  + void hardModeStartsWithTwelveTurnsAndPaysOneCoinPer125Points()
+}
+class ModelTest <<logic>> {
+  + void setModel()
+  + void objectMark()
+  + void BeerAbility()
+  + void BombAbility()
+}
+class ShopTest <<logic>> {
+  + void setUpPower()
+  + void testAddTurn()
+  + void testReset()
+  + void testReveal()
+  + void testUpFruit()
+}
+class GameInterfaceTest <<gui>> {
+  ~ {static} void startToolkit()
+  - {static} void onFx(Runnable)
+  - {static} GamePane freshGame(DifficultyMode)
+  ~ void titleScreenLetsPlayersChooseAndChangeDifficulty()
+  ~ void hardModeChargesForTheFirstRevealAndResetsItsPrice()
+  ~ void easyModeKeepsLinearAndMultiplicativeShopPricesFixed()
+  ~ void normalModeRetainsShopInflation()
+}
+BaseTest <|-- GameLogicTest
+BaseTest <|-- ModelTest
+BaseTest <|-- ShopTest
+class SoundLogic <<logic>> {
+  + {static} String DISABLE_AUDIO_PROPERTY
+}
+BaseTest ..> SoundLogic : disables audio
+GameInterfaceTest ..> SoundLogic : disables audio
+note top of BaseTest
+  Each test starts in Normal mode with a
+  fresh board and a random seed of 67.
+end note
+note top of GameInterfaceTest
+  UI tests run on the JavaFX application thread.
+  Each scenario can choose a difficulty.
+end note
+@enduml

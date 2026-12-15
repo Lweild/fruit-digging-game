@@ -1,0 +1,91 @@
+@startuml
+!include uml-style.iuml
+title JavaFX screens and game panels
+skinparam packageTitleAlignment left
+
+package "gui" {
+  class TitleScreen {
+    + TitleScreen(Stage)
+    + Scene getScene()
+  }
+  class TutorialScreen {
+    + TutorialScreen(Stage)
+    + Scene getScene()
+  }
+  class DifficultyScreen {
+    + DifficultyScreen(Stage)
+    + Scene getScene()
+  }
+  class EndScreen {
+    + {static} void display(Stage)
+  }
+  class GamePane <<BorderPane>> {
+    - boolean compactMode
+    - void arrange(boolean)
+  }
+  class BoardViewport <<Region>> {
+    # void layoutChildren()
+  }
+  TitleScreen ..> TutorialScreen
+  TitleScreen ..> DifficultyScreen
+  DifficultyScreen ..> GamePane : via Main
+  GamePane *-- BoardViewport
+}
+package "gui.mainGamePane" {
+  class FruitSquarePane <<GridPane>> {
+    + FruitSquare getSquare(int, int)
+    + void refreshAll()
+    + void refreshAround(int, int)
+  }
+  class FruitSquare <<Pane>> {
+    - void onClickHandler()
+    - int scoreHandler()
+    + void updateImage()
+  }
+  class DigAnimation <<Pane>> {
+    ~ DigAnimation(ShovelMode, int)
+    ~ void play(Runnable)
+    ~ void stop()
+  }
+  FruitSquarePane *-- "49" FruitSquare
+  FruitSquare *-- "0..1" DigAnimation
+}
+package "gui.controlPane" {
+  class ControlPane <<VBox>> {
+    + void reset()
+    + void refreshToolSelection()
+    + void updateCoins()
+    + void addLogMessage(String)
+  }
+  class ShovelSelection <<StackPane>> {
+    + void refreshSelection()
+  }
+  class PowerUpPane <<VBox>> {
+    + void updatePowerPane()
+  }
+  class AnimPane <<Pane>>
+  ControlPane *-- "3" ShovelSelection
+  ControlPane *-- PowerUpPane
+  PowerUpPane ..> AnimPane
+}
+package "gui.controlPane.shop" {
+  class ShopPane <<VBox>> {
+    - Label coinLabel
+    - Label coinProgressLabel
+    + void newGame()
+    + void updateCoins(int)
+    + ItemPane getItemCard(String)
+  }
+  class ItemPane <<VBox>> {
+    - Item item
+    - void purchase()
+    + void updateItemPrice(int)
+  }
+  ShopPane *-- "13" ItemPane
+}
+GamePane o-- ControlPane
+GamePane o-- ShopPane
+BoardViewport --> FruitSquarePane
+FruitSquare ..> EndScreen : game over
+ControlPane ..> ShopPane : resets and updates balance
+@enduml

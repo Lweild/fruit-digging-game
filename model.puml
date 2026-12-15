@@ -1,0 +1,39 @@
+@startuml
+!include uml-style.iuml
+title Board objects and dig actions
+
+left to right direction
+abstract class GameObject <<base>> {
+  # int points
+  + int pointAfterMulti(int)
+  + {abstract} void onDig()
+  + {abstract} SquareMark getMark()
+}
+package "model" {
+  class Plum
+  class Pomelo
+  class Pumpkin
+  class Pineapple
+  class Pear
+  class Peach
+  class Papaya
+  class Pomegranate
+  class Bomb
+  class Beer
+}
+GameObject <|-- Plum
+GameObject <|-- Pomelo
+GameObject <|-- Pumpkin
+GameObject <|-- Pineapple
+GameObject <|-- Pear
+GameObject <|-- Peach
+GameObject <|-- Papaya
+GameObject <|-- Pomegranate
+GameObject <|-- Bomb
+GameObject <|-- Beer
+note bottom of GameObject
+  Each subclass defines onDig() and getMark().
+  GameLogic fills a 7 by 7 board with 34 fruits,
+  10 bombs and 5 beers.
+end note
+@enduml

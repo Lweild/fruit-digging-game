@@ -1,0 +1,105 @@
+@startuml
+!include uml-style.iuml
+title Game state, difficulty and audio
+
+class GameLogic {
+  - GameObject[][] grid
+  - SquareState[][] squareStates
+  - SquareMark[][] squareMarks
+  - FruitSquarePane uiPane
+  - DifficultyMode difficultyMode
+  - int points
+  - int coins
+  - int coinPointRemainder
+  - int turns
+  + {static} GameLogic getInstance()
+  + void newGame()
+  + ArrayList<GameObject> initializeBoard()
+  + boolean checkGameEnd()
+  + void setDifficultyMode(DifficultyMode)
+  + DifficultyMode getDifficultyMode()
+  + void awardCoinsForPoints(int)
+  + int getCoinPointsTowardNext()
+  + int minesMode(int, int)
+  + Point anchorMode(int, int)
+  + SquareMark treasureMode(int, int)
+  + void bombTrigger(int, int)
+  + void turnUse()
+}
+enum DifficultyMode #DDF5EA {
+  NORMAL
+  EASY
+  HARD
+  --
+  - String displayName
+  - boolean priceInflationEnabled
+  - int startingTurns
+  - int pointsPerCoin
+  - int revealTileStartingPrice
+  + String getDisplayName()
+  + boolean isPriceInflationEnabled()
+  + int getStartingTurns()
+  + int getPointsPerCoin()
+  + int getRevealTileStartingPrice()
+}
+note bottom of DifficultyMode
+  |= Mode |= Turns |= Points per coin |= First reveal |= Inflation |
+  | Normal | 15 | 100 | Free | Yes |
+  | Easy | 15 | 100 | Free | No |
+  | Hard | 12 | 125 | 5 coins | Yes |
+  Only Hard carries partial coin credit between digs.
+  A new game or a mode change clears this credit.
+end note
+enum SquareState {
+  CONCEALED
+  REVEALED
+  SECURED
+  DESTROYED
+}
+enum SquareMark {
+  PLUM
+  POMELO
+  PUMPKIN
+  PINEAPPLE
+  PEAR
+  PEACH
+  PAPAYA
+  POMEGRANATE
+  BOMB
+  BEER
+  EMPTY
+}
+enum ShovelMode {
+  MINES
+  ANCHOR
+  TREASURE
+}
+enum SpecialShovelMode {
+  REVEALTILE
+  REVEALDESTROYEDTILE
+  RECOVERDESTROYEDTILE
+  UPGRADEFRUIT
+}
+class SoundLogic {
+  + {static} String DISABLE_AUDIO_PROPERTY
+  - double musicVolume
+  - double sfxVolume
+  - boolean muteMusic
+  - boolean muteSfx
+  + {static} SoundLogic getInstance()
+  + void playBGM(String)
+  + void playSFX(String)
+  + boolean toggleMuteMusic()
+  + boolean toggleMuteSfx()
+  + double getMusicVolume()
+  + void setMusicVolume(double)
+  + double getSfxVolume()
+  + void setSfxVolume(double)
+}
+GameLogic --> DifficultyMode
+GameLogic --> SquareState
+GameLogic --> SquareMark
+GameLogic --> ShovelMode
+GameLogic --> SpecialShovelMode
+GameLogic -[hidden]right- SoundLogic
+@enduml

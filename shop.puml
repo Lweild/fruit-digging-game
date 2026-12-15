@@ -1,0 +1,46 @@
+@startuml
+!include uml-style.iuml
+title Shop items by pricing policy
+
+left to right direction
+abstract class Item <<base>> {
+  + boolean purchase()
+  + {abstract} void usePower()
+  + {abstract} boolean canUse()
+}
+abstract class LinearInflationItem <<base>> {
+  - int inflationRate
+  + int addPrice()
+}
+abstract class MultiplyInflationItem <<base>> {
+  - double inflationRate
+  + int addPrice()
+}
+Item <|-- LinearInflationItem
+Item <|-- MultiplyInflationItem
+
+Item <|-- AnchorShovelUpgrade
+Item <|-- MinesShovelUpgrade
+Item <|-- TreasureShovelUpgrade
+Item <|-- DeleteTheDebuff
+MultiplyInflationItem <|-- ResetBoard
+LinearInflationItem <|-- AddingOneTurn
+LinearInflationItem <|-- BuyBeerProtection
+LinearInflationItem <|-- BuyBombProtection
+LinearInflationItem <|-- BuyPointFiveBuff
+LinearInflationItem <|-- RecoverDestroyedTile
+LinearInflationItem <|-- RevealDestroyedTile
+LinearInflationItem <|-- UpgradeTheFruitByOneTier
+class RevealATile #DDF5EA
+LinearInflationItem <|-- RevealATile
+note right of RevealATile
+  Easy keeps every reveal free.
+  Normal starts free and Hard starts at 5 coins.
+  Both raise the price by 5 coins per purchase.
+end note
+note bottom of Item
+  ItemPane calls addPrice() after a successful
+  purchase if the mode allows inflation and
+  the item implements Inflationable.
+end note
+@enduml

@@ -1,563 +1,84 @@
-@startuml
-class gui.controlPane.shop.itemInShop.AnchorShovelUpgrade {
-+ void usePower()
-+ boolean canUse()
+@startuml projectuml
+!include uml-style.iuml
+title Fruit Digging   /   Game architecture
+
+skinparam dpi 110
+skinparam nodesep 36
+skinparam ranksep 44
+
+class Main <<JavaFX Application>> {
+  + void start(Stage)
+  + {static} void mainScreen(Stage, DifficultyMode)
 }
-
-class gui.controlPane.shop.itemInShop.MinesShovelUpgrade {
-+ void usePower()
-+ boolean canUse()
+class TitleScreen
+class DifficultyScreen
+class SoundLogic {
+  + void playBGM(String)
+  + void playSFX(String)
 }
-
-class gui.controlPane.shop.itemInShop.BuyBombProtection {
-+ void usePower()
-+ boolean canUse()
+class GamePane <<BorderPane>>
+class ControlPane {
+  + void reset()
+  + void updateCoins()
 }
-
-class model.Papaya {
-+ void onDig()
-+ SquareMark getMark()
+class FruitSquarePane
+class FruitSquare {
+  - int scoreHandler()
 }
-
-enum logic.SquareMark {
-+  PLUM
-+  POMELO
-+  PUMPKIN
-+  PINEAPPLE
-+  PEAR
-+  PEACH
-+  PAPAYA
-+  POMEGRANATE
-+  BOMB
-+  BEER
-+  EMPTY
+class ShopPane {
+  + void updateCoins(int)
 }
-
-class model.Pumpkin {
-+ void onDig()
-+ SquareMark getMark()
+class ItemPane {
+  - void purchase()
 }
-
-class gui.controlPane.ShovelSelection {
-- int buttonSize
-- {static} Image IMGMines
-- {static} Image IMGAnchor
-- {static} Image IMGTreasure
-- void initializeShovelPane(ImageView,Button)
-- ImageView initializeShovelImageView(Image)
-- Button initializeShovelButton()
-+ int getButtonSize()
+class GameLogic #DDF5EA {
+  - int turns
+  - int coins
+  - int coinPointRemainder
+  + void newGame()
+  + void awardCoinsForPoints(int)
 }
-
-
-class gui.controlPane.PowerUpPane {
-- TilePane powerBox
-- {static} Image IMGPowerUpPomelo
-- {static} Image IMGPowerUpPeach
-- {static} Image IMGDebuffHalf
-- {static} Image IMGPowerUpOnePointFive
-- {static} Image IMGBombProtection
-- {static} Image IMGBeerProtection
-+ void updatePowerPane()
-- void pomeloHandler(int,double)
+enum DifficultyMode #DDF5EA {
+  NORMAL
+  EASY
+  HARD
+  --
+  + int getStartingTurns()
+  + int getPointsPerCoin()
+  + int getRevealTileStartingPrice()
+  + boolean isPriceInflationEnabled()
 }
-
-
-abstract class base.LinearInflationItem {
-- int inflationRate
-+ int addPrice()
-+ int getInflationRate()
-+ void setInflationRate(int)
+abstract class GameObject {
+  + {abstract} void onDig()
+  + int pointAfterMulti(int)
 }
-
-
-class gui.TutorialScreen {
-- AnchorPane root
-- Scene scene
-- Stage stage
-- int currentPage
-- String[] tutorialPages
-- ImageView currentImageView
-- StackPane imageContainer
-- void displayTutorialPage(int)
-- void createNavigationButtons()
-+ Scene getScene()
+abstract class Item {
+  + boolean purchase()
+  + {abstract} void usePower()
 }
+abstract class LinearInflationItem
+abstract class MultiplyInflationItem
+class RevealATile
 
-
-abstract class base.MultiplyInflationItem {
-- double inflationRate
-+ int addPrice()
-+ double getInflationRate()
-+ void setInflationRate(double)
-}
-
-
-class gui.mainGamePane.FruitSquare {
-- int x
-- boolean isDrawn
-- boolean isDraft
-- Color baseColor
-- ImageView draftView
-- {static} Image IMGBomb
-- {static} Image IMGPeach
-- {static} Image IMGPear
-- {static} Image IMGPineapple
-- {static} Image IMGPlum
-- {static} Image IMGPumpkin
-- {static} Image IMGPomelo
-- {static} Image IMGPapaya
-- {static} Image IMGPomegranate
-- {static} Image IMGBeer
-- {static} Image IMGDestroy
-- {static} Image IMGSand
-- {static} Image IMGCross
-+ void initializeCellColor()
-- void onClickHandler()
-- void soundHandler()
-- int scoreHandler()
-- void minesModeHandler()
-- void anchorModeHandler()
-- void treasureModeHandler()
-+ void showAmountOfMines()
-+ void showMostValuableFruit()
-+ void revealATileHandler(SquareState)
-+ void revealADestroyedTileHandler(SquareState)
-+ void recoverADestroyedTile(SquareState)
-+ void upgradeFruitHandler()
-- void turnHandler(int)
-- void draw(Image,Color)
-+ void drawDraft(SquareMark)
-+ void drawDestroyedDraft(SquareMark)
-+ Image drawCorrectState(SquareMark)
-+ void updateImage()
-+ void clearDraft()
-- void successfulUseSpecialShovel()
-+ int getX()
-+ void setX(int)
-+ int getY()
-+ void setY(int)
-+ boolean isDrawn()
-+ void setDrawn(boolean)
-+ Color getBaseColor()
-+ void setBaseColor(Color)
-+ boolean isDraft()
-+ void setDraft(boolean)
-+ void onClickTest()
-}
-
-
-class gui.controlPane.shop.itemInShop.ResetBoard {
-+ void usePower()
-+ boolean canUse()
-}
-
-class gui.controlPane.shop.itemInShop.RevealDestroyedTile {
-+ void usePower()
-+ boolean canUse()
-}
-
-class gui.controlPane.shop.itemInShop.TreasureShovelUpgrade {
-+ void usePower()
-+ boolean canUse()
-}
-
-class gui.controlPane.AnimPane {
-- Thread animThread
-- boolean hovering
-- void animateScale(double,double,int)
-}
-
-
-class gui.controlPane.shop.ItemPane {
-- Thread animThread
-- boolean hovering
-- VBox content
-- Text price
-- Text name
-- VBox itemDescriptionBox
-- void contentOnClickedHandler(Item)
-- void failedPurchase()
-+ void updateItemPrice(int)
-- void animateScale(double,double,int)
-- void playFeedbackAnimation(Color)
-- void playShakeAnimation()
-}
-
-
-class gui.controlPane.shop.itemInShop.BuyPointFiveBuff {
-+ void usePower()
-+ boolean canUse()
-}
-
-class model.Plum {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class gui.controlPane.shop.ShopPane {
-- {static} ShopPane instance
-- ArrayList<Item> allItemList
-- TilePane shopLayout
-- Label coinLabel
-+ void newGame()
-+ void initializeAllItemList()
-+ {static} ShopPane getInstance()
-- void setupCoinDisplay()
-+ void updateCoins(int)
-}
-
-
-class gui.controlPane.shop.itemInShop.RevealATile {
-+ void usePower()
-+ boolean canUse()
-}
-
-class gui.TitleScreen {
-- AnchorPane root
-- Scene scene
-- Stage stage
-+ Scene getScene()
-- Button createInvisibleButton(double,double)
-}
-
-
-class logic.GameLogic {
-- GameObject[][] grid
-- SquareState[][] squareStates
-- SquareMark[][] squareMarks
-- FruitSquarePane uiPane
-- ArrayList<GameObject> board
-- int points
-- int coins
-- int turns
-- int T2
-- boolean T6
-- boolean pointFive
-- boolean half
-- boolean bombProtection
-- boolean isGameEnd
-- boolean isUsingSpecial
-- boolean beerProtection
-- boolean isMinesUpgrade
-- boolean isAnchorUpgrade
-- boolean isTreasureUpgrade
-- ShovelMode shovelMode
-- SpecialShovelMode specialShovelMode
-- {static} GameLogic instance
-- Random random
-- ArrayList<String> powerUpList
-- HashMap<SquareMark,Integer> summary
-+ void newGame()
-+ ArrayList<GameObject> initializeBoard()
-+ String getShovelModeName()
-+ boolean checkGameEnd()
-+ void upgradeMinesMode(int,int)
-+ int minesMode(int,int)
-+ void upgradeAnchorMode(int,int)
-+ Point anchorMode(int,int)
-+ Point upgradeTreasureMode(int,int)
-+ SquareMark treasureMode(int,int)
-+ void bombTrigger(int,int)
-+ void pointAdd(int)
-+ void pointSub(int)
-+ {static} GameLogic getInstance()
-+ void updateState(int,int,SquareState)
-+ int getPoints()
-+ void setPoints(int)
-+ int getCoins()
-+ void setCoins(int)
-+ GameObject[][] getGrid()
-+ void setGrid(GameObject,int,int)
-+ SquareState[][] getSquareStates()
-+ void setSquareStates(SquareState,int,int)
-+ SquareMark[][] getSquareMarks()
-+ GameObject getFruitByMarks(int,int)
-+ void setSquareMarks(SquareMark,int,int)
-+ ShovelMode getShovelMode()
-+ void setShovelMode(ShovelMode)
-+ SpecialShovelMode getSpecialShovelMode()
-+ void setSpecialShovelMode(SpecialShovelMode)
-+ void T2plus()
-+ int getT2()
-+ boolean isPointFive()
-+ void setPointFive(boolean)
-+ boolean isHalf()
-+ void setHalf(boolean)
-+ boolean isBombProtection()
-+ void setBombProtection(boolean)
-+ boolean isT6()
-+ void setT6(boolean)
-+ void turnUse()
-+ void setUiPane(FruitSquarePane)
-+ int getTurns()
-+ void setTurns(int)
-+ FruitSquarePane getUiPane()
-+ ArrayList<String> getPowerUpList()
-+ void setPowerUpList(ArrayList<String>)
-+ ArrayList<GameObject> getBoard()
-+ void setBoard(ArrayList<GameObject>)
-+ boolean isUsingSpecial()
-+ void setUsingSpecial(boolean)
-+ boolean isBeerProtection()
-+ void setBeerProtection(boolean)
-+ void setGameEnd(boolean)
-+ boolean isTreasureUpgrade()
-+ void setTreasureUpgrade(boolean)
-+ boolean isAnchorUpgrade()
-+ void setAnchorUpgrade(boolean)
-+ boolean isMinesUpgrade()
-+ void setMinesUpgrade(boolean)
-+ void setRandom(Random)
-+ HashMap<SquareMark,Integer> getSummary()
-+ void setSummary(SquareMark,int)
-}
-
-
-class gui.controlPane.shop.itemInShop.DeleteTheDebuff {
-+ void usePower()
-+ boolean canUse()
-}
-
-class model.Pomelo {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class model.Pineapple {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class gui.controlPane.ControlPane {
-- {static} ControlPane instance
-- Text turns
-- Text score
-- Text lastPoints
-- Text gameLog
-- PowerUpPane powerUpPane
-- Pane backToMenuButton
-- Pane muteMusicButton
-- Pane muteSFXButton
-- Pane newGameButton
-- GridPane buttonPane
-- {static} Image backToMenuImg
-- {static} Image muteMusicImg
-- {static} Image muteSFXImg
-- {static} Image unMuteMusicImg
-- {static} Image unMuteSFXImg
-- {static} Image newGameImg
-+ void reset()
-- void initializeText()
-- void initializeShovel()
-- void initializeGameLog()
-- void initializeButtonGrid()
-- Pane initializeButton(Image)
-- void initializePowerUpPane()
-+ {static} ControlPane getInstance()
-+ void updateScore()
-+ void updateCoins()
-+ void updateTurn()
-+ void addLogMessage(String)
-+ void updateLastPoints(int)
-+ void updatePowerUpPane()
-}
-
-
-enum logic.SpecialShovelMode {
-+  REVEALTILE
-+  REVEALDESTROYEDTILE
-+  RECOVERDESTROYEDTILE
-+  UPGRADEFRUIT
-}
-
-class gui.controlPane.shop.itemInShop.RecoverDestroyedTile {
-+ void usePower()
-+ boolean canUse()
-}
-
-class main.Main {
-+ void start(Stage)
-+ {static} void mainScreen(Stage)
-+ {static} void main(String[])
-}
-
-abstract class base.Item {
-- int price
-- String name
-- Image img
-- {static} Image IMGAddTurn
-- {static} Image IMGAnchorPowerUp
-- {static} Image IMGBuyPointFive
-- {static} Image IMGBuyBeerProtection
-- {static} Image IMGBuyBombProtection
-- {static} Image IMGDeleteDebuff
-- {static} Image IMGMinesPowerUp
-- {static} Image IMGRecoverDestroyedTile
-- {static} Image IMGResetBoard
-- {static} Image IMGRevealDestroyedTile
-- {static} Image IMGRevealTile
-- {static} Image IMGTreasurePowerUp
-- {static} Image IMGUpgradeFruit
-+ Image setCorrectImage(String)
-+ boolean purchase()
-+ {abstract}void usePower()
-+ {abstract}boolean canUse()
-+ String getName()
-+ void setName(String)
-+ int getPrice()
-+ void setPrice(int)
-+ Image getImg()
-+ void setImg(Image)
-}
-
-
-class model.Pomegranate {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class model.Peach {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class gui.mainGamePane.FruitSquarePane {
-- ArrayList<FruitSquare> allCells
-- {static} FruitSquarePane instance
-- {static} Image IMGMines
-- {static} Image IMGAnchor
-- {static} Image IMGTreasure
-- {static} Image IMGSpecial
-+ FruitSquare getSquare(int,int)
-+ void clearAllDraft()
-+ ArrayList<FruitSquare> getAllCells()
-+ void refreshAll()
-+ void refreshAround(int,int)
-+ void setCursorImage()
-+ {static} FruitSquarePane getInstance()
-}
-
-
-class model.Pear {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-interface base.Inflationable {
-~ int addPrice()
-}
-
-enum logic.SquareState {
-+  CONCEALED
-+  REVEALED
-+  SECURED
-+  DESTROYED
-}
-
-class model.Bomb {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-class gui.controlPane.shop.itemInShop.BuyBeerProtection {
-+ void usePower()
-+ boolean canUse()
-}
-
-abstract class base.GameObject {
-# int x
-# int points
-# boolean isRevealed
-+ int pointAfterMulti(int)
-+ {abstract}void onDig()
-+ {abstract}SquareMark getMark()
-+ int getX()
-+ int getY()
-+ int getPoints()
-+ boolean isRevealed()
-+ void setRevealed(boolean)
-+ void setX(int)
-+ void setY(int)
-}
-
-
-class gui.controlPane.shop.itemInShop.AddingOneTurn {
-+ void usePower()
-+ boolean canUse()
-}
-
-class model.Beer {
-+ void onDig()
-+ SquareMark getMark()
-}
-
-enum logic.ShovelMode {
-+  MINES
-+  ANCHOR
-+  TREASURE
-}
-
-class gui.controlPane.shop.itemInShop.UpgradeTheFruitByOneTier {
-+ void usePower()
-+ boolean canUse()
-}
-
-class gui.EndScreen {
-+ {static} void display(Stage)
-}
-
-class logic.SoundLogic {
-- {static} SoundLogic instance
-- MediaPlayer bgm
-- boolean muteMusic
-- boolean muteSfx
-- HashMap<String,AudioClip> soundCache
-+ {static} SoundLogic getInstance()
-+ void playBGM(String)
-+ void playSFX(String)
-+ boolean toggleMuteMusic()
-+ boolean toggleMuteSfx()
-+ boolean isMuteMusic()
-}
-
-
-
-
-base.Item <|-- gui.controlPane.shop.itemInShop.AnchorShovelUpgrade
-base.Item <|-- gui.controlPane.shop.itemInShop.MinesShovelUpgrade
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.BuyBombProtection
-base.GameObject <|-- model.Papaya
-base.GameObject <|-- model.Pumpkin
-javafx.scene.layout.StackPane <|-- gui.controlPane.ShovelSelection
-gui.controlPane.VBox <|-- gui.controlPane.PowerUpPane
-base.Inflationable <|.. base.LinearInflationItem
-base.Item <|-- base.LinearInflationItem
-base.Inflationable <|.. base.MultiplyInflationItem
-base.Item <|-- base.MultiplyInflationItem
-gui.mainGamePane.Pane <|-- gui.mainGamePane.FruitSquare
-base.MultiplyInflationItem <|-- gui.controlPane.shop.itemInShop.ResetBoard
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.RevealDestroyedTile
-base.Item <|-- gui.controlPane.shop.itemInShop.TreasureShovelUpgrade
-javafx.scene.layout.Pane <|-- gui.controlPane.AnimPane
-gui.controlPane.shop.StackPane <|-- gui.controlPane.shop.ItemPane
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.BuyPointFiveBuff
-base.GameObject <|-- model.Plum
-gui.controlPane.shop.VBox <|-- gui.controlPane.shop.ShopPane
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.RevealATile
-base.Item <|-- gui.controlPane.shop.itemInShop.DeleteTheDebuff
-base.GameObject <|-- model.Pomelo
-base.GameObject <|-- model.Pineapple
-gui.controlPane.VBox <|-- gui.controlPane.ControlPane
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.RecoverDestroyedTile
-javafx.application.Application <|-- main.Main
-base.GameObject <|-- model.Pomegranate
-base.GameObject <|-- model.Peach
-gui.mainGamePane.GridPane <|-- gui.mainGamePane.FruitSquarePane
-base.GameObject <|-- model.Pear
-base.GameObject <|-- model.Bomb
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.BuyBeerProtection
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.AddingOneTurn
-base.GameObject <|-- model.Beer
-base.LinearInflationItem <|-- gui.controlPane.shop.itemInShop.UpgradeTheFruitByOneTier
+Main ..> TitleScreen : opens
+TitleScreen ..> DifficultyScreen : opens
+DifficultyScreen ..> Main : passes selected mode
+Main ..> SoundLogic : plays music
+Main ..> GamePane : builds
+GamePane o-- FruitSquarePane
+GamePane o-- ControlPane
+GamePane o-- ShopPane
+ControlPane .right.> ShopPane : updates balance
+FruitSquarePane *-- "49" FruitSquare
+ShopPane *-- "13" ItemPane
+FruitSquare ..> GameObject : digs
+ControlPane ..> GameLogic : reads state
+GameObject ..> GameLogic : awards coins
+GameLogic --> DifficultyMode : uses rules
+ItemPane --> Item : buys
+Item ..> GameLogic : spends coins
+Item <|-- LinearInflationItem
+Item <|-- MultiplyInflationItem
+LinearInflationItem <|-- RevealATile
+RevealATile .left.> DifficultyMode : reads starting price
 @enduml
